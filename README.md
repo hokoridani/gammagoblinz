@@ -1,15 +1,18 @@
-# GammaGoblinz — Liquid Archimedean $\Gamma$-Rings (Lean 4 Formalization)
+# GammaGoblinz — Condensed Partially Additive Geometry (Lean 4 Formalization)
 
-Companion Lean 4 / Mathlib 4 formalization for:
+Companion Lean 4 / Mathlib 4 formalization library for:
 
-> **Aata Hokoridani**, *Liquid Archimedean $\Gamma$-Rings: Residue Retracts, Non-Euclidean Modules, and Spherical $K$-Theory* (December 28, 2026).
+1. **Aata Hokoridani**, *Liquid Archimedean $\Gamma$-Rings: Residue Retracts, Non-Euclidean Modules, and Spherical $K$-Theory* ([hexagon:2612.11380v1](https://hexagonmath.org/2612.11380v1), December 2026).
+2. **Aata Hokoridani**, *Condensed Partially Additive Geometry: Compactified Arithmetic Curves and the Local Bridge to Weil's Explicit Formula* ([hexagon:2612.12431v1](https://hexagonmath.org/2612.12431v1), December 2026).
+3. **Aata Hokoridani**, *Archimedean Liquid Untilting and Absolute Shtukas over $\mathbb{F}_1$* ([hokoridani.github.io](https://hokoridani.github.io/papers/archimedean-untilting-absolute-shtukas.pdf), December 2026).
+
+All papers are also archived at [https://hokoridani.github.io/](https://hokoridani.github.io/).
 
 ## Verification Status
 
-- **File:** [`LiquidGammaModules.lean`](./LiquidGammaModules.lean)
 - **Toolchain:** `leanprover/lean4:v4.36.0` (Mathlib 4 `v4.36.0`)
-- **Dependencies:** Four standard Mathlib imports only (`Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Analysis.MeanInequalities`, `Mathlib.Analysis.Complex.Norm`, `Mathlib.Data.Finset.Basic`)
-- **Theorems:** **33 machine-checked theorems**, **0 `sorry`s**, **0 custom axioms**
+- **Targets:** `LiquidGammaModules` (standalone top-level copy) and `AdelicPCM` (full 14-module library)
+- **Axiom & sorry audit:** **0 `sorry`s**, standard Lean/Mathlib axioms only
 
 ## Build & Verify Locally
 
@@ -18,40 +21,23 @@ lake exe cache get
 lake build
 ```
 
-## Formalized Results Ledger
+## Module Overview
 
-| Paper statement | Lean 4 theorem (`LiquidGammaModules.lean`) | Verified scope |
-|---|---|---|
-| Lemma 2.2.1(i) | `rpow_add_lt_of_pos` | Strict $(a+b)^r < a^r + b^r$ ($r < 1$) |
-| Lemma 2.2.1(ii) | `complex_rpow_norm_add_eq_iff` | Equality iff $x = 0 \vee y = 0$ on $\mathbb{C}$ |
-| Lemma 2.2.1(iii) | `arch_residue_ideal_sum_lt_one` | Closure of $\mathfrak{m}_{v,r}$ under summable tuples |
-| Theorem 2.2.2(iii) | `arch_residue_fails_at_one` | $(\tfrac12, \tfrac12) \mapsto 1$ obstruction at $r = 1$ |
-| Theorem 3.2.1(i) ($\Leftarrow$) | `lp_ball_admissible_r_le_p_le_one` | $r$-triangle inequality ($0 < r \le p \le 1$) |
-| Theorem 3.2.1(i) ($\Leftarrow$) | `lp_ball_admissible_ge_one` | $r$-triangle inequality ($0 < r \le 1 \le p$) |
-| Theorem 3.2.1(i) ($\Rightarrow$) | `lp_ball_fails_below_r` | Counterexample $2^{-1/r}(e_1, e_2)$ ($p < r$) |
-| Theorem 3.3.1(i) | `disjoint_support_of_lr_isometry` | Disjoint supports for $0 < r < 1$ |
-| Theorem 3.3.1(i) | `complex_r1_parallelogram_disjoint` | Parallelogram disjointness on $\mathbb{C}$ ($r = 1$) |
-| Theorem 3.3.1(i) | `disjoint_support_of_l1_isometry` | Disjoint supports on $\mathbb{C}^n$ ($r = 1$) |
-| Theorem 3.2.1(iii) | `l2_le_lr_norm` | Lower bound $\|x\|_2 \le \|x\|_r$ ($0 < r \le 1$) |
-| Theorem 3.2.1(iii) | `lr_le_distortion_l2` | Hölder bound $\|x\|_r \le n^{1/r - 1/2}\|x\|_2$ |
-| Theorem 3.2.1(iii) | `distortion_all_ones_exact` | Exactness of $n^{1/r - 1/2}$ on $(1,\dots,1)$ |
-| Theorem 4.3.1(i) | `r1_halving_double_summable` | Halving diagonal $\Delta_{1/2}$ at $r = 1$ |
-| Theorem 4.3.1(ii) | `open_ball_wedge_dichotomy` | Exact wedge $B_{1,r} = \mathfrak{s}[S] \vee \mathfrak{m}_{v,r}$ |
-| Theorem 4.3.1(ii) | `open_ball_eps_split` | $\varepsilon$-peeling $(\varepsilon R)^r + ((1-\varepsilon)R)^r \le 1$ |
-| Theorem 4.3.1(ii) | `small_ball_additive_closure` | Additivity on small ball $B_{2^{-1/r}}$ |
-| Theorem 4.3.3(i) | `strict_open_ball_mul_closed` | Multiplicative closure of $\mathfrak{m}_{v,r}^{< 1}$ |
-| Theorem 4.3.3(ii) | `sphere_boundary_drop_or_merge_strict` | Strict $r$-sum drop on $S_r^{(k)}$ |
-| Theorem 4.3.3(iii) | `free_two_tuple_exists` | Free pair $(2^{-1/r}, -2^{-1/r}) \in S_r^{(2),\mathrm{free}}$ |
-| Theorem 5.1.1(i) | `radial_unit_mul_eq_one_iff` | $t_1 t_2 = 1 \iff t_1 = t_2 = 1$ on $(0, 1]$ |
-| Theorem 5.1.1(iv) | `radial_frob_sum` | Degree scaling $\sum \alpha u_i = \alpha \sum u_i$ |
-| Lemma 5.3.2(ii) | `pushout_sInf_isometry` | Exact `sInf` isometry $A' \hookrightarrow B \sqcup_A A'$ |
-| Lemma 5.3.2(ii) | `pushout_sInf_triangle` | Exact `sInf` $r$-triangle inequality |
-| Lemma 5.3.2(i) | `rquasinorm_le_max_basis_lr` | Basis $\ell^r$ upper bound for $r$-quasinorms |
-| Theorem 5.3.3(i) | `rquasinorm_directed_common_lower` | Pointwise directedness $C^{-1} n_1 \le \min(n_1, n_2)$ |
-| Theorem 5.3.3(ii) | `skew_quotient_sInf_eq` | Exact skew quotient $\inf(|x+t|^r + |y+\theta t|^r)$ |
-| Theorem 6.2.2 | `lp_diag_quotient_sInf_eq_ge_one` | Diagonal $\ell^p$ quotient $\inf(|t|^p + |1+t|^p) = 2^{1-p}$ |
-| Theorem 6.2.2 | `linf_diag_quotient_sInf_eq` | Diagonal $\ell^\infty$ quotient $\inf\max(|t|, |1+t|) = \tfrac12$ |
-| Theorem 6.2.2 | `arakelov_defect_eq_one_iff_two` | Multiplicative defect $d_p = 1 \iff p = 2$ |
-| Theorem 6.4.1(i) | `p2_pushout_fails_isometry` | Hilbert quotient $\inf(|a|^2 + |c-a|^2) = \tfrac12 |c|^2$ |
+### `AdelicPCM/` — Condensed Arithmetic Curve, Weil Bridge, & Absolute Shtukas
 
-Plus two helper lemmas (`rpow_add_le_of_nonneg` and `pow_sum_ge_two_rpow`), totaling **33 theorems**.
+| Module | Contents |
+|---|---|
+| [`AdelicPCM/LayerOne.lean`](./AdelicPCM/LayerOne.lean) | Partially additive sets ($\Gamma$-sets with injective Segal maps), monoidal unit $\mathfrak{s}$, and local $\Gamma$-rings $h\mathcal{O}_{K,\mathfrak{p}}$, $hB_1^{K_v}$ |
+| [`AdelicPCM/BerkovichIntersection.lean`](./AdelicPCM/BerkovichIntersection.lean) | Berkovich tree metrics, local intersection multiplicities, and arithmetic pairing identities |
+| [`AdelicPCM/CondensedTolerance.lean`](./AdelicPCM/CondensedTolerance.lean) | Condensed tolerance cohomology, persistent tolerance modules, and Banaszczyk/Pontryagin duality |
+| [`AdelicPCM/LiquidScaling.lean`](./AdelicPCM/LiquidScaling.lean) | Liquid $r$-ball $\Gamma$-rings $hB_{1,r}^{K_v}$ ($0 < r \le 1$) and radial scaling filtrations |
+| [`AdelicPCM/LiquidBoundaryFrobenius.lean`](./AdelicPCM/LiquidBoundaryFrobenius.lean) | Unit-sphere additive splitting ($r < 1$) and $\mathbb{R}_{>0}$-Frobenius action in the $r \searrow 0$ limit |
+| [`AdelicPCM/MathlibCondensedAdeles.lean`](./AdelicPCM/MathlibCondensedAdeles.lean) | Condensed integral adeles $h\mathcal{O}_{\mathbb{A}_K} \subset h\mathbb{A}_K$, Picard group $\widehat{\operatorname{Pic}}(\operatorname{Spec}\mathcal{O}_K)$, and global sections $\mathfrak{s}[\mu_K]$ |
+| [`AdelicPCM/HomotopyInterfaces.lean`](./AdelicPCM/HomotopyInterfaces.lean) | Homotopy/derived comparison interfaces and interleaved Serre spectral sequence bounds |
+| [`AdelicPCM/WeilArchimedeanBridge.lean`](./AdelicPCM/WeilArchimedeanBridge.lean) | Local tolerance volume ratio ($\operatorname{Tor}_1$ at finite places, Jordan angles at archimedean places) and Weil explicit-formula distributions |
+| [`AdelicPCM/WeilCohomologyDirichlet.lean`](./AdelicPCM/WeilCohomologyDirichlet.lean) | Connes–Meyer scaling cohomology $H^1_{\mathrm{scal}}(\mathcal{X}_K^{\mathrm{cond}})$ and Dirichlet series identities |
+| [`AdelicPCM/WeilToeplitzGeometry.lean`](./AdelicPCM/WeilToeplitzGeometry.lean) | Toeplitz positivity, Weil quadratic form, and Hodge-index reductions |
+| [`AdelicPCM/ArchimedeanShtukas.lean`](./AdelicPCM/ArchimedeanShtukas.lean) | Archimedean liquid untilting, diamond/tilt transitions, and absolute shtuka modifications |
+| [`AdelicPCM/ArchimedeanLanglands.lean`](./AdelicPCM/ArchimedeanLanglands.lean) | Archimedean Weil group representations and local Langlands matching |
+| [`AdelicPCM/TwistorHecke.lean`](./AdelicPCM/TwistorHecke.lean) | Twistor $\mathbb{P}^1$ line bundles, Hecke modifications, and real-structure slopes |
+| [`AdelicPCM/LiquidGammaModules.lean`](./AdelicPCM/LiquidGammaModules.lean) | 33 theorems on liquid archimedean $\Gamma$-rings, residue retracts, non-Euclidean modules, and spherical $K$-theory (also mirrored at top-level [`LiquidGammaModules.lean`](./LiquidGammaModules.lean)) |

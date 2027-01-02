@@ -1,6 +1,6 @@
 name = "GammaGoblinz"
 version = "0.1.0"
-defaultTargets = ["LiquidGammaModules"]
+defaultTargets = ["LiquidGammaModules", "AdelicPCM"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "LiquidGammaModules"
+
+[[lean_lib]]
+name = "AdelicPCM"
