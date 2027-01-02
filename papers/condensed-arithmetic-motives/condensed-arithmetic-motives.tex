@@ -2495,6 +2495,50 @@ $\pi_0$ is $\Pichat(\Xcal_K^{\ntv})$ and whose $\pi_1$ is $\mu_K$, with $\R_{>0}
 acting by translation along the Arakelov degree).
 \end{remark}
 
+\appendix
+
+\section{Lean 4 Verification}
+\label{app:lean-motives}
+
+The core algebraic, archimedean phase-transition, Smirnov-tolerance, and Galois-cohomological
+identities of this paper are machine-checked in Lean~4 (Mathlib~4 \texttt{v4.36.0}, zero
+\texttt{sorry}s, standard axioms only) in the module
+{\footnotesize\ttfamily AdelicPCM.\allowbreak NonadditiveMotives} (archived at
+{\footnotesize\url{https://github.com/hokoridani/gammagoblinz}}), while the homotopy-theoretic
+and $\infty$-categorical localizations are proved classically in the text:
+
+\smallskip
+\noindent\textbf{Module {\footnotesize\ttfamily AdelicPCM.\allowbreak NonadditiveMotives}
+(11 verified theorems and equivalences):}
+\begin{itemize}
+\item Exact base-change universal property of partitions of unity over any commutative ring $A$
+(Theorem~\ref{thm:exact-base-change}):
+{\footnotesize\ttfamily partitionOfUnityEquiv}.
+\item Archimedean phase transition of $\Delta^n_\Gamma(B_{1,r}^{\C})$: exact identification with
+the real topological $n$-simplex $\Delta^n_{\mathrm{top}}$ at $r = 1$, and strict collapse to
+the discrete vertex set $\{e_0, \dots, e_n\}$ for every $0 < r < 1$
+(Theorem~\ref{thm:arch-phase-contraction}(i)):
+{\footnotesize\ttfamily simplex\_r1\_\allowbreak complex\_eq\_top} and
+{\footnotesize\ttfamily simplex\_r\_lt\_\allowbreak one\_collapse\_\allowbreak to\_vertices}.
+\item Three-point Smirnov maps: exact real $3$-chart partition at $r = 1$, impossibility of
+strict charts for $0 < r < 1$, strict exclusion of every non-real $z \in \C \setminus \R$,
+and the sharp complex minimax bound $M(z) \le 2$ with equality iff $z = e^{\pm i\pi/3}$
+(Theorem~\ref{thm:smirnov-maps}(ii)--(iii)):
+{\footnotesize\ttfamily smirnov\_real\_\allowbreak chart\_exists},
+{\footnotesize\ttfamily smirnov\_r\_lt\_\allowbreak one\_fails},
+{\footnotesize\ttfamily smirnov\_complex\_\allowbreak nonreal\_gt\_one},
+{\footnotesize\ttfamily smirnov\_complex\_\allowbreak minimax\_le\_two}, and
+{\footnotesize\ttfamily smirnov\_complex\_\allowbreak minimax\_eq\_\allowbreak two\_iff}.
+\item Real-place $C_2$-cohomology $H^1(C_2, S^1) = 0$ and
+$H^2(C_2, S^1) = \{\pm 1\} \cong \Z/2$ (Theorem~\ref{thm:global-curve-invariants}(iv)):
+{\footnotesize\ttfamily c2\_\allowbreak h1\_\allowbreak circle\_\allowbreak vanishes} and
+{\footnotesize\ttfamily c2\_\allowbreak h2\_\allowbreak circle\_\allowbreak eq\_\allowbreak pm\_\allowbreak one}.
+\item Uniqueness of additive unit-preserving maps from $\Z$ underlying the $1$-categorical
+self-product collapse $h\Z \otimes_{\fs} h\Z \cong h\Z$
+(Theorem~\ref{thm:global-thh-boundaries}(iii)):
+{\footnotesize\ttfamily int\_additive\_\allowbreak hom\_unique}.
+\end{itemize}
+
 % ============================================================================
 \begin{thebibliography}{99}
 

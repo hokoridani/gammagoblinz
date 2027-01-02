@@ -12,3 +12,5 @@ import AdelicPCM.ArchimedeanShtukas
 import AdelicPCM.ArchimedeanLanglands
 import AdelicPCM.TwistorHecke
 import AdelicPCM.LiquidGammaModules
+import AdelicPCM.NonadditiveTannaka
+import AdelicPCM.NonadditiveMotives

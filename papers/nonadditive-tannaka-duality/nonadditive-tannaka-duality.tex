@@ -796,10 +796,13 @@ whence $\Pic(\Comod_{\fs[\mu_2]}) \cong \Z/2$.
 \label{rem:no-rigid-deligne}
 By Theorem~\ref{thm:rigidity-collapse}, any symmetric monoidal subcategory of $\Mod_{\fs}$ in
 which every object is dualizable consists solely of $*$ and $\fs$ (and over $\fs[\mu_2]$, solely
-$*$ and $\fs[\mu_2]$). Nonadditive Tannaka theory is therefore necessarily formulated in the
-cocomplete enriched formalism of Lurie, Brandenburg--Chirvasitu, and Sch\"appi
+$*$ and $\fs[\mu_2]$). Nonadditive Tannaka theory must therefore adopt the cocomplete paradigm
+of Lurie, Brandenburg--Chirvasitu, and Sch\"appi
 \cite{Lurie2004Tannaka,BrandenburgChirvasitu2014,Schappi2018} rather than Deligne's rigid
-abelian axiomatics \cite{Deligne1990}.
+abelian axiomatics \cite{Deligne1990}---yet with $\Ab$-linearity replaced by $\Cpa$-enrichment,
+since finite biproducts are absent (Proposition~\ref{prop:level-blind}), base change over
+$hB_1^{\C}$ brings analytic unitarity into the same category (Section~\ref{sec:archimedean}),
+and additive reconstruction theorems do not apply verbatim.
 \end{remark}
 
 \subsection{Exact polar duality versus \texorpdfstring{$\frac{1}{n}$}{1/n}-scaled tensor duality over \texorpdfstring{$hB_1^{K_v}$}{hB\_1\^{}Kv}}
@@ -1759,6 +1762,47 @@ automorphisms $\GL_n(K)$ yields
 $\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\ntv}) \cong \GL_n(K)\backslash \GL_n(\A_K)/\mathbf{K}_n$.
 \end{proof}
 
+\begin{remark}[Distinguishing isogenous groups across the four-base ladder and the role of crystals]
+\label{rem:isogenous-crystals}
+The four-base ladder $\fs \to \fs[\mu_2] \to hB_1^{\C} \to h\C$ clarifies exactly how nonadditive
+Tannakian categories separate isogenous groups and where crystal structures enter:
+\begin{enumerate}
+\item \emph{Above the monomial wall ($hB_1^{\C}$ and $h\C$):} No extra crystal structure is needed.
+An isogeny $\widetilde{G} \to G$ with finite central kernel $Z$ yields a strict full symmetric
+monoidal embedding $\Rep(G) \hookrightarrow \Rep(\widetilde{G})$ distinguished by the faithful
+central-character grading $\widehat{Z}$, with the center recovered intrinsically via
+$\Aut^\otimes(\mathrm{id}_{\Rep(\widetilde{G})}) \cong Z(\widetilde{G})$. Over $hB_1^{\C}$,
+the spin-$\tfrac{1}{2}$ ball $hB_1^{\C^2}$ carries $-I_2 \neq I_2$, separating $\mathrm{SU}(2)$
+from $\mathrm{SO}(3)$ natively; over $h\C$, $h\Ocal(\SL_2) \supsetneq h\Ocal(\mathrm{PGL}_2)$ are
+distinct native Hopf algebras, and over finite characteristics full faithfulness of
+$h \colon \CRing \hookrightarrow \CAlg(\Cpa)$ already captures inseparable isogenies via nilpotent
+coordinate rings. (By contrast, Grothendieck crystals and Lie algebras are blind to \'etale
+isogenies, since $\mathfrak{sl}_2 \cong \mathfrak{pgl}_2$.)
+\item \emph{Below the monomial wall ($\fs$ and $\fs[\mu_2]$):} Here root subgroups
+$U_\alpha \cong \mathbb{G}_a$ vanish and $G$ projects to its torus normalizer $N_G$ and Tits group
+$\widetilde{W} = N_G(\fs[\mu_2])$. Remarkably, odd-degree isogenies such as
+$\SL_3 \to \mathrm{PGL}_3$ are already separated over $\fs$, because the weight lattice
+$P = \Z^3/\Z(1,1,1)$ and root lattice $Q = \{\sum a_i = 0\}$ are non-isomorphic as $S_3$-modules
+($P_{S_3} = P/Q \cong \Z/3$ whereas $Q_{S_3} = 0$). Even-degree isogenies such as
+$\SL_2 \to \mathrm{PGL}_2$ have $P \cong Q$ as $\Z/2$-modules and collapse over $\fs$, yet are
+immediately separated over $\fs[\mu_2]$ by the Tits extension:
+\[
+  \widetilde{W}(\SL_2) \;\cong\; \Z/4
+  \;\not\cong\;
+  \Z/2 \times \Z/2 \;\cong\; \widetilde{W}(\mathrm{PGL}_2)
+\]
+(and similarly $\widetilde{W}$ separates $\mathrm{SO}_{2n+1}$ from $\mathrm{Sp}_{2n}$).
+\item \emph{Where Kashiwara crystals enter:} What $\fs$ and $\fs[\mu_2]$ genuinely lose is the
+root-subgroup data binding weight spaces into irreducible $G$-representations. If one insists on
+remaining strictly at zero addition ($\fs$ or $\fs[\mu_2]$), recovering the full root datum and
+irreducible decomposition requires adjoining combinatorial raising and lowering operators
+$\tilde{e}_i, \tilde{f}_i$---that is, Kashiwara crystal structure \cite{Kashiwara1991} and the
+coboundary category of crystals \cite{HenriquesKamnitzer2006}. In $\Cpa$, stepping across the
+monomial wall to $hB_1^{\C}$ restores the full continuous unitary symmetry natively without
+imposing crystal operators by hand.
+\end{enumerate}
+\end{remark}
+
 \subsection{Comparison with classical Tannaka duality and native arithmetic motives}
 \label{subsec:classical-motives}
 
@@ -1798,7 +1842,57 @@ rigidity (Theorem~\ref{thm:rigidity-collapse}, Remark~\ref{rem:recognition-gap})
 \end{tabular}
 \end{table}
 
-\begin{remark}[Native arithmetic motives and the Langlands group]
+For a number field $K$, let $W_K$ denote its global Weil group equipped with the absolute value
+homomorphism $\|-\| \colon W_K \twoheadrightarrow \R_{>0}$ \cite{Tate1979}. Given a strict
+topological group extension
+\[
+  1 \longrightarrow \mathcal{K} \longrightarrow \mathcal{L} \longrightarrow W_K \longrightarrow 1
+\]
+of $W_K$ by a compact Hausdorff group $\mathcal{K}$ (such as $W_K$ itself, or any compact
+extension appearing in Arthur's formalism \cite{Arthur2002}), write
+$\mathcal{L}^1 := \ker(\mathcal{L} \to W_K \xrightarrow{\|-\|} \R_{>0})$ for its norm-$1$
+kernel.
+
+\begin{proposition}[Global Weil group, Arthur-type extensions, and $hB_1^{\C}$-descent]
+\label{prop:weil-arthur-descent}
+With notation as above:
+\begin{enumerate}
+\item \emph{Unified reconstruction in $\Cpa$:} The norm-$1$ kernel $\mathcal{L}^1$ is compact
+Hausdorff and $\mathcal{L}$ is locally compact Hausdorff. Consequently, Theorem~\ref{thm:arch-tk}(ii)
+reconstructs $\mathcal{L}^{\mathrm{cond}} \cong \iAut^\otimes_{\Cpa}(\omega_{\mathrm{ball}})$
+over $hB_1^{\C}$ (without $\dagger$-axioms), its profinite Galois quotient $G_K^{\mathrm{cond}}$
+is represented natively over $\fs$ by $\Ocal(G_K) \cong \varinjlim \Gamma^{|G_i|}$
+(Theorem~\ref{thm:profinite-orbit}(i)), and base change along $hB_1^{\C} \hookrightarrow h\C$
+recovers its algebraic representation category over $\C$.
+\item \emph{Boundedness as $hB_1^{\C}$-descent:} A continuous finite-dimensional representation
+$\rho \colon \mathcal{L} \to \GL_n(\C)$ has relatively compact (bounded, i.e., unitarizable)
+image in $\GL_n(\C)$ if and only if the $h\C$-module $h\C^n$ descends along
+$hB_1^{\C} \hookrightarrow h\C$ to an $\mathcal{L}$-invariant Hermitian unit-ball module
+$hB_1^{\C^n} \in \Mod_{hB_1^{\C}}(\Cpa)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), the norm-$1$ global Weil group $W_K^1 := \ker(\|-\| \colon W_K \to \R_{>0})$ is an
+inverse limit of finite extensions of compact norm-$1$ id\`ele class groups $C_L^1$ by
+$\Gal(L/K)$ \cite{Tate1979}, hence compact Hausdorff, and choosing a continuous section of
+$\|-\| \colon W_K \twoheadrightarrow \R_{>0}$ gives $W_K \cong W_K^1 \times \R_{>0}$ (locally
+compact Hausdorff). Because $\mathcal{L} \to W_K$ is a strict topological group extension with
+compact Hausdorff kernel $\mathcal{K}$, the preimage $\mathcal{L}^1$ of $W_K^1$ is a
+compact-by-compact Hausdorff group (hence compact Hausdorff), and $\mathcal{L}$ is locally
+compact Hausdorff. Applying Theorem~\ref{thm:arch-tk}(ii) to $\mathcal{L}$ and
+Theorem~\ref{thm:profinite-orbit}(i) to $G_K$ yields all claims of~(i).
+
+For~(ii), if $C := \overline{\rho(\mathcal{L})} \subset \GL_n(\C)$ is compact, averaging any
+Hermitian inner product on $\C^n$ against normalized Haar measure on $C$ yields a
+$\rho(\mathcal{L})$-invariant Hermitian inner product whose closed unit ball $hB_1^{\C^n}$
+descends $h\C^n$ to $\Mod_{hB_1^{\C}}(\Cpa)$. Conversely, if $\rho(\mathcal{L})$ preserves
+the unit ball $hB_1^{\C^n}$ of a Hermitian inner product on $\C^n$, then
+Theorem~\ref{thm:arch-tk}(i) forces $\rho(\mathcal{L}) \subseteq \Aut_{hB_1^{\C}}(hB_1^{\C^n}) = U(n)$
+with respect to that Hermitian metric, so $\rho(\mathcal{L})$ is relatively compact in $\GL_n(\C)$.
+\end{proof}
+
+\begin{remark}[Native arithmetic motives, Arthur's $\mathcal{L}_K$, and the Ramanujan horizon]
 \label{rem:motives-langlands}
 In Grothendieck's original vision, an abelian rigid heart $\mathcal{MM}_K \subset \mathcal{DM}_K$
 was sought primarily to supply a Tannakian motivic Galois group $G_{\mathrm{mot}}$ governing
@@ -1808,7 +1902,7 @@ derived motivic Hopf algebra can be extracted directly from $\mathcal{DM}_K$ wit
 a $t$-structure, yet classical Betti realization over $\Q$ or $\C$ still sees only the
 complexification $G_{\mathrm{mot}}(\C)$, forgetting archimedean Hodge metrics, compact real
 forms, and integral lattices. Pairing native motives over $\Xcal_K^{\ntv}$ with nonadditive
-Tannaka duality over $hB_1^{\C}$ and $h\Ocal_{\A_K}$ supplies two concrete arithmetic structures
+Tannaka duality over $hB_1^{\C}$ and $h\Ocal_{\A_K}$ clarifies two arithmetic structures
 without waiting for a motivic $t$-structure:
 \begin{enumerate}
 \item \emph{Archimedean polarizations and integral realizations:} Evaluating an enriched Arakelov
@@ -1818,22 +1912,94 @@ complex motivic symmetries to the compact unitary real form inside $U(H_B(M))$--
 Grothendieck's equivalence between Hodge-index positivity and compactness of the real motivic
 group, now built directly into the base ring $hB_1^{\C}$---while global integral structures lie
 in $\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\ntv})$ (Theorem~\ref{thm:monomial-symspace}(ii)).
-\item \emph{A Tannakian home for the global Langlands group $\mathcal{L}_K$:} Langlands'
-conjectured global group $\mathcal{L}_K$ parametrizing tempered automorphic representations of
-$\GL_n(\A_K)$ is not a pro-algebraic group over $\C$, but a locally compact topological group
-combining $G_K$ with compact Lie groups ($SU(2)$, $U(n)$) and archimedean Weil groups $W_{\R}$.
-Classical algebraic Tannaka theory splits profinite groups, compact Lie groups, and algebraic
-groups into three incompatible formalisms; inside $\Cpa$, profinite $G_K$ over $\fs$
-(Theorem~\ref{thm:profinite-orbit}(i)), compact and locally compact groups over $hB_1^{\C}$
-(Theorem~\ref{thm:arch-tk}), and algebraic $G_{\C}$ over $h\C$ coexist in one condensed
-Tannakian category.
+\item \emph{A Tannakian home for Arthur's $\mathcal{L}_K$ and temperedness as integrality:}
+By Proposition~\ref{prop:weil-arthur-descent}, $\Cpa$ provides a single Tannakian category
+housing every Arthur-type locally compact extension $1 \to \mathcal{K} \to \mathcal{L} \to W_K \to 1$
+together with its profinite quotient $G_K$ over $\fs$ and its complexification over $h\C$,
+while Proposition~\ref{prop:weil-arthur-descent}(ii) reformulates temperedness (bounded image)
+as archimedean integrality---descent from $h\C$ to $hB_1^{\C}$. Of course, this leaves the two
+core global conjectures untouched: constructing $\mathcal{L}_K$ itself from cuspidal automorphic
+representations (essentially Langlands functoriality) and proving that every cuspidal automorphic
+representation actually descends from $h\C$ to $hB_1^{\C}$ (the Generalized Ramanujan Conjecture)
+remain wide open.
 \end{enumerate}
 As with Ayoub's weak Tannaka duality, this leaves the classical abelian heart $\mathcal{MM}_K$
 and the Standard Conjectures untouched; what it provides is a working integral, profinite, and
 unitary Tannakian theory already operative on $\Cpa$ and $\Xcal_K^{\ntv}$.
 \end{remark}
 
+\appendix
+
+\section{Lean 4 Verification}
+\label{app:lean-tannaka}
+
+The core combinatorial, linear-algebraic, and functional-analytic obstructions and identities of
+this paper are machine-checked in Lean~4 (Mathlib~4 \texttt{v4.36.0}, zero \texttt{sorry}s,
+standard axioms only) in the module {\footnotesize\ttfamily AdelicPCM.\allowbreak NonadditiveTannaka}
+(archived at {\footnotesize\url{https://github.com/hokoridani/gammagoblinz}}), while the
+categorical, topos-theoretic, and Stone--Weierstrass arguments are proved classically in the text:
+
+\smallskip
+\noindent\textbf{Module {\footnotesize\ttfamily AdelicPCM.\allowbreak NonadditiveTannaka}
+(27 verified theorems and equivalences):}
+\begin{itemize}
+\item Level-blindness of $\fs$ versus $h\B$ and the unenriched $F_2$ generator
+(Proposition~\ref{prop:level-blind}):
+{\footnotesize\ttfamily level\_\allowbreak blindness\_\allowbreak s\_vs\_hB},
+{\footnotesize\ttfamily finp\_\allowbreak smash\_id},
+{\footnotesize\ttfamily finp\_\allowbreak smash\_comp},
+{\footnotesize\ttfamily gammaLevelOneEquiv},
+{\footnotesize\ttfamily card\_\allowbreak gamma\_\allowbreak level\_one}, and
+{\footnotesize\ttfamily card\_\allowbreak gamma4\_\allowbreak ne\_gamma2}.
+\item Pointed idempotent retracts, rigidity collapse over $\fs$ and $\fs[\mu_2]$, and
+$\Pic(\Comod_{\fs[\mu_2]}) \cong \Z/2$ (Lemma~\ref{lem:wedge-not-dual},
+Theorem~\ref{thm:rigidity-collapse}):
+{\footnotesize\ttfamily pointed\_\allowbreak idempotent\_\allowbreak fixed\_image},
+{\footnotesize\ttfamily gamma\_\allowbreak zigzag\_\allowbreak forces\_le\_one}, and
+{\footnotesize\ttfamily s\_mu2\_\allowbreak aut\_and\_\allowbreak comod\_pic}.
+\item Nuclear-norm bound, sharpness of $\frac{1}{n}$-scaled projective coevaluation,
+existence of $\frac{1}{n^2}$ in raw $\Gamma$-tensor, and the rank-$1$ wall ruling out
+$|\lambda| \ge \frac{1}{n}$ in raw $\Gamma$-tensor for $n \ge 2$
+(Proposition~\ref{prop:scaled-duality}(ii)):
+{\footnotesize\ttfamily projective\_\allowbreak tensor\_\allowbreak trace\_\allowbreak le\_\allowbreak nuclear},
+{\footnotesize\ttfamily projective\_\allowbreak coev\_\allowbreak bound},
+{\footnotesize\ttfamily projective\_\allowbreak coev\_\allowbreak one\_\allowbreak over\_\allowbreak n\_\allowbreak sharp},
+{\footnotesize\ttfamily raw\_\allowbreak gamma\_\allowbreak tensor\_\allowbreak one\_\allowbreak over\_\allowbreak n\_\allowbreak sq}, and
+{\footnotesize\ttfamily raw\_\allowbreak gamma\_\allowbreak tensor\_\allowbreak no\_\allowbreak one\_\allowbreak over\_\allowbreak n}.
+\item Orbit-summability obstruction on $\fs \vee \fs$, reindexing invariance of the
+$(h\Z \wedge \Gamma^2)\bra 1 \xrightarrow{\sim} \Z^3$ bucket map, non-existence of a
+coassociative $\Gamma^2$-coaction for the sign $\Z/2$-action in raw $\Gamma\text{-}\Set_*$,
+and tautification kernel $\Z \cdot (1, 1, -1)$ (Theorem~\ref{thm:profinite-orbit}(ii)--(iii)):
+{\footnotesize\ttfamily wedge\_swap\_\allowbreak not\_algebraic},
+{\footnotesize\ttfamily rawZGamma2Bucket\_\allowbreak pushforward},
+{\footnotesize\ttfamily raw\_sign\_\allowbreak action\_no\_\allowbreak coassoc}, and
+{\footnotesize\ttfamily taut\_repair\_\allowbreak kernel\_iff}.
+\item Clifford monoid endomorphisms, automorphisms, and monodromy-transitivity iff $n = 1$
+(Theorems~\ref{thm:clifford-class} and~\ref{thm:pi1-fs}):
+{\footnotesize\ttfamily zmodAddEndEquiv},
+{\footnotesize\ttfamily zmod\_mul\_\allowbreak bijective\_\allowbreak iff\_isUnit}, and
+{\footnotesize\ttfamily monodromy\_\allowbreak transitive\_\allowbreak iff\_eq\_one}.
+\item Automatic archimedean isometry and unitarity of ball-preserving $\C$-linear maps via
+complex polarization without $\dagger$-axioms (Theorem~\ref{thm:arch-tk}):
+{\footnotesize\ttfamily ball\_aut\_\allowbreak preserves\_norm} and
+{\footnotesize\ttfamily ball\_aut\_\allowbreak preserves\_inner}.
+\item Separation of isogenous groups below the monomial wall ($\SL_2 \to \mathrm{PGL}_2$ via
+$\widetilde{W}$ over $\fs[\mu_2]$, and $\SL_3 \to \mathrm{PGL}_3$ via $S_3$-coinvariants over
+$\fs$; Remark~\ref{rem:isogenous-crystals}):
+{\footnotesize\ttfamily tits\_\allowbreak sl2\_\allowbreak vs\_\allowbreak pgl2\_\allowbreak not\_\allowbreak equiv},
+{\footnotesize\ttfamily sl3\_\allowbreak root\_\allowbreak lattice\_\allowbreak coinvariants\_\allowbreak trivial}, and
+{\footnotesize\ttfamily sl3\_\allowbreak weight\_\allowbreak lattice\_\allowbreak coinvariants\_\allowbreak nontrivial}.
+\item Boundedness and unitarity from $hB_1^{\C}$-ball descent and finite-group Weyl averaging
+producing an invariant Hermitian ball (Proposition~\ref{prop:weil-arthur-descent}(ii)):
+{\footnotesize\ttfamily ball\_\allowbreak descent\_\allowbreak implies\_\allowbreak unitary\_\allowbreak and\_\allowbreak bounded} and
+{\footnotesize\ttfamily finite\_\allowbreak group\_\allowbreak averaged\_\allowbreak hermitian\_\allowbreak ball}.
+\end{itemize}
+
 \begin{thebibliography}{99}
+
+\bibitem{Arthur2002}
+J.~Arthur, \emph{A note on the automorphic Langlands group}, Canad.\ Math.\ Bull.\
+\textbf{45} (2002), no.~4, 466--482.
 
 \bibitem{Ayoub2014}
 J.~Ayoub, \emph{L'alg\`ebre de Hopf et le groupe de Galois motiviques d'un corps de
@@ -1886,10 +2052,18 @@ no.~4, 482--489.
 A.~Grothendieck, \emph{Rev\^etements \'etales et groupe fondamental (SGA~1)}, Lecture Notes
 in Math.\ \textbf{224}, Springer-Verlag, Berlin, 1971.
 
+\bibitem{HenriquesKamnitzer2006}
+A.~Henriques and J.~Kamnitzer, \emph{Crystals and coboundary categories}, Duke Math.\ J.\
+\textbf{132} (2006), no.~2, 191--216.
+
 \bibitem{Hokoridani2026Curves}
 A.~Hokoridani, \emph{Condensed partially additive geometry: compactified arithmetic curves
 and the local bridge to Weil's explicit formula}, preprint,
 \href{https://hexagonmath.org/2612.12431v1}{hexagon:2612.12431v1}, December 2026.
+
+\bibitem{Kashiwara1991}
+M.~Kashiwara, \emph{On crystal bases of the $q$-analogue of universal enveloping algebras},
+Duke Math.\ J.\ \textbf{63} (1991), no.~2, 465--516.
 
 \bibitem{Kelly1982}
 G.~M.~Kelly, \emph{Basic Concepts of Enriched Category Theory}, London Math.\ Soc.\ Lecture
@@ -1921,6 +2095,11 @@ G.~Segal, \emph{Categories and cohomology theories}, Topology \textbf{13} (1974)
 \bibitem{Tannaka1939}
 T.~Tannaka, \emph{\"Uber den Dualit\"atssatz der nichtkommutativen topologischen Gruppen},
 Tohoku Math.\ J.\ \textbf{45} (1939), 1--12.
+
+\bibitem{Tate1979}
+J.~Tate, \emph{Number theoretic background}, in \emph{Automorphic Forms, Representations
+and $L$-Functions} (Corvallis, 1977), Proc.\ Sympos.\ Pure Math.\ \textbf{33}, Part~2,
+Amer.\ Math.\ Soc., Providence, RI, 1979, pp.~3--26.
 
 \bibitem{Tatsuuma1967}
 N.~Tatsuuma, \emph{A duality theorem for locally compact groups}, J.\ Math.\ Kyoto Univ.\

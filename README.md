@@ -8,8 +8,8 @@ Rendered papers webpage: [https://hokoridani.github.io/](https://hokoridani.gith
 
 | Paper | PDF | LaTeX source | Preprint / Notes |
 |---|---|---|---|
-| **Nonadditive Tannaka Duality: Enriched Reconstruction, Rigidity Collapse, and Unitarity** (25 pp., Jan 2027) | [`nonadditive-tannaka-duality.pdf`](./papers/nonadditive-tannaka-duality/nonadditive-tannaka-duality.pdf) | [`nonadditive-tannaka-duality.tex`](./papers/nonadditive-tannaka-duality/nonadditive-tannaka-duality.tex) | 5 figures |
-| **Nonadditive Motives: The Universal Interval, Projective Bundles, and Archimedean Realizations** (27 pp., Jan 2027) | [`condensed-arithmetic-motives.pdf`](./papers/condensed-arithmetic-motives/condensed-arithmetic-motives.pdf) | [`condensed-arithmetic-motives.tex`](./papers/condensed-arithmetic-motives/condensed-arithmetic-motives.tex) | Self-contained TikZ figures |
+| **Nonadditive Tannaka Duality: Enriched Reconstruction, Rigidity Collapse, and Unitarity** (27 pp., Jan 2027) | [`nonadditive-tannaka-duality.pdf`](./papers/nonadditive-tannaka-duality/nonadditive-tannaka-duality.pdf) | [`nonadditive-tannaka-duality.tex`](./papers/nonadditive-tannaka-duality/nonadditive-tannaka-duality.tex) | 5 figures; 27 Lean 4 theorems (`AdelicPCM`) |
+| **Nonadditive Motives: The Universal Interval, Projective Bundles, and Archimedean Realizations** (28 pp., Jan 2027) | [`condensed-arithmetic-motives.pdf`](./papers/condensed-arithmetic-motives/condensed-arithmetic-motives.pdf) | [`condensed-arithmetic-motives.tex`](./papers/condensed-arithmetic-motives/condensed-arithmetic-motives.tex) | Self-contained TikZ figures; 11 Lean 4 theorems (`AdelicPCM`) |
 | **Archimedean Liquid Untilting and Absolute Shtukas over $\mathbb{F}_1$** (28 pp., Dec 2026) | [`archimedean-untilting-absolute-shtukas.pdf`](./papers/archimedean-untilting-absolute-shtukas/archimedean-untilting-absolute-shtukas.pdf) | [`archimedean-untilting-absolute-shtukas.tex`](./papers/archimedean-untilting-absolute-shtukas/archimedean-untilting-absolute-shtukas.tex) | 6 figures; 24 Lean 4 theorems (`AdelicPCM`) |
 | **Condensed Partially Additive Geometry: Compactified Arithmetic Curves and the Local Bridge to Weil's Explicit Formula** (44 pp., Dec 2026) | [`condensed-arithmetic-curve-unified.pdf`](./papers/condensed-arithmetic-curve-unified/condensed-arithmetic-curve-unified.pdf) | [`condensed-arithmetic-curve-unified.tex`](./papers/condensed-arithmetic-curve-unified/condensed-arithmetic-curve-unified.tex) | [hexagon:2612.12431v1](https://hexagonmath.org/2612.12431v1); 7 figures; 104 Lean 4 theorems (`AdelicPCM`) |
 | **Liquid Archimedean $\Gamma$-Rings: Residue Retracts, Non-Euclidean Modules, and Spherical $K$-Theory** (35 pp., Dec 2026) | [`liquid-gamma-modules-ktheory.pdf`](./papers/liquid-gamma-modules-ktheory/liquid-gamma-modules-ktheory.pdf) | [`liquid-gamma-modules-ktheory.tex`](./papers/liquid-gamma-modules-ktheory/liquid-gamma-modules-ktheory.tex) | [hexagon:2612.11380v1](https://hexagonmath.org/2612.11380v1); 4 figures; 33 Lean 4 theorems |
@@ -19,7 +19,7 @@ Each paper directory under `papers/` is self-contained and compiles cleanly with
 ## Lean 4 Verification Status
 
 - **Toolchain:** `leanprover/lean4:v4.36.0` (Mathlib 4 `v4.36.0`)
-- **Targets:** `LiquidGammaModules` (standalone top-level copy) and `AdelicPCM` (full 14-module library)
+- **Targets:** `LiquidGammaModules` (standalone top-level copy) and `AdelicPCM` (full 16-module library)
 - **Axiom & sorry audit:** **0 `sorry`s**, standard Lean/Mathlib axioms only
 
 ```bash
@@ -45,3 +45,5 @@ lake build
 | [`AdelicPCM/ArchimedeanLanglands.lean`](./AdelicPCM/ArchimedeanLanglands.lean) | Archimedean Weil group representations and local Langlands matching |
 | [`AdelicPCM/TwistorHecke.lean`](./AdelicPCM/TwistorHecke.lean) | Twistor $\mathbb{P}^1$ line bundles, Hecke modifications, and real-structure slopes |
 | [`AdelicPCM/LiquidGammaModules.lean`](./AdelicPCM/LiquidGammaModules.lean) | 33 theorems on liquid archimedean $\Gamma$-rings, residue retracts, non-Euclidean modules, and spherical $K$-theory (also mirrored at top-level [`LiquidGammaModules.lean`](./LiquidGammaModules.lean)) |
+| [`AdelicPCM/NonadditiveTannaka.lean`](./AdelicPCM/NonadditiveTannaka.lean) | 27 theorems/equivalences on level-blindness ($F_2$), rigidity collapse, $\frac{1}{n}$-scaled vs. raw $\Gamma$-tensor duality, orbit-summability and tautness repair, Clifford monoids, automatic archimedean unitarity, isogenous separation, and $hB_1^{\mathbb{C}}$-ball descent |
+| [`AdelicPCM/NonadditiveMotives.lean`](./AdelicPCM/NonadditiveMotives.lean) | 11 theorems/equivalences on $\Delta^n_\Gamma$ base change and $r = 1$ phase transition, three-point Smirnov maps and complex minimax $\tau = 2$ at $e^{\pm i\pi/3}$, $C_2$-Brauer cohomology, and $h\mathbb{Z} \otimes_{\mathfrak{s}} h\mathbb{Z} \cong h\mathbb{Z}$ |
