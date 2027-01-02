@@ -1,0 +1,1939 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fourier}
+\DeclareMathAlphabet{\mathcal}{U}{eus}{m}{n}
+\linespread{1.05}
+\usepackage[margin=1.1in]{geometry}
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\textup{(\theenumi)}}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{microtype}
+\definecolor{linkink}{HTML}{16426B}
+\definecolor{citeink}{HTML}{1B5E63}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=citeink,urlcolor=linkink,bookmarksdepth=2]{hyperref}
+
+% --- Refined AMS editorial typography ---
+\makeatletter
+\def\@settitle{\begin{center}%
+  \vspace*{-36pt}%
+  \baselineskip17\p@\relax
+  \bfseries\Large
+  \@title
+\end{center}}
+\def\@setauthors{%
+  \begingroup
+  \def\thanks{\protect\thanks@warning}%
+  \trivlist
+  \centering\footnotesize \@topsep18\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \author@andify\authors
+  \def\\{\protect\linebreak}%
+  {\large\scshape\authors}\\[5pt]
+  \ifx\@empty\contribs
+  \else
+    ,\penalty-3 \space \@setcontribs
+    \@closetoccontribs
+  \fi
+  {\color{black!28}\rule{0.28\textwidth}{0.45pt}}%
+  \endtrivlist
+  \endgroup
+}
+\def\@secnumfont{\bfseries}
+\def\section{\@startsection{section}{1}%
+  \z@{.85\linespacing\@plus\linespacing}{.45\linespacing}%
+  {\normalfont\large\bfseries}}
+\def\subsection{\@startsection{subsection}{2}%
+  \z@{.65\linespacing\@plus.5\linespacing}{.3\linespacing}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% --- Theorem apparatus (numbered section.subsection.item) ---
+\makeatletter
+\newcounter{canonitem}[subsection]
+\@addtoreset{canonitem}{section}
+\renewcommand{\thecanonitem}{\thesubsection.\arabic{canonitem}}
+\providecommand{\theHcanonitem}{}\renewcommand{\theHcanonitem}{\theHsubsection.\arabic{canonitem}}
+\makeatother
+\theoremstyle{plain}
+\newtheorem{theorem}[canonitem]{Theorem}
+\newtheorem{proposition}[canonitem]{Proposition}
+\newtheorem{lemma}[canonitem]{Lemma}
+\newtheorem{corollary}[canonitem]{Corollary}
+\newtheorem{conjecture}[canonitem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[canonitem]{Definition}
+\newtheorem{example}[canonitem]{Example}
+\newtheorem{remark}[canonitem]{Remark}
+\numberwithin{equation}{subsection}
+\makeatletter
+\AddToHook{env/theorem/begin}{\@beginparpenalty=10000}
+\AddToHook{env/proposition/begin}{\@beginparpenalty=10000}
+\AddToHook{env/lemma/begin}{\@beginparpenalty=10000}
+\AddToHook{env/corollary/begin}{\@beginparpenalty=10000}
+\AddToHook{env/definition/begin}{\@beginparpenalty=10000}
+\AddToHook{env/conjecture/begin}{\@beginparpenalty=10000}
+\AddToHook{env/example/begin}{\@beginparpenalty=10000}
+\makeatother
+
+% --- Macros ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\fs}{\mathfrak{s}}
+\newcommand{\Epa}{\mathcal{E}_{+}}
+\newcommand{\Cpa}{\mathcal{C}_{+}}
+\newcommand{\Tdisj}{\mathcal{T}_{+}^{\mathrm{disj}}}
+\newcommand{\CRing}{\mathrm{CRing}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Finp}{\mathrm{Fin}_*}
+\newcommand{\ProFin}{\mathrm{ProFin}_\kappa}
+\newcommand{\ExDisc}{\mathrm{ExDisc}_\kappa}
+\newcommand{\Cond}{\mathrm{Cond}}
+\newcommand{\Set}{\mathrm{Set}}
+\newcommand{\Ab}{\mathrm{Ab}}
+\newcommand{\Grp}{\mathrm{Grp}}
+\newcommand{\CAlg}{\mathrm{CAlg}}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\Comod}{\mathrm{Comod}}
+\newcommand{\QCoh}{\mathrm{QCoh}}
+\newcommand{\Fib}{\mathrm{Fib}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\Sh}{\mathrm{Sh}}
+\newcommand{\Fun}{\mathrm{Fun}}
+\newcommand{\Rep}{\mathrm{Rep}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\iHom}{\underline{\operatorname{Hom}}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\iEnd}{\underline{\operatorname{End}}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\iAut}{\underline{\operatorname{Aut}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Cont}{\operatorname{Cont}}
+\newcommand{\Et}{\mathrm{Et}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\bra}[1]{\langle #1 \rangle}
+\newcommand{\pt}{_{+}}
+\newcommand{\ntv}{\mathrm{ntv}}
+
+\title[Nonadditive Tannaka Duality]{Nonadditive Tannaka Duality:\\
+Enriched Reconstruction, Rigidity Collapse, and Unitarity}
+\author{Aata Hokoridani}
+\date{January 2027}
+
+\begin{document}
+
+\begin{abstract}
+We develop Tannaka duality in the closed symmetric monoidal category $\Cpa = \Cond(\Epa)$ of
+condensed partially additive sets, whose commutative $\Gamma$-rings interpolate from zero
+addition ($\fs$, $\fs[\mu_2]$), through archimedean unit balls ($hB_1^{\R}, hB_1^{\C}$), to
+total addition ($hR$). Enriched affine reconstruction identifies $\CAlg(\Cpa)(A,B)$ with
+$\Cpa$-enriched cocontinuous strong monoidal functors $\Mod_A \to \Mod_B$. Over $\fs$ and $\fs[\mu_2]$ nonzero dualizable objects collapse to the unit ($\Pic = 1$),
+whereas over $hB_1^{\C}$ exact polar duality coexists with $\frac{1}{n}$-scaled tensor
+dualizability (matching the nuclear norm $\|I_n\|_\pi = n$).
+A unified enriched proof recovers $\Spec(H)$ for every native Hopf algebra $H \in \CAlg(\Cpa)$
+(covering profinite groups $\Ocal(G) \cong \varinjlim \Gamma^{|G_i|}$ and classical group
+schemes), while finite \'etale $\fs$-algebras correspond to pointed Clifford monoids, yielding
+$\pi_1^{\text{\'et}}(\Spec\fs) \cong \widehat{\Z}^\times$. Over $hB_1^{\C}$, ball automorphisms
+are automatically unitary, recovering Tannaka--Krein and Tatsuuma without $\dagger$-axioms,
+realizing all Artin representations, and identifying symmetric spaces $G(K_v)/K_v^{\max}$ with
+ball structures on fiber functors.
+\end{abstract}
+
+\subjclass[2020]{Primary 18M15, 14A20; Secondary 14F35, 22C05, 11R32}
+\keywords{Nonadditive Tannaka duality, condensed $\Gamma$-rings, rigidity collapse,
+Clifford monoids, Tannaka--Krein duality, archimedean unitarity}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Classical Tannaka duality spans three separate worlds: \emph{algebraic} reconstruction of
+group schemes and stacks \cite{SaavedraRivano1972,DeligneMilne1982,Deligne1990,Lurie2004Tannaka,BrandenburgChirvasitu2014,BhattHalpernLeistner2017,Schappi2018},
+\emph{analytic} reconstruction of compact and locally compact groups from unitary representations
+\cite{Tannaka1939,Krein1949,Tatsuuma1967} (requiring a $\dagger$-involution to separate $K$ from
+$K_{\C}$), and \emph{profinite} reconstruction of $\pi_1^{\text{\'et}}$ \cite{GrothendieckSGA1}.
+We study nonadditive Tannaka duality, where addition is internal data inside $\Cpa = \Cond(\Epa)$
+\cite{Segal1974,ConnesConsani2016,ClausenScholze2019,Hokoridani2026Curves}; as shorthand for this
+nonadditive setting we sometimes write \emph{native} (contracting \emph{non-additive}), using
+$(-)^{\ntv}$ to distinguish native objects from additive ones.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.82\textwidth]{fig1_tannaka_ladder.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.11, 1.07) {$\fs$ (``$h\F_1$'')};
+    \node[font=\footnotesize\bfseries] at (0.36, 1.07) {$\fs[\mu_2]$};
+    \node[font=\footnotesize\bfseries] at (0.60, 1.07) {$hB_1^{\C}$ (unit ball)};
+    \node[font=\footnotesize\bfseries] at (0.86, 1.07) {$h\C$ (additive)};
+    \node[font=\scriptsize] at (0.11, -0.07) {$\Aut = S_n$};
+    \node[font=\scriptsize] at (0.36, -0.07) {$\Aut = W(B_n)$};
+    \node[font=\scriptsize] at (0.60, -0.07) {$\Aut = U(n)$};
+    \node[font=\scriptsize] at (0.86, -0.07) {$\Aut = \GL_n(\C)$};
+    \node[font=\scriptsize, text=black!75] at (0.11, -0.20) {profinite $G^{\const}$ (rigid collapse)};
+    \node[font=\scriptsize, text=black!75] at (0.36, -0.20) {Tits $\widetilde{W}$ ($\Aut = \mu_2$)};
+    \node[font=\scriptsize, text=black!75] at (0.60, -0.20) {compact $K$ ($\frac{1}{n}$-scaled)};
+    \node[font=\scriptsize, text=black!75] at (0.86, -0.20) {reductive $K_{\C}$ (rigid)};
+  \end{scope}
+\end{tikzpicture}
+\vspace{-4pt}
+\caption{The four-base Tannaka ladder in $\Cpa = \Cond(\Epa)$. Increasing additivity along
+$\fs \to \fs[\mu_2] \to hB_1^{\C} \to h\C$ promotes rank-$n$ automorphisms along
+$S_n \subset W(B_n) \subset U(n) \subset \GL_n(\C)$, unifying profinite and Weyl reconstruction,
+Tannaka--Krein unitarity without $\dagger$-axioms, and classical rigid Tannaka duality
+(Theorems~\ref{thm:affine-tannaka}, \ref{thm:rigidity-collapse}, \ref{thm:hopf-recon},
+and~\ref{thm:arch-tk}).}
+\label{fig:tannaka-ladder}
+\end{figure}
+
+Along the ladder of commutative $\Gamma$-ring bases $\fs \to \fs[\mu_2] \to hB_1^{\C} \to h\C$
+in $\Cpa$ (Figure~\ref{fig:tannaka-ladder}), four structural phenomena emerge and connect the
+three classical branches of Tannaka duality:
+\begin{enumerate}
+\item \emph{Addition moves into the enrichment} (Section~\ref{sec:affine}): For $A, B \in \CAlg(\Cpa)$,
+base change induces an equivalence $\CAlg(\Cpa)(A, B) \simeq \Fun^{\otimes,\mathrm{cocont}}_{\Cpa}(\Mod_A, \Mod_B)$
+(Theorem~\ref{thm:affine-tannaka}), specializing on special modules over $hR$ to classical affine
+Tannaka duality. Because finite coproducts (wedges $\vee$) differ from finite products ($\times$)
+in $\Cpa$ and representables satisfy $\Gamma^k \cong \fs^{\times k}$, ordinary $\Set$-enriched
+endomorphisms see only the multiplicative shadow $A\bra 1(*)$, and an explicit $\Set$-enriched
+cocontinuous strong monoidal endofunctor $F_2 \colon \Gamma\text{-}\Set_* \to \Gamma\text{-}\Set_*$
+with $F_2(\fs) = \fs$ and $F_2(\Gamma^2) = \Gamma^4$ refutes unenriched reconstruction already
+for $A = B = \fs$ (Proposition~\ref{prop:level-blind}).
+\item \emph{Rigidity is created by total addition} (Section~\ref{sec:rigidity}): Over $\fs$ and
+$\fs[\mu_2]$ (in both $\Gamma\text{-}\Set_*$ and $\Epa$), every dualizable object is a retract of
+a single representable block, forcing all nonzero dualizable objects to be isomorphic to the unit
+($\Pic(\fs) = 1$, $\Pic(\fs[\mu_2]) = 1$ with $\Aut_{\fs[\mu_2]}(\fs[\mu_2]) = \mu_2$, while
+$\Pic(\Comod_{\fs[\mu_2]}) \cong \Z/2$ carries the sign line; Theorem~\ref{thm:rigidity-collapse}).
+Over the archimedean ball $hB_1^{K_v}$ ($K_v \in \{\R,\C\}$), exact polar duality holds at
+norm~$1$, while $hB_1^{K_v^n}$ ($n \ge 2$) admits no coevaluation of scale $\ge \frac{1}{n}$ in
+the raw $\Gamma$-tensor product $hB_1^V \otimes_{hB_1^{K_v}} hB_1^{V^*}$ (where scale $\frac{1}{n^2}$
+exists) and admits the sharp $\frac{1}{n}$-scaled coevaluation in its totally convex projective
+completion $hB_1^{V \otimes_\pi V^*}$ (Proposition~\ref{prop:scaled-duality}); full rigidity
+appears precisely on special $hK_v$-modules (whereas wedges $hK_v \vee hK_v$ remain non-dualizable).
+\item \emph{Universal native Hopf reconstruction and $\pi_1^{\text{\'et}}(\Spec\fs)$}
+(Sections~\ref{sec:hopf}--\ref{sec:etale}): For every native Hopf algebra
+$H \in \CAlg(\Cpa)$, a short enriched argument proves
+$\iAut^\otimes_{\Cpa}(\omega) \xrightarrow{\sim} \Spec(H)$ on $\Comod_H(\Cpa)$
+(Theorem~\ref{thm:hopf-recon}), subsuming diagonalizable groups $D(M)$, finite constant groups
+$W^{\const}$ (including Tits' finite extended Weyl groups $\widetilde{W}$), profinite groups
+$G^{\const}$ via $\Ocal(G) \cong \varinjlim_i \Gamma^{|G_i|}$,
+and all classical affine group schemes $h\Ocal(G)$. In raw $\Gamma$-sets, $(h\Z \wedge \Gamma^2)\bra 1 \cong \Z^3 \neq \Z^2$
+obstructs even the sign $\Z/2$-action on $h\Z$ from lifting to a $\Gamma^2$-coaction; passing to
+taut $\Cpa$ repairs $hA \otimes_{\mathrm{cond}} \Gamma^{|W|} \xrightarrow{\sim} (hA)^{\times W}$,
+while algebraicity of finite-group actions on general modules is strictly orbit-summability
+(Theorem~\ref{thm:profinite-orbit}). Over $\Spec(\fs)$, indecomposable finite \'etale covers are
+classified by finite commutative pointed Clifford monoids (Theorem~\ref{thm:clifford-class}),
+yielding $\pi_1^{\text{\'et}}(\Spec\fs) \cong \widehat{\Z}^\times \cong \Gal(\Q^{\mathrm{ab}}/\Q)$
+with universal-cover endomorphism monoid $\widehat{\Z} \supset \N^\times$ (Theorem~\ref{thm:pi1-fs}),
+while pinpointing the exact additive obstructions to Grothendieck's Galois correspondence.
+\item \emph{Archimedean Tannaka--Krein without $\dagger$-axioms} (Section~\ref{sec:archimedean}):
+Over $hB_1^{\C}$, module automorphisms of any Hilbert unit ball $hB_1^{\Hcal}$ (equipped with the
+norm topology) are automatically unitary ($\Aut_{hB_1^{\C}}(hB_1^{\Hcal}) = U(\Hcal)$). Evaluating
+automorphisms of the ball fiber functor on condensed cotensors $\Cont(S, hB_1^V)$ recovers any
+compact Hausdorff group $K^{\mathrm{cond}}$ (and any locally compact group $G^{\mathrm{cond}}$
+via Tatsuuma) without auxiliary $\dagger$-axioms, while base change to $h\C$ yields $K_{\C}$
+(Theorem~\ref{thm:arch-tk}). Over $hB_1^{\C}$ the monomial wall
+$\GL_{n,\fs}(A) = A\bra 1(*)^\times \wr S_n$ breaks: every Artin representation
+$\rho \colon G_K \to U(n)$ (for $G_K := \Gal(\overline{K}/K)$, including non-solvable icosahedral
+representations) defines a norm-$\le 1$ coaction into $\iHom_{\Cpa}(G_{K,+}^{\mathrm{cond}}, hB_1^{\C^n})$,
+and Cartan $hB_1^{K_v}$-ball structures on $\omega_{hK_v}$ parametrize the Riemannian symmetric
+space $G(K_v)/K_v^{\max}$ (Theorem~\ref{thm:monomial-symspace}).
+\end{enumerate}
+
+From Grothendieck's Tannakian viewpoint, unifying these four phenomena inside $\Cpa$ addresses two
+structural limitations of classical additive Tannaka theory at once (Subsection~\ref{subsec:classical-motives}).
+First, because classical algebraic Tannaka duality works over an additive field ($\Q$ or $\C$), it
+both places the construction of a motivic Galois group behind the abelian motivic $t$-structure and
+forgets archimedean Hodge metrics, compact real forms, and integral adelic lattices; working
+cocompletely over $hB_1^{\C}$ and $h\Ocal_{\A_K}$ recovers integral lattices and unitary
+positivity directly from the base ring without waiting for a $t$-structure. Second, arithmetic
+symmetry groups such as Langlands' conjectured global group $\mathcal{L}_K$ are locally compact
+topological groups combining profinite Galois groups $G_K$ with compact Lie groups ($SU(2)$,
+$U(n)$) and archimedean Weil groups $W_{\R}$, and therefore do not sit inside purely
+pro-algebraic Tannaka theory; placing profinite $G_K$ over $\fs$, compact and locally compact
+groups over $hB_1^{\C}$, and algebraic $G_{\C}$ over $h\C$ gathers all three into one condensed
+Tannakian category.
+
+\subsection{Notation and conventions}
+\label{subsec:notation}
+
+Fix an uncountable strong limit cardinal $\kappa$ (for instance $\kappa = \beth_\omega$ in
+$\mathrm{ZFC}$) and the coherent site $\ProFin$ of $\kappa$-small profinite sets with finite
+jointly surjective coverings \cite{ClausenScholze2019}; let $\ExDisc \subset \ProFin$ be the
+full subcategory of extremally disconnected compact Hausdorff spaces (projective in $\ProFin$ by
+Gleason's theorem \cite{Gleason1958}). For any complete $1$-category $\mathcal{C}$,
+$\Cond(\mathcal{C}) := \Sh(\ProFin, \mathcal{C}) \simeq \Fun^\times(\ExDisc^{\mathrm{op}}, \mathcal{C})$.
+
+Let $\Finp$ be the skeleton of pointed finite sets $\bra n = \{*, 1, \dots, n\}$ (smash product
+$\bra n \wedge \bra m = \bra{nm}$), with inert Segal projections $p_i \colon \bra n \to \bra 1$
+($1 \le i \le n$) and fold map $\nabla_n \colon \bra n \to \bra 1$. A reduced $\Gamma$-set is a
+functor $X \colon \Finp \to \Set_*$ with $X\bra 0 = \{*\}$ (category $\Gamma\text{-}\Set_*$ with
+Day convolution $\wedge$ \cite{Day1970,Lydakis1999}, representables $\Gamma^k := \Finp(\bra k, -)$,
+and monoidal unit $\fs := \Gamma^1$, informally ``$h\F_1$''); it is \emph{taut} (a partially
+additive set, forming the reflective subcategory $\Epa \subset \Gamma\text{-}\Set_*$) if every
+Segal map $\sigma_n = (X(p_1), \dots, X(p_n)) \colon X\bra n \to X\bra 1^n$ is injective.
+We set $\Cpa := \Cond(\Epa) = \Sh(\ProFin, \Epa)$ with taut reflection
+$(-)^\ddagger_{\mathrm{cond}} \colon \Cond(\Gamma\text{-}\Set_*) \to \Cpa$, localized tensor
+product $X \otimes_{\mathrm{cond}} Y := (X \wedge_{\mathrm{cond}} Y)^\ddagger_{\mathrm{cond}}$,
+unit $\fs$, and internal hom $\iHom_{\Cpa}(Y, Z)$ (which stays in $\Cpa$ whenever $Z \in \Cpa$,
+making $(\Cpa, \otimes_{\mathrm{cond}}, \fs)$ locally presentable and closed symmetric monoidal
+\cite[Theorem~2.1.2]{Hokoridani2026Curves}). For discrete $\Epa$, we write $\otimes_{\mathrm{taut}}$
+for the taut tensor product $(X \wedge Y)^\ddagger$.
+
+Every abelian group (or commutative monoid) $A$ yields a taut $\Gamma$-set $hA$ with
+$hA\bra n := A^n$ and fold given by addition, sending commutative rings to $\CAlg(\Cpa)$.
+For an unpointed commutative monoid $M$, $\fs[M]$ denotes the monoid $\Gamma$-ring with
+$\fs[M]\bra n := \bigvee_{i=1}^n M_+$ (adjoining a disjoint zero $0$); for a \emph{pointed}
+commutative monoid $M_0$ (already carrying a multiplicative zero $0$), we write $\fs_0[M_0]$ for
+the pointed monoid $\Gamma$-ring with $\fs_0[M_0]\bra n := \bigvee_{i=1}^n M_0$ (sharing the
+basepoint $0$, so $\fs[M] = \fs_0[M_+]$). In particular $\mu_n \subset \C^\times$ is the group
+of $n$-th roots of unity, $\fs[\mu_2]$ has level-$1$ set $\{0, 1, -1\}$, and $W(B_n) := \mu_2 \wr S_n$
+is the hyperoctahedral wreath product. For $K_v \in \{\R, \C\}$ and a normed $K_v$-vector space
+$V$, the unit-ball $\Gamma$-module $hB_1^V \in \Cpa$ has
+$(hB_1^V)\bra n := \{(v_1, \dots, v_n) \in V^n : \sum_{i=1}^n \|v_i\| \le 1\}$ equipped with the
+\emph{norm} topology (compactly generated Hausdorff, hence embedding fully faithfully into $\Cpa$)
+and fold $(v_1, \dots, v_n) \mapsto \sum_i v_i$; in particular $hB_1^{K_v} \in \CAlg(\Cpa)$ is the
+archimedean unit-ball $\Gamma$-ring \cite{ConnesConsani2016,Hokoridani2026Curves}. Throughout we
+identify discrete $\Epa$ and $\kappa$-compactly generated weakly Hausdorff topological partially
+additive sets with their condensations \cite[Theorem~2.1.2(iii)]{Hokoridani2026Curves},
+retaining $(-)^{\mathrm{cond}}$ only where the condensation functor is emphasized.
+
+For $A \in \CAlg(\Cpa)$, $\Mod_A := \Mod_A(\Cpa)$ is the $\Cpa$-enriched closed symmetric monoidal
+category of $A$-modules with tensor product $\otimes_A$ and internal hom $\iHom_A(-,-)$,
+$\Pic(A)$ denotes the Picard group of isomorphism classes of $\otimes_A$-invertible $A$-modules,
+and $\Spec(A) := \Hom_{\CAlg(\Cpa)}(A, -) \colon \CAlg(\Cpa) \to \Set$ denotes the affine
+functor of points inside the disjointness topos $\Tdisj := \Sh(\Aff_+^{\mathrm{split}}, J_{\mathrm{disj}})$
+of \cite[Definition~3.1.1]{Hokoridani2026Curves} (where $\Aff_+^{\mathrm{split}} = (\CAlg(\Cpa)_\lambda^{\mathrm{split}})^{\mathrm{op}}$
+for a regular cutoff $\lambda > 2^\kappa$). For a number field $K$, $\A_K$ is its adele ring,
+$G_K := \Gal(\overline{K}/K) \in \ProFin$, and $\Herm_n^+(K_v)$ denotes positive-definite
+Hermitian $n \times n$ matrices over $\C$ (respectively symmetric positive-definite matrices
+$\Sym_n^+(\R)$ when $K_v = \R$).
+
+% ============================================================================
+\section{Enriched Affine Reconstruction and Level-Blindness}
+\label{sec:affine}
+
+Classically, any cocontinuous functor between module categories over commutative rings is
+automatically additive because finite coproducts and finite products coincide. In $\Cpa$ this
+coincidence fails: finite coproducts are wedges $\vee$ while finite products are levelwise
+products $\times$. Subsection~\ref{subsec:affine-recon} establishes enriched affine Tannaka
+duality in $\Cpa$ and recovers the classical statement on special modules; Subsection~\ref{subsec:level-blind}
+exhibits the exact level-blindness of unenriched functors; and Subsection~\ref{subsec:descent-qcoh}
+develops comonadic descent, $\PP^1_{\fs}$, and $\QCoh([\ast/G])$.
+
+\subsection{Enriched affine Tannaka duality}
+\label{subsec:affine-recon}
+
+For any $A \in \CAlg(\Cpa)$, $\Mod_A$ is enriched, tensored, and cotensored over $\Cpa$: for
+$X \in \Cpa$ and $M, N \in \Mod_A$, the tensoring is $X \otimes_{\mathrm{cond}} M$ (with $A$
+acting on $M$) and the enriched hom-object $\iHom_A(M, N) \in \Cpa$ satisfies
+\begin{equation}
+\label{eq:enriched-hom-levels}
+  \iHom_A(M, N)\bra k(S)
+  \;\cong\;
+  \Hom_{\Mod_A}\!\bigl((S_+^{\mathrm{cond}} \otimes_{\mathrm{cond}} \Gamma^k) \otimes_{\mathrm{cond}} M,\; N\bigr)
+  \qquad (k \ge 0,\; S \in \ProFin),
+\end{equation}
+whose level-$1$ underlying set $\iHom_A(M, N)\bra 1(*)$ is the ordinary hom-set $\Hom_{\Mod_A}(M, N)$.
+We write $\Fun^{\otimes,\mathrm{cocont}}_{\Cpa}(\Mod_A, \Mod_B)$ for the groupoid of $\Cpa$-enriched,
+enriched-cocontinuous (preserving ordinary small colimits and tensorings by $\Cpa$ \cite{Kelly1982}),
+strong symmetric monoidal functors $\Mod_A \to \Mod_B$ and $\Cpa$-enriched monoidal natural
+isomorphisms.
+
+\begin{lemma}[Representables as products and level extraction]
+\label{lem:gamma-levels}
+Let $A \in \CAlg(\Cpa)$ and $M \in \Mod_A$.
+\begin{enumerate}
+\item For every $k \ge 0$, $\Gamma^k \cong \fs^{\times k}$ in $\Gamma\text{-}\Set_*$ and in $\Cpa$.
+For $k \ge 2$ and any nonzero $A \in \CAlg(\Cpa)$, the canonical map
+$\bigvee_{i=1}^k A \to \Gamma^k \otimes_{\mathrm{cond}} A$ is not an isomorphism.
+\item For every $k \ge 0$ and $S \in \ProFin$, there is a natural bijection
+\[
+  \Hom_{\Mod_A}\!\bigl((S_+^{\mathrm{cond}} \otimes_{\mathrm{cond}} \Gamma^k) \otimes_{\mathrm{cond}} A,\; M\bigr)
+  \;\cong\; M\bra k(S).
+\]
+Consequently $\iHom_A(A, M) \cong M$ in $\Cpa$ and $\iEnd_A(A) \cong A$ in $\CAlg(\Cpa)$,
+whereas the unenriched endomorphism monoid $\End_{\Mod_A}(A) \cong A\bra 1(*)$ retains only
+the underlying pointed multiplicative monoid of~$A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), $\Gamma^k\bra m = \Finp(\bra k, \bra m) = \bra m^{\times k} = (\fs^{\times k})\bra m$
+naturally in $\bra m \in \Finp$; since $\fs$ is taut and $\Epa$ is closed under limits, $\Gamma^k$
+lies in $\Epa \hookrightarrow \Cpa$. Already for $A = \fs$ and $k = 2$, $\Gamma^2\bra 1 = \{*, 1\}^2$
+has $4$ elements (including the fold map $\nabla_2 \colon \bra 2 \to \bra 1$), whereas
+$(\fs \vee \fs)\bra 1$ has $3$ elements. For any nonzero $A \in \CAlg(\Cpa)$, the unit
+$\fs \to A$ satisfies $1 \ne 0$; in $(\bigvee_{i=1}^k A)\bra 1(*)$ every nonzero element lies in a
+single wedge summand and is killed by all but one coordinate projection onto $A$, whereas the
+image of $\nabla_k \in \Gamma^k\bra 1$ under $\Gamma^k \to \Gamma^k \otimes_{\mathrm{cond}} A$
+maps to $1 \in A\bra 1(*)$ under every projection $\Gamma^k \otimes_{\mathrm{cond}} A \to A$
+induced by $i_j \colon \bra 1 \hookrightarrow \bra k$ (so it cannot lie in the wedge).
+
+For~(ii), the free--forgetful adjunction $(-) \otimes_{\mathrm{cond}} A \dashv U_A$ and enriched
+Yoneda give
+\[
+  \Hom_{\Mod_A}\!\bigl((S_+^{\mathrm{cond}} \otimes_{\mathrm{cond}} \Gamma^k) \otimes_{\mathrm{cond}} A,\, M\bigr)
+  \;\cong\;
+  \Hom_{\Cpa}(S_+^{\mathrm{cond}} \otimes_{\mathrm{cond}} \Gamma^k, M)
+  \;\cong\; M\bra k(S).
+\]
+Setting $M = A$ identifies $\iEnd_A(A) \cong A$ as commutative $\Gamma$-rings via unitality of
+composition, while evaluating at $k = 1$ and $S = *$ yields $\End_{\Mod_A}(A) \cong A\bra 1(*)$.
+\end{proof}
+
+Before stating affine reconstruction, fix two pieces of notation. For $A, B \in \CAlg(\Cpa)$,
+given $\varphi \in \CAlg(\Cpa)(A, B)$ write $\varphi_! := B \otimes_A - \colon \Mod_A \to \Mod_B$
+for base change; conversely, for an enriched cocontinuous strong monoidal functor
+$F \colon \Mod_A \to \Mod_B$, write $\varphi_F \colon A \to B$ for the induced morphism
+\[
+  A \;\cong\; \iEnd_A(A) \;\xrightarrow{\;F\;}\; \iEnd_B(FA) \;\cong\; B.
+\]
+Furthermore, for any ordinary commutative ring $R$, the category $\Cond(\Mod_R)$ of condensed
+$R$-modules embeds into $\Mod_{hR}(\Cpa)$ (and discrete $\Mod_R$ embeds into $\Mod_{hR}(\Epa)$)
+as the reflective full subcategory of \emph{special} (totally additive) $hR$-modules---those $M$
+whose Segal maps $\sigma_n \colon M\bra n \to M\bra 1^n$ are isomorphisms (turning wedges
+$hR \vee hR$ into biproducts $h(R^2)$).
+
+\begin{theorem}[Enriched affine Tannaka duality in $\Cpa$]
+\label{thm:affine-tannaka}
+For $A, B \in \CAlg(\Cpa)$, the assignments $\varphi \mapsto \varphi_!$ and $F \mapsto \varphi_F$
+form mutually inverse equivalences between the discrete groupoid $\CAlg(\Cpa)(A, B)$ and
+$\Fun^{\otimes,\mathrm{cocont}}_{\Cpa}(\Mod_A, \Mod_B)$ (and identically in $\Gamma\text{-}\Set_*$
+and $\Epa$). Specializing to $A = hR$, $B = hS$ for commutative rings $R, S$ and restricting to
+the special subcategories recovers the classical equivalences
+\[
+  \CRing(R, S) \;\simeq\; \Fun^{\otimes,\mathrm{cocont}}(\Mod_R, \Mod_S),
+  \qquad
+  \CRing(R, S) \;\simeq\; \Fun^{\otimes,\mathrm{cocont}}_{\Cpa}\bigl(\Cond(\Mod_R),\, \Cond(\Mod_S)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Because $F$ is $\Cpa$-enriched, it acts on enriched hom-objects; strong monoidality supplies a
+canonical isomorphism $FA \cong B$ in $\Mod_B$ intertwining composition in $\iEnd_A(A)$ with
+composition in $\iEnd_B(FA)$. By Lemma~\ref{lem:gamma-levels}(ii), $\varphi_F \colon A \to B$ is
+a morphism in $\CAlg(\Cpa)$.
+
+Let $U_A \colon \Mod_A \to \Cpa$ be the forgetful functor with left adjoint
+$\mathbb{F}_A(X) := X \otimes_{\mathrm{cond}} A$. Every $M \in \Mod_A$ is canonically the
+reflexive coequalizer in $\Mod_A$ of its Beck bar presentation:
+\[
+  \mathbb{F}_A(U_A \mathbb{F}_A(U_A M)) \;\underset{d_1}{\overset{d_0}{\rightrightarrows}}\;
+  \mathbb{F}_A(U_A M) \;\longrightarrow\; M,
+\]
+where $d_1 = \mathbb{F}_A(\mathrm{act}_M)$ applies the action map $\mathrm{act}_M \colon U_A\mathbb{F}_A(U_A M) \to U_A M$
+and $d_0 = \mathrm{id}_{U_A M} \otimes m_A$ multiplies $A$ on the right. This uses only
+monadicity of $U_A$ and no additivity. Since $F$ is $\Cpa$-enriched cocontinuous, it preserves
+reflexive coequalizers and tensorings by $\Cpa$: for every $X \in \Cpa$,
+\[
+  F(\mathbb{F}_A(X)) \;=\; F(X \otimes_{\mathrm{cond}} A) \;\cong\; X \otimes_{\mathrm{cond}} FA
+  \;\cong\; X \otimes_{\mathrm{cond}} B \;=\; \mathbb{F}_B(X) \;\cong\; (\varphi_F)_!(\mathbb{F}_A(X)).
+\]
+This isomorphism intertwines $F(d_1)$ with $(\varphi_F)_!(d_1)$ by naturality of tensoring in $X$,
+and intertwines $F(d_0)$ with $(\varphi_F)_!(d_0)$ because $F$'s enriched action on
+$\iEnd_A(A) \otimes_{\mathrm{cond}} A \to A$ is $\varphi_F$-semilinear. By universal property of
+reflexive coequalizers, these isomorphisms descend uniquely to a natural isomorphism
+$\theta_M \colon (\varphi_F)_!(M) \xrightarrow{\sim} F(M)$ for all $M \in \Mod_A$, which is
+monoidal by uniqueness of maps out of coequalizers of free modules.
+
+Clearly $\varphi_{(\varphi_!)} = \varphi$ by evaluating on $\iEnd_A(A)$, and $\theta$ exhibits
+$(\varphi_F)_! \cong F$. Any $\Cpa$-enriched monoidal natural automorphism $\alpha$ of $\varphi_!$
+satisfies $\alpha_A = \mathrm{id}_B$ by strong unitality, hence
+$\alpha_{\mathbb{F}_A(X)} = \mathrm{id}_X \otimes \alpha_A = \mathrm{id}$ by $\Cpa$-enrichment,
+hence $\alpha_M = \mathrm{id}$ on all $M$ by reflexive coequalizers; thus both groupoids are
+discrete and equivalent.
+
+For commutative rings $R, S$, full faithfulness of $h$ from $\CRing$ into $\CAlg(\Epa)$ and
+$\CAlg(\Cpa)$ identifies $\CAlg(hR, hS) \cong \CRing(R, S)$, and tautness gives
+$hS \otimes_{hR} hM \cong h(S \otimes_R M)$, so base change preserves special modules. Conversely,
+in the abelian category $\Mod_R$, any ordinary cocontinuous strong monoidal functor
+$F \colon \Mod_R \to \Mod_S$ preserves finite biproducts and is therefore additive; it is
+automatically enriched over $\Epa$ with $\iHom(M, N) = h\Hom_R(M, N)$ and tensoring
+$X \odot M := L(X) \otimes_{\Z} M$ (where $L \colon \Epa \to \Ab$ is the left adjoint to $h$),
+so the same Beck bar presentation inside $\Mod_R$ (and identically inside $\Cond(\Mod_R)$ for
+$\Cpa$-enriched functors) identifies $F$ with $S \otimes_R -$ via $\varphi_F \in \CRing(R, S)$.
+\end{proof}
+
+\subsection{Level-blindness of unenriched functors}
+\label{subsec:level-blind}
+
+Why is enrichment indispensable in Theorem~\ref{thm:affine-tannaka}? The proof above uses
+enrichment both to extract $\varphi_F$ at levels $k \ge 2$ and to identify
+$F(\Gamma^k \otimes_{\mathrm{cond}} A) \cong \Gamma^k \otimes_{\mathrm{cond}} B$. Without
+enrichment, reconstruction already fails for $A = B = \fs$.
+
+\begin{proposition}[Level-blindness of unenriched functors]
+\label{prop:level-blind}
+Let $\B = \{0, 1\}$ denote the Boolean semifield ($1 + 1 = 1$) and $h\B \in \CAlg(\Epa)$ its
+Eilenberg--MacLane $\Gamma$-ring.
+\begin{enumerate}
+\item The commutative $\Gamma$-rings $\fs$ and $h\B$ are non-isomorphic ($|\fs\bra 2| = 3$,
+$|h\B\bra 2| = 4$), yet share identical unenriched endomorphism monoids
+$\End_{\Mod_{\fs}}(\fs) = \{0, 1\} = \End_{\Mod_{h\B}}(h\B)$.
+\item There exists a $\Set$-enriched cocontinuous strong symmetric monoidal endofunctor
+\[
+  F_2 \colon (\Gamma\text{-}\Set_*, \wedge, \fs) \longrightarrow (\Gamma\text{-}\Set_*, \wedge, \fs)
+\]
+satisfying $F_2(\fs) \cong \fs$ and $F_2(\Gamma^k) \cong \Gamma^{k^2}$ for all $k \ge 0$
+(in particular $F_2(\Gamma^2) \cong \Gamma^4 \not\cong \Gamma^2$, so $F_2 \not\cong \mathrm{id}$
+even though $\CAlg(\Gamma\text{-}\Set_*)(\fs, \fs) = \{\mathrm{id}_{\fs}\}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(i) follows directly from Lemma~\ref{lem:gamma-levels}(ii): $\fs\bra 1 = \{*, 1\} = h\B\bra 1$
+as pointed multiplicative monoids, while $h\B\bra 2 = \B^2$ contains the extra summable pair
+$(1, 1)$ with fold $1 + 1 = 1$, absent from $\fs\bra 2 = \{*, 1, 2\}$.
+
+For~(ii), define a $\Set_*$-enriched functor $f_2 \colon \Finp^{\mathrm{op}} \to \Gamma\text{-}\Set_*$
+on objects by $f_2(\bra k) := \Gamma^{k^2}$ and on morphisms $\alpha \colon \bra m \to \bra n$ by
+$f_2(\alpha) := (\alpha \wedge \alpha)^* \colon \Gamma^{n^2} \to \Gamma^{m^2}$ (precomposition
+with $\alpha \wedge \alpha \colon \bra m \wedge \bra m \to \bra n \wedge \bra n$). Since
+$(\beta \circ \alpha) \wedge (\beta \circ \alpha) = (\beta \wedge \beta) \circ (\alpha \wedge \alpha)$
+and $\alpha \wedge \alpha$ preserves basepoints, $f_2$ is a well-defined pointed functor.
+Moreover, $f_2(\bra 1) = \Gamma^1 = \fs$ and
+$f_2(\bra m) \wedge f_2(\bra n) = \Gamma^{m^2} \wedge \Gamma^{n^2} \cong \Gamma^{(mn)^2} = f_2(\bra{mn})$
+naturally in $\bra m, \bra n$ (via the middle-four interchange isomorphism
+$(\bra m \wedge \bra m) \wedge (\bra n \wedge \bra n) \cong (\bra m \wedge \bra n) \wedge (\bra m \wedge \bra n)$),
+so $f_2$ is strong symmetric monoidal. By Day's universal property of pointed presheaves
+$\Gamma\text{-}\Set_* = \Fun_*(\Finp, \Set_*)$ \cite{Day1970}, left Kan extension of $f_2$ along
+the Yoneda embedding $\Finp^{\mathrm{op}} \hookrightarrow \Gamma\text{-}\Set_*$ ($\bra k \mapsto \Gamma^k$)
+produces a $\Set$-enriched cocontinuous strong symmetric monoidal functor
+$F_2 \colon \Gamma\text{-}\Set_* \to \Gamma\text{-}\Set_*$ with $F_2(\Gamma^k) \cong \Gamma^{k^2}$.
+Because $|\Gamma^4\bra 1| = 16 \ne 4 = |\Gamma^2\bra 1|$, $F_2$ is not naturally isomorphic to
+$\mathrm{id}_{\Gamma\text{-}\Set_*}$ and does not arise from $\CAlg(\Gamma\text{-}\Set_*)(\fs, \fs)$.
+\end{proof}
+
+Thus, in nonadditive geometry, the multiplication of a $\Gamma$-ring lives in hom-\emph{sets},
+whereas its partial addition resides in the $\Cpa$-\emph{enrichment}.
+
+\subsection{Comonadic descent, \texorpdfstring{$\PP^1_{\fs}$}{P1\_s}, and \texorpdfstring{$\QCoh([\ast/G])$}{QCoh([*/G])}}
+\label{subsec:descent-qcoh}
+
+To pass from affine objects to schemes and classifying stacks, define for any simplicial affine
+object $\Spec A^\bullet$ (a cosimplicial algebra $A^\bullet \in \CAlg(\Cpa)^\Delta$) its
+$\Cpa$-enriched symmetric monoidal category of quasi-coherent modules as the enriched pseudolimit
+$\QCoh(\Spec A^\bullet) := \lim_{\Delta} \Mod_{A^\bullet}$ (cartesian modules $M^0 \in \Mod_{A^0}$
+equipped with a cocycle descent isomorphism over $A^1$); for a scheme $X$ in $\Tdisj$ (a Zariski
+sheaf glued from an affine open cover $\{U_i = \Spec A_i\}$), $\QCoh(X)$ is the enriched limit
+of $\Mod_{A_i}$ over the affine open site of $X$ (in particular $\QCoh(\coprod_i \Spec B_i) := \prod_i \Mod_{B_i}$,
+never $\Mod_{\prod_i B_i}$, which differs natively when rings fail to be idempotent-splitting
+\cite[Definition~3.1.1]{Hokoridani2026Curves}). Note that while filtered colimits of finite free
+wedges $\bigvee^m A$ preserve equalizers in $\Cpa$, base change along a finite free map need not
+preserve finite products (already $\fs \to \fs[\mu_2] = \fs \vee \fs$ sends
+$\fs \times \fs = \Gamma^2$ to $\Gamma^2 \vee \Gamma^2$, with $7 \ne 9$ level-$1$ elements);
+we therefore state the equalizer and finite-product hypotheses explicitly.
+
+A \emph{native Hopf algebra} is a commutative cogroup object $H \in \CAlg(\Cpa)$ with
+comultiplication $\Delta \colon H \to H \otimes_{\mathrm{cond}} H$, counit $\varepsilon \colon H \to \fs$,
+and antipode $S_H \colon H \to H$ in $\CAlg(\Cpa)$ (a cogroup object for $\otimes_{\mathrm{cond}}$
+in $\CAlg(\Cpa)$, rather than an object of $\Cond(\mathrm{HopfAlg})$). Its \emph{classifying stack} $[\ast/G]$
+($G := \Spec H$) is presented by the bar construction $[n] \mapsto \Spec(H^{\otimes_{\mathrm{cond}} n})$,
+and $\Comod_H(\Cpa)$ denotes the $\Cpa$-enriched symmetric monoidal category of right $H$-comodules
+$(X, \rho \colon X \to X \otimes_{\mathrm{cond}} H)$ in $\Cpa$.
+
+Let $\PP^1_{\fs} := U_0 \sqcup_{U_{0\infty}} U_\infty$ in $\Tdisj$ be the absolute projective line
+glued from $U_0 := \Spec(\fs[x])$ and $U_\infty := \Spec(\fs[x^{-1}])$ along
+$U_{0\infty} := \Spec(\fs[x^{\pm 1}])$ \cite{ToenVaquie2009,Hokoridani2026Curves}, with chart
+inclusions $j_0 \colon U_0 \hookrightarrow \PP^1_{\fs}$, $j_\infty \colon U_\infty \hookrightarrow \PP^1_{\fs}$,
+and $j_{0\infty} \colon U_{0\infty} \hookrightarrow \PP^1_{\fs}$. Call a functor
+$F \in \Fun^{\otimes,\mathrm{cocont}}_{\Cpa}(\QCoh(\PP^1_{\fs}), \QCoh(X))$ \emph{cover-preserving}
+(written $\Fun^{\otimes,\mathrm{cocont},\mathrm{cov}}_{\Cpa}$) if the images
+$F(j_{0*}\Ocal_{U_0})$ and $F(j_{\infty*}\Ocal_{U_\infty})$ are the structure algebras of an
+affine open cover $X = V_0 \cup V_\infty$ with overlap $V_0 \cap V_\infty$ carrying
+$F(j_{0\infty*}\Ocal_{U_{0\infty}})$ (for affine $X = \Spec(R)$, $R \to F(j_{0*}\Ocal_{U_0})$
+and $R \to F(j_{\infty*}\Ocal_{U_\infty})$ form a jointly conservative Zariski localization cover).
+
+\begin{theorem}[Comonadic descent, $\PP^1_{\fs}$, and $\QCoh({[\ast/G]})$]
+\label{thm:descent-qcoh}
+In the category $\Cpa$:
+\begin{enumerate}
+\item \emph{Comonadic descent:} Let $\{u_i \colon A \to B_i\}_{i \in I}$ be a finite family of
+morphisms in $\CAlg(\Cpa)$ with base-change functor
+$U = (B_i \otimes_A -)_{i \in I} \colon \Mod_A \to \prod_{i \in I} \Mod_{B_i}$. If $U$ is
+jointly conservative and each $B_i \otimes_A -$ preserves $U$-split equalizers and finite
+products, then $U$ is comonadic, identifying $\Mod_A$ with the category of descent data over $\{B_i\}$.
+\item \emph{Non-affine reconstruction for $\PP^1_{\fs}$:} For every scheme $X$ in $\Tdisj$
+admitting an affine open cover, pullback induces an equivalence
+\[
+  \Hom_{\Tdisj}(X, \PP^1_{\fs})
+  \;\simeq\;
+  \Fun^{\otimes,\mathrm{cocont},\mathrm{cov}}_{\Cpa}\bigl(\QCoh(\PP^1_{\fs}),\, \QCoh(X)\bigr).
+\]
+\item \emph{Classifying stacks:} For every native Hopf algebra $H \in \CAlg(\Cpa)$
+with $G = \Spec(H)$, there is a canonical $\Cpa$-enriched symmetric monoidal equivalence
+$\QCoh([\ast/G]) \simeq \Comod_H(\Cpa)$ commuting with the forgetful functor to $\Cpa = \QCoh(\ast)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), the right adjoint to $U = (B_i \otimes_A -)_i$ is $R((N_i)_i) := \prod_{i \in I} N_i$
+with $A$ acting through $u_i$. By hypothesis $U$ is conservative and preserves $U$-split
+equalizers, so Beck's comonadicity theorem applies without additivity. Because each $B_i \otimes_A -$
+preserves finite products, the comonad $UR$ sends $(N_j)_j$ to
+$(\prod_j B_i \otimes_A N_j)_i$, whose coalgebras are precisely families $(N_i)$ equipped with
+cocycle gluing isomorphisms over $B_i \otimes_A B_j$.
+
+For~(ii), because both $\Hom_{\Tdisj}(-, \PP^1_{\fs})$ and $\QCoh(-)$ satisfy Zariski descent on
+the affine open cover of $X$, we reduce to $X = \Spec(R)$ affine. Given a cover-preserving
+$F \colon \QCoh(\PP^1_{\fs}) \to \Mod_R$, set $R_0 := F(j_{0*}\Ocal_{U_0})$,
+$R_\infty := F(j_{\infty*}\Ocal_{U_\infty})$, and $R_{0\infty} := F(j_{0\infty*}\Ocal_{U_{0\infty}})$
+in $\CAlg(\Mod_R)$. Because $j_{0*} \colon \Mod_{\fs[x]} \xrightarrow{\sim} \Mod_{j_{0*}\Ocal_{U_0}}(\QCoh(\PP^1_{\fs}))$
+is an equivalence of module categories (and similarly for $U_\infty, U_{0\infty}$), $F$ induces
+$\Cpa$-enriched cocontinuous strong monoidal functors
+$F_0 \colon \Mod_{\fs[x]} \to \Mod_{R_0}$, $F_\infty \colon \Mod_{\fs[x^{-1}]} \to \Mod_{R_\infty}$,
+and $F_{0\infty} \colon \Mod_{\fs[x^{\pm 1}]} \to \Mod_{R_{0\infty}}$ commuting with chart
+restrictions. By Theorem~\ref{thm:affine-tannaka}, these correspond bijectively to compatible
+$\Gamma$-ring maps $\fs[x] \to R_0$, $\fs[x^{-1}] \to R_\infty$, and $\fs[x^{\pm 1}] \to R_{0\infty}$
+gluing to a unique morphism $f \colon \Spec(R) \to \PP^1_{\fs}$ in $\Tdisj$. Conversely,
+$f^*$ is cover-preserving and reconstructs $F$ via Zariski descent on $\Spec(R) = \Spec(R_0) \cup \Spec(R_\infty)$.
+
+For~(iii), in the bar presentation $[n] \mapsto H^{\otimes_{\mathrm{cond}} n}$ of $[\ast/G]$,
+a cartesian module $(X, \theta)$ consists of $X \in \Cpa$ together with an $H$-linear isomorphism
+$\theta \colon X \otimes_{\mathrm{cond}} H \xrightarrow{\sim} X \otimes_{\mathrm{cond}} H$
+(comparing the two face maps $d_0 = \mathrm{id}_X \otimes u_H$ and $d_1 = u_H \otimes \mathrm{id}_X$
+as right $H$-modules) satisfying the cocycle identity over $H^{\otimes 2}$ and
+$(\mathrm{id}_X \otimes \varepsilon) \circ \theta \circ (\mathrm{id}_X \otimes u_H) = \mathrm{id}_X$.
+Setting $\rho := \theta \circ (\mathrm{id}_X \otimes u_H) \colon X \to X \otimes_{\mathrm{cond}} H$
+yields a coassociative, counital right $H$-coaction on $X$. Conversely, given $(X, \rho) \in \Comod_H(\Cpa)$,
+defining $\theta := (\mathrm{id}_X \otimes m_H) \circ (\rho \otimes \mathrm{id}_H)$ gives a right
+$H$-module isomorphism with explicit inverse
+$\theta^{-1} := (\mathrm{id}_X \otimes m_H) \circ (\mathrm{id}_X \otimes S_H \otimes \mathrm{id}_H) \circ (\rho \otimes \mathrm{id}_H)$
+satisfying the bar cocycle identity, establishing $\QCoh([\ast/G]) \simeq \Comod_H(\Cpa)$.
+\end{proof}
+
+% ============================================================================
+\section{Rigidity Collapse and \texorpdfstring{$\frac{1}{n}$}{1/n}-Scaled Archimedean Duality}
+\label{sec:rigidity}
+
+Classical Deligne-style Tannakian categories are built on \emph{rigidity}: every object admits a
+dual with evaluation and coevaluation morphisms \cite{DeligneMilne1982,Deligne1990}. In this
+section we prove that rigidity is not a primitive property of symmetric monoidal geometry, but an
+emergent phenomenon controlled by the degree of additivity in the base ring
+(Figure~\ref{fig:rigidity-transition}). Subsection~\ref{subsec:rigidity-collapse} establishes
+complete rigidity collapse over $\fs$ and $\fs[\mu_2]$, while Subsection~\ref{subsec:scaled-duality}
+analyzes the intermediate archimedean regime over $hB_1^{K_v}$ and the emergence of exact duals
+on special $hK_v$-modules.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.90\textwidth]{fig2_rigidity_transition.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.17, 1.05) {Zero addition ($\fs$)};
+    \node[font=\footnotesize\bfseries] at (0.50, 1.05) {Partial addition ($hB_1^{\C}$)};
+    \node[font=\footnotesize\bfseries] at (0.83, 1.05) {Total addition (special $h\C$)};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (0.17, 0.96) {no sum across $\vee$};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (0.50, 0.50) {$\frac{1}{n}I_n$};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (0.83, 0.50) {$\mathrm{tr}(I_n)=n$};
+    \node[font=\scriptsize] at (0.17, -0.07) {$\bigvee^n\fs$: no coevaluation};
+    \node[font=\scriptsize] at (0.50, -0.07) {$hB_1^{V \otimes_\pi V^*}$: sharp $\frac{1}{n}$-scaled};
+    \node[font=\scriptsize] at (0.83, -0.07) {$h\C^n$: exact rigidity};
+  \end{scope}
+\end{tikzpicture}
+\caption{The rigidity phase transition across bases. Left: in $\bigvee^n \fs$, no sum bridges
+distinct wedge summands, causing complete rigidity collapse (Theorem~\ref{thm:rigidity-collapse}).
+Center: over $hB_1^{\C}$, the Euclidean ball $hB_1^{\C^n}$ has exact polar dual at norm~$1$,
+while in the projective completion $hB_1^{V \otimes_\pi V^*}$ the identity operator has nuclear
+norm $n > 1$, yielding optimal $\frac{1}{n}$-scaled coevaluation (Proposition~\ref{prop:scaled-duality}).
+Right: base change to special $h\C$-modules inverts $n$ and restores exact classical dualizability.}
+\label{fig:rigidity-transition}
+\end{figure}
+
+\subsection{Total rigidity collapse over \texorpdfstring{$\fs$}{s} and \texorpdfstring{$\fs[\mu_2]$}{s[mu\_2]}}
+\label{subsec:rigidity-collapse}
+
+Recall that an object $X$ in a symmetric monoidal category $(\mathcal{V}, \otimes, \mathbf{1})$
+is \emph{dualizable} if there exist an object $X^\vee$ and morphisms
+$\mathrm{coev} \colon \mathbf{1} \to X \otimes X^\vee$ and
+$\mathrm{ev} \colon X^\vee \otimes X \to \mathbf{1}$ satisfying
+$(\mathrm{id}_X \otimes \mathrm{ev}) \circ (\mathrm{coev} \otimes \mathrm{id}_X) = \mathrm{id}_X$
+and $(\mathrm{ev} \otimes \mathrm{id}_{X^\vee}) \circ (\mathrm{id}_{X^\vee} \otimes \mathrm{coev}) = \mathrm{id}_{X^\vee}$.
+In any pointed symmetric monoidal category, the zero object $*$ is vacuously dualizable
+($\mathrm{coev} = \mathrm{ev} = 0$), while every $\otimes$-invertible object is dualizable.
+
+\begin{lemma}[Non-dualizability of wedges and representables]
+\label{lem:wedge-not-dual}
+For every integer $n \ge 2$, in both $(\Gamma\text{-}\Set_*, \wedge, \fs)$ and
+$(\Epa, \otimes_{\mathrm{taut}}, \fs)$:
+\begin{enumerate}
+\item The internal duals satisfy $\iHom(\bigvee_{i=1}^n \fs, \fs) \cong \Gamma^n$ and
+$\iHom(\Gamma^n, \fs) \cong \bigvee_{i=1}^n \fs$.
+\item Neither $\bigvee_{i=1}^n \fs$ nor $\Gamma^n$ is dualizable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), $\iHom(\bigvee_{i=1}^n \fs, \fs) \cong \prod_{i=1}^n \iHom(\fs, \fs) = \fs^{\times n} \cong \Gamma^n$
+by Lemma~\ref{lem:gamma-levels}(i). Conversely, at each level $\bra k \in \Finp$,
+\[
+  \iHom(\Gamma^n, \fs)\bra k \;=\; \fs(\bra n \wedge \bra k) \;=\; \bra{nk}
+  \;\cong\; \bigvee_{i=1}^n \bra k \;=\; \Bigl(\bigvee_{i=1}^n \fs\Bigr)\bra k,
+\]
+naturally in $\bra k$ because $\Finp$-maps on $\bra k$ act independently on each of the $n$
+blocks of $\bra n \wedge \bra k$. Since both $\Gamma^n$ and $\bigvee_{i=1}^n \fs$ are taut, the
+same internal duals hold in $\Epa$.
+
+For~(ii), if $X = \bigvee_{i=1}^n \fs$ were dualizable, its dual would necessarily be its
+internal dual $X^\vee \cong \Gamma^n$. In both $\Gamma\text{-}\Set_*$ and $\Epa$, the tensor
+product distributes over wedges and $\fs \wedge \Gamma^n = \Gamma^n$ is already taut, so
+$X \otimes X^\vee \cong \bigvee_{i=1}^n \Gamma^n$. Any morphism $\mathrm{coev} \colon \fs \to \bigvee_{i=1}^n \Gamma^n$
+selects a single level-$1$ element in $\bigvee_{i=1}^n \Gamma^n\bra 1$, which lies in a single
+wedge summand $i_0 \in \{1, \dots, n\}$. Consequently, the composite
+$(\mathrm{id}_X \otimes \mathrm{ev}) \circ (\mathrm{coev} \otimes \mathrm{id}_X)$ sends every
+basis element $e_j \in X\bra 1$ ($j \ne i_0$) into the $i_0$-th summand rather than to $e_j$,
+contradicting the triangle identity. Since dualizability is preserved by passing to the dual,
+$\Gamma^n$ is likewise not dualizable.
+\end{proof}
+
+We now prove that this obstruction is universal: over both $\fs$ and $\fs[\mu_2]$, \emph{no}
+nonzero object other than the unit itself is dualizable.
+
+\begin{theorem}[Rigidity collapse over $\fs$ and {$\fs[\mu_2]$}]
+\label{thm:rigidity-collapse}
+In both $(\Gamma\text{-}\Set_*, \wedge, \fs)$ and $(\Epa, \otimes_{\mathrm{taut}}, \fs)$:
+\begin{enumerate}
+\item Every dualizable object is a retract of a single representable $\Gamma^a$ ($a \ge 0$),
+hence isomorphic to $\Gamma^r$ for some $r \in \{0, 1\}$. Thus the nonzero dualizable objects are
+precisely the invertible ones, and $\Pic(\fs) = \{\fs\}$.
+\item In $\Mod_{\fs[\mu_2]}(\Gamma\text{-}\Set_*)$ and $\Mod_{\fs[\mu_2]}(\Epa)$, every
+dualizable object is isomorphic to $*$ or $\fs[\mu_2]$; hence $\Pic(\fs[\mu_2]) = \{\fs[\mu_2]\}$
+is trivial, whereas $\Aut_{\fs[\mu_2]}(\fs[\mu_2]) = \mu_2 \cong \Z/2$. By contrast, in the
+comodule category $\Comod_{\fs[\mu_2]}(\Epa) \simeq \QCoh([\ast/D(\mu_2)])$, the Picard group
+is $\Pic(\Comod_{\fs[\mu_2]}) \cong \Z/2$, generated by the nontrivial sign grading $\fs_{\mathrm{sgn}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $X$ be dualizable with dual $Y$, coevaluation $\mathrm{coev} \colon \fs \to X \otimes Y$,
+and evaluation $\mathrm{ev} \colon Y \otimes X \to \fs$. Because the taut reflection
+$(-)^\ddagger \colon \Gamma\text{-}\Set_* \to \Epa$ forces injectivity of Segal maps $\sigma_n$
+by iterated identification of elements sharing identical Segal projections (a levelwise
+surjection), the level-$1$ element $\mathrm{coev}(1) \in (X \otimes Y)\bra 1$ lifts in both
+categories to a single element of the Day convolution coend $(X \wedge Y)\bra 1$. Such an element
+is represented by a single triple $(x \in X\bra a,\, y \in Y\bra b,\, \alpha \colon \bra a \wedge \bra b \to \bra 1)$
+for some $a, b \ge 0$. By Yoneda, $x$ and $y$ define morphisms $x \colon \Gamma^a \to X$ and
+$y \colon \Gamma^b \to Y$, while $\alpha$ defines a morphism
+$\tilde{\alpha} \colon \fs \to \Gamma^a \wedge \Gamma^b = \Gamma^{ab}$ (already taut), factoring
+$\mathrm{coev}$ as
+\[
+  \fs \xrightarrow{\;\tilde{\alpha}\;} \Gamma^a \otimes \Gamma^b
+  \xrightarrow{\;x \otimes y\;} X \otimes Y.
+\]
+Substituting this factorization into the triangle identity
+$\mathrm{id}_X = (\mathrm{id}_X \otimes \mathrm{ev}) \circ (\mathrm{coev} \otimes \mathrm{id}_X)$
+produces the factorization
+\[
+  X \;\cong\; \fs \otimes X
+  \xrightarrow{\;\tilde{\alpha} \otimes \mathrm{id}_X\;} \Gamma^a \otimes \Gamma^b \otimes X
+  \xrightarrow{\;\mathrm{id}_{\Gamma^a} \otimes (\mathrm{ev} \circ (y \otimes \mathrm{id}_X))\;}
+  \Gamma^a \otimes \fs \;\cong\; \Gamma^a
+  \xrightarrow{\;x\;} X.
+\]
+Hence $X$ is a retract of the single representable $\Gamma^a$. Let $e \colon \Gamma^a \to \Gamma^a$
+be the resulting idempotent endomorphism. By Yoneda, $e$ corresponds to an idempotent morphism
+$e^* \colon \bra a \to \bra a$ in $\Finp$. Setting $r := |\{i \in \{1, \dots, a\} : e^*(i) = i\}|$,
+the map $e^*$ splits in $\Finp$ as $\bra a \twoheadrightarrow \bra r \hookrightarrow \bra a$, so
+the retract of $e$ in both $\Gamma\text{-}\Set_*$ and $\Epa$ is isomorphic to $\Gamma^r$.
+By Lemma~\ref{lem:wedge-not-dual}(ii), $\Gamma^r$ is non-dualizable for all $r \ge 2$, leaving
+only $r = 0$ ($X \cong *$) and $r = 1$ ($X \cong \fs$).
+
+For~(ii), the identical Day-convolution factorization over $\fs[\mu_2]$ exhibits any dualizable
+$\fs[\mu_2]$-module $X$ as a retract of $\Gamma^a \otimes \fs[\mu_2]$ ($a \ge 0$). Since
+$\fs[\mu_2] = \fs \vee \fs$ as an $\fs$-module and wedges of taut $\Gamma$-sets are taut,
+$\Gamma^a \otimes \fs[\mu_2] \cong \Gamma^a \vee \Gamma^a$ in both $\Gamma\text{-}\Set_*$ and $\Epa$.
+Therefore
+\[
+  \End_{\fs[\mu_2]}(\Gamma^a \otimes \fs[\mu_2])
+  \;\cong\; (\Gamma^a \vee \Gamma^a)\bra a
+  \;=\; \Finp(\bra a, \bra a) \vee \Finp(\bra a, \bra a),
+\]
+so every nonzero endomorphism is a pair $(f, \epsilon)$ with $f \in \Finp(\bra a, \bra a)$ and a
+single global sign $\epsilon \in \mu_2$. The idempotent equation $(f, \epsilon)^2 = (f, \epsilon)$
+forces $\epsilon^2 = \epsilon$ (hence $\epsilon = +1$) and $f^2 = f$, splitting off
+$\Gamma^r \otimes \fs[\mu_2]$ for $r = |\{i : f(i) = i\}|$. Base change along the augmentation
+$\fs[\mu_2] \to \fs$ (sending $-1 \mapsto 1$) preserves dualizability and sends
+$\Gamma^r \otimes \fs[\mu_2]$ to $\Gamma^r$, forcing $r \in \{0, 1\}$ by~(i). Hence $X \cong *$
+or $X \cong \fs[\mu_2]$, giving $\Pic(\fs[\mu_2]) = \{\fs[\mu_2]\}$ and
+$\Aut_{\fs[\mu_2]}(\fs[\mu_2]) = \mu_2$. In $\Comod_{\fs[\mu_2]}(\Epa)$ (degree-orthogonally
+$\mu_2$-graded $\Gamma$-sets), a nonzero object is dualizable iff its underlying $\fs$-module is
+$\fs$ by~(i), leaving the two pure-degree lines $\fs_{+1}$ and $\fs_{\mathrm{sgn}} := \fs_{-1}$,
+whence $\Pic(\Comod_{\fs[\mu_2]}) \cong \Z/2$.
+\end{proof}
+
+\begin{remark}[Why Deligne's rigid-abelian axiomatics cannot operate over $\fs$]
+\label{rem:no-rigid-deligne}
+By Theorem~\ref{thm:rigidity-collapse}, any symmetric monoidal subcategory of $\Mod_{\fs}$ in
+which every object is dualizable consists solely of $*$ and $\fs$ (and over $\fs[\mu_2]$, solely
+$*$ and $\fs[\mu_2]$). Nonadditive Tannaka theory is therefore necessarily formulated in the
+cocomplete enriched formalism of Lurie, Brandenburg--Chirvasitu, and Sch\"appi
+\cite{Lurie2004Tannaka,BrandenburgChirvasitu2014,Schappi2018} rather than Deligne's rigid
+abelian axiomatics \cite{Deligne1990}.
+\end{remark}
+
+\subsection{Exact polar duality versus \texorpdfstring{$\frac{1}{n}$}{1/n}-scaled tensor duality over \texorpdfstring{$hB_1^{K_v}$}{hB\_1\^{}Kv}}
+\label{subsec:scaled-duality}
+
+What happens when we turn on \emph{partial} addition by passing from $\fs$ to the condensed
+archimedean unit ball $hB_1^{K_v} \in \CAlg(\Cpa)$ ($K_v \in \{\R, \C\}$)? On a finite-dimensional
+Euclidean or Hermitian space $V \cong K_v^n$, there are two natural tensor products of $hB_1^V$
+and $hB_1^{V^*}$: the \emph{raw $\Gamma$-module tensor product} $hB_1^V \otimes_{hB_1^{K_v}} hB_1^{V^*}$
+in $\Mod_{hB_1^{K_v}}(\Cpa)$, and its \emph{totally convex (projective) completion}
+$hB_1^V \widehat{\otimes}_{hB_1^{K_v}} hB_1^{V^*} := hB_1^{V \otimes_\pi V^*}$ inside the reflective
+subcategory of normed unit-ball $hB_1^{K_v}$-modules, carrying the projective (nuclear) norm
+$\|T\|_\pi := \inf\{\sum_j \|v_j\|_2 \|f_j\|_2 : T = \sum_j v_j \otimes f_j\}$ on
+$\End_{K_v}(V) \cong V \otimes_{K_v} V^*$. Comparing $\|I_n\|_\pi = n$ with the operator norm
+$\|I_n\|_{\mathrm{op}} = 1$ reveals a sharp quantitative transition between rigidity collapse
+and classical duality.
+
+\begin{proposition}[Polar duality and $\frac{1}{n}$-scaled tensor duality over $hB_1^{K_v}$]
+\label{prop:scaled-duality}
+Let $K_v \in \{\R, \C\}$ and let $V$ be an $n$-dimensional Hilbert space over $K_v$ ($n \ge 1$)
+with unit-ball module $hB_1^V \in \Mod_{hB_1^{K_v}}(\Cpa)$.
+\begin{enumerate}
+\item \emph{Exact polar duality at norm~$1$:} For every Banach space $W$ over $K_v$ (with the norm
+topology on $B_1^W$), the enriched internal hom in $\Mod_{hB_1^{K_v}}(\Cpa)$ satisfies
+$\iHom_{hB_1^{K_v}}(hB_1^W, hB_1^{K_v}) \cong hB_1^{W^*}$ (where $B_1^{W^*}$ carries the compact
+Hausdorff weak-$*$ topology), and for finite-dimensional $V$ the evaluation pairing
+$\mathrm{ev} \colon hB_1^{V^*} \otimes_{hB_1^{K_v}} hB_1^V \to hB_1^{K_v}$ is exact at norm~$1$.
+\item \emph{Scaled tensor duality:} For $n \ge 2$, $hB_1^V$ is not dualizable in
+$\Mod_{hB_1^{K_v}}(\Cpa)$ or in normed unit-ball modules. More precisely:
+\begin{itemize}
+\item In the projective completion $hB_1^{V \otimes_\pi V^*}$ (for any orthonormal basis
+$e_1, \dots, e_n$ of $V$ with dual basis $e_1^\vee, \dots, e_n^\vee$), the morphism
+\[
+  \mathrm{coev}_{1/n} \colon hB_1^{K_v} \longrightarrow hB_1^{V \otimes_\pi V^*},
+  \qquad 1 \longmapsto \frac{1}{n} \sum_{i=1}^n e_i \otimes e_i^\vee,
+\]
+satisfies $(\mathrm{id} \otimes \mathrm{ev}) \circ (\mathrm{coev}_{1/n} \otimes \mathrm{id}) = \frac{1}{n}\mathrm{id}_{hB_1^V}$,
+and no scalar $\lambda > \frac{1}{n}$ admits such a scaled coevaluation.
+\item In the raw $\Gamma$-module tensor product $hB_1^V \otimes_{hB_1^{K_v}} hB_1^{V^*}$ inside
+$\Mod_{hB_1^{K_v}}(\Cpa)$, the scaled coevaluation
+$\mathrm{coev}_{1/n^2}(1) = \sum_{i=1}^n (\tfrac{1}{n} e_i) \otimes (\tfrac{1}{n} e_i^\vee)$
+exists, whereas no scalar $\lambda \ge \frac{1}{n}$ admits a scaled coevaluation.
+\end{itemize}
+\item \emph{Emergence of rigidity on special $hK_v$-modules:} Under base change along
+$hB_1^{K_v} \hookrightarrow hK_v$, the special module $hB_1^V \otimes_{hB_1^{K_v}} hK_v \cong hV$
+becomes dualizable in $\Mod_{hK_v}(\Cpa)$ (with exact coevaluation $n^2 \cdot \mathrm{coev}_{1/n^2}$),
+whereas the free rank-$n$ wedge $\bigvee_{i=1}^n hK_v \in \Mod_{hK_v}(\Cpa)$ remains non-dualizable
+for all $n \ge 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(i) follows from condensed polar duality \cite[Theorem~2.2.1(ii)]{Hokoridani2026Curves}:
+a $hB_1^{K_v}$-module map $hB_1^W \to hB_1^{K_v}$ is a $K_v$-linear functional of norm $\le 1$,
+and for $S \in \ProFin$ continuous maps $S \times B_1^W \to B_1^{K_v}$ linear on fibers correspond
+to weak-$*$ continuous maps $S \to B_1^{W^*}$; evaluation $(f, v) \mapsto f(v)$ satisfies
+$|f(v)| \le \|f\| \|v\| \le 1$.
+
+For~(ii), consider the canonical assembly composite
+\[
+  \Phi_{\mathrm{end}} \colon hB_1^V \otimes_{hB_1^{K_v}} hB_1^{V^*}
+  \longrightarrow hB_1^{V \otimes_\pi V^*}
+  \longrightarrow \iHom_{hB_1^{K_v}}(hB_1^V, hB_1^V)
+\]
+sending $v \otimes f$ to the rank-$1$ operator $w \mapsto f(w)v$. In $hB_1^{V \otimes_\pi V^*}$,
+every element $T$ has nuclear norm $\|T\|_\pi \le 1$. Since $|\mathrm{tr}(T)| \le \|T\|_\pi$
+(as $|\mathrm{tr}(v \otimes f)| = |f(v)| \le \|v\|_2 \|f\|_2$ on pure tensors), any morphism
+$\mathrm{coev}_\lambda \colon hB_1^{K_v} \to hB_1^{V \otimes_\pi V^*}$ realizing $\lambda I_n$
+must obey $n|\lambda| = |\mathrm{tr}(\lambda I_n)| \le \|\lambda I_n\|_\pi \le 1$, hence
+$|\lambda| \le \frac{1}{n}$; conversely $\sum_{i=1}^n \|\frac{1}{n} e_i\|_2 \|e_i^\vee\|_2 = 1$
+achieves $\lambda = \frac{1}{n}$.
+
+In the raw $\Gamma$-tensor product $hB_1^V \otimes_{hB_1^{K_v}} hB_1^{V^*}$, evaluation at $S = *$
+preserves colimits and tautification, so
+$(hB_1^V \wedge hB_1^{V^*})\bra 1 \twoheadrightarrow (hB_1^V \otimes_{hB_1^{K_v}} hB_1^{V^*})\bra 1(*)$
+is surjective. Any element therefore maps under $\Phi_{\mathrm{end}}$ to
+$T = \sum_{(i, j) \in J} v_i \otimes f_j$ with $\sum_{i=1}^a \|v_i\|_2 \le 1$,
+$\sum_{j=1}^b \|f_j\|_2 \le 1$, and $J = \alpha^{-1}(1) \subseteq \{1, \dots, a\} \times \{1, \dots, b\}$.
+Setting $v_i := \frac{1}{n} e_i$, $f_j := \frac{1}{n} e_j^\vee$, and $J := \{(i, i)\}$ produces
+$\mathrm{coev}_{1/n^2}(1)$ realizing $\frac{1}{n^2} I_n$. Conversely, if $T = \lambda I_n$ with
+$|\lambda| \ge \frac{1}{n}$ (dropping zero vectors), then
+\[
+  1 \;\le\; n|\lambda| \;=\; |\mathrm{tr}(\lambda I_n)|
+  \;\le\; \sum_{(i, j) \in J} \|v_i\|_2 \|f_j\|_2
+  \;\le\; \Bigl(\sum_{i=1}^a \|v_i\|_2\Bigr)\Bigl(\sum_{j=1}^b \|f_j\|_2\Bigr) \;\le\; 1.
+\]
+Equality throughout forces $J = \{1, \dots, a\} \times \{1, \dots, b\}$, whence
+$T = (\sum_i v_i) \otimes (\sum_j f_j)$ has rank $\le 1$, contradicting $\operatorname{rank}(\lambda I_n) = n \ge 2$.
+
+For~(iii), inverting $\frac{1}{n^2}$ in $hK_v$ turns $n^2 \cdot \mathrm{coev}_{1/n^2}$ into the
+exact classical coevaluation $\sum_{i=1}^n e_i \otimes e_i^\vee \in h(V \otimes_{K_v} V^*) \cong hV \otimes_{hK_v} hV^*$.
+On the other hand, for $X = \bigvee_{i=1}^n hK_v$ ($n \ge 2$), its internal $hK_v$-dual is
+$X^\vee = \prod_{i=1}^n hK_v \cong h(K_v^n)$, and since tensor product distributes over wedges,
+$X \otimes_{hK_v} X^\vee \cong \bigvee_{i=1}^n h(K_v^n)$; any morphism
+$\mathrm{coev} \colon hK_v \to \bigvee_{i=1}^n h(K_v^n)$ lands in a single wedge summand $i_0$,
+repeating the obstruction of Lemma~\ref{lem:wedge-not-dual}(ii).
+\end{proof}
+
+% ============================================================================
+\section{Native Hopf Algebras, Orbit-Summability, and Profinite Groups}
+\label{sec:hopf}
+
+Having established that nonadditive Tannaka duality must be formulated cocompletely rather than
+rigidly, we now prove a universal reconstruction theorem for \emph{all} native Hopf algebras in
+$\Cpa$ (Subsection~\ref{subsec:hopf-recon}), lift finite constant groups to
+arbitrary profinite groups while resolving the orbit-summability and tautness phenomena
+(Subsection~\ref{subsec:profinite-orbit}, Figure~\ref{fig:orbit-profinite}), and establish the
+fiber-functor moduli equivalence and Beck recognition theorem (Subsection~\ref{subsec:fib-beck}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.72\textwidth]{fig3_orbit_profinite.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.27, 1.05) {Orbit-summability split};
+    \node[font=\footnotesize\bfseries] at (0.74, 1.05) {Profinite Hopf tower $\Ocal(G)$};
+    \node[font=\scriptsize] at (0.12, 0.86) {$e_1$};
+    \node[font=\scriptsize] at (0.41, 0.86) {$e_2$};
+    \node[font=\scriptsize, text=black!75, anchor=north] at (0.27, 0.56) {$\fs \vee \fs$: swap not algebraic};
+    \node[font=\scriptsize, text=black!75] at (0.27, -0.07) {$\Ocal(W^{\const}) = \Gamma^{|W|}$: disjoint unions sum};
+    \node[font=\scriptsize, anchor=west] at (0.98, 0.86) {$\Gamma^{|G_1|}$};
+    \node[font=\scriptsize, anchor=west] at (0.98, 0.62) {$\Gamma^{|G_2|}$};
+    \node[font=\scriptsize, anchor=west] at (0.98, 0.37) {$\Gamma^{|G_3|}$};
+    \node[font=\scriptsize, anchor=west] at (0.98, 0.12) {$G = \varprojlim G_i$};
+    \node[font=\scriptsize, text=black!75] at (0.74, -0.07) {$\Ocal(G) \cong \varinjlim \Gamma^{|G_i|}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: in $\Cpa$, the $\Z/2$-swap on the wedge $\fs \vee \fs$ fails orbit-summability
+and is not a comodule over $\Ocal((\Z/2)^{\const}) = \Gamma^2$, whereas $\Ocal(W^{\const})$
+itself adds disjoint subsets and is algebraic (Theorem~\ref{thm:profinite-orbit}(ii)). Right:
+for any profinite group $G = \varprojlim G_i \in \ProFin$, compactness identifies
+$\Ocal(G) = \iHom_{\Cpa}(G_+^{\mathrm{cond}}, \fs)$ with the filtered colimit
+$\varinjlim \Gamma^{|G_i|}$ (Theorem~\ref{thm:profinite-orbit}(i)).}
+\label{fig:orbit-profinite}
+\end{figure}
+
+\subsection{Universal enriched Hopf reconstruction}
+\label{subsec:hopf-recon}
+
+Let $H \in \CAlg(\Cpa)$ be any native Hopf algebra with multiplication $m_H$, unit
+$u_H \colon \fs \to H$, comultiplication $\Delta \colon H \to H \otimes_{\mathrm{cond}} H$,
+counit $\varepsilon \colon H \to \fs$, and antipode $S_H \colon H \to H$. Its affine group
+functor $G := \Spec(H) \colon \CAlg(\Cpa) \to \Grp$ sends $R \mapsto \Hom_{\CAlg(\Cpa)}(H, R)$,
+with convolution product $g_1 \star g_2 := m_R \circ (g_1 \otimes g_2) \circ \Delta$ and inverse
+$g \circ S_H$. Let $\omega \colon \Comod_H(\Cpa) \to \Cpa$ be the forgetful functor. For each
+$R \in \CAlg(\Cpa)$, set
+\[
+  \omega_R \;:=\; (-\otimes_{\mathrm{cond}} R) \circ \omega \colon \Comod_H(\Cpa) \longrightarrow \Mod_R,
+\]
+and let $\iAut^\otimes_{\Cpa}(\omega)(R) := \Aut^\otimes_{\Cpa}(\omega_R)$ be the group of
+$\Cpa$-enriched monoidal natural automorphisms of $\omega_R$ (whose components are $R$-linear
+morphisms in $\Mod_R$ commuting with $\Cpa$-tensoring $T \otimes_{\mathrm{cond}} -$). For
+$g \in \Hom_{\CAlg(\Cpa)}(H, R)$ and $(X, \rho) \in \Comod_H(\Cpa)$, define
+\begin{equation}
+\label{eq:hopf-action}
+  \eta^{(g)}_X \colon X \otimes_{\mathrm{cond}} R
+  \xrightarrow{\;\rho \otimes \mathrm{id}_R\;} X \otimes_{\mathrm{cond}} H \otimes_{\mathrm{cond}} R
+  \xrightarrow{\;\mathrm{id}_X \otimes g \otimes \mathrm{id}_R\;} X \otimes_{\mathrm{cond}} R \otimes_{\mathrm{cond}} R
+  \xrightarrow{\;\mathrm{id}_X \otimes m_R\;} X \otimes_{\mathrm{cond}} R,
+\end{equation}
+and for $\eta \in \Aut^\otimes_{\Cpa}(\omega_R)$, define
+$g_\eta := (\varepsilon \otimes \mathrm{id}_R) \circ \eta_H \circ (\mathrm{id}_H \otimes 1_R) \colon H \to R$.
+
+\begin{theorem}[Universal enriched Hopf reconstruction in $\Cpa$]
+\label{thm:hopf-recon}
+For every native Hopf algebra $H \in \CAlg(\Cpa)$, the assignments $g \mapsto \eta^{(g)}$
+and $\eta \mapsto g_\eta$ yield a canonical isomorphism of group-valued functors on $\CAlg(\Cpa)$:
+\[
+  \iAut^\otimes_{\Cpa}(\omega) \;\xrightarrow{\;\sim\;}\; \Spec(H).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $R \in \CAlg(\Cpa)$. For any $g \in \Hom_{\CAlg(\Cpa)}(H, R)$, $\eta^{(g)}_X$ in
+\eqref{eq:hopf-action} is visibly $R$-linear, $\Cpa$-enriched (natural in $T \otimes_{\mathrm{cond}} X$),
+and strong symmetric monoidal (since $g$ is a morphism in $\CAlg(\Cpa)$), with
+$\eta^{(g_1)} \circ \eta^{(g_2)} = \eta^{(g_1 \star g_2)}$ by coassociativity and inverse
+$\eta^{(g \circ S_H)}$ by the antipode axiom. Evaluating on the regular comodule $(H, \Delta)$ gives
+\[
+  (\varepsilon \otimes \mathrm{id}_R) \circ \eta^{(g)}_H \circ (\mathrm{id}_H \otimes 1_R)
+  \;=\; (\varepsilon \otimes g) \circ \Delta
+  \;=\; g
+\]
+by left counitality of $\Delta$.
+
+Conversely, let $\eta \in \Aut^\otimes_{\Cpa}(\omega_R)$. For every $T \in \Cpa$, the trivial
+comodule $T_{\mathrm{triv}} := (T, \mathrm{id}_T \otimes u_H)$ is the $\Cpa$-tensoring
+$T \otimes_{\mathrm{cond}} \fs_{\mathrm{triv}}$ of the monoidal unit $\fs_{\mathrm{triv}}$.
+Because $\eta$ is $\Cpa$-enriched and monoidally unital ($\eta_{\fs_{\mathrm{triv}}} = \mathrm{id}_R$),
+we have $\eta_{T_{\mathrm{triv}}} = \mathrm{id}_T \otimes \eta_{\fs_{\mathrm{triv}}} = \mathrm{id}_{T \otimes R}$.
+
+Now let $(X, \rho) \in \Comod_H(\Cpa)$ be arbitrary. By coassociativity of $\rho$, the coaction
+\[
+  \rho \colon (X, \rho) \longrightarrow (X_{\mathrm{triv}} \otimes_{\mathrm{cond}} H,\, \mathrm{id}_X \otimes \Delta)
+\]
+is a morphism in $\Comod_H(\Cpa)$. Naturality and monoidality of $\eta$ on $\rho$, combined with
+$\eta_{X_{\mathrm{triv}}} = \mathrm{id}_{X \otimes R}$, give
+\[
+  (\rho \otimes \mathrm{id}_R) \circ \eta_X
+  \;=\; \eta_{X_{\mathrm{triv}} \otimes H} \circ (\rho \otimes \mathrm{id}_R)
+  \;=\; (\mathrm{id}_X \otimes \eta_H) \circ (\rho \otimes \mathrm{id}_R).
+\]
+Postcomposing both sides with $\mathrm{id}_X \otimes \varepsilon \otimes \mathrm{id}_R$ and using
+right counitality $(\mathrm{id}_X \otimes \varepsilon) \circ \rho = \mathrm{id}_X$ yields
+\[
+  \eta_X \;=\; \bigl(\mathrm{id}_X \otimes ((\varepsilon \otimes \mathrm{id}_R) \circ \eta_H)\bigr) \circ (\rho \otimes \mathrm{id}_R).
+\]
+Because $\eta_H \colon H \otimes_{\mathrm{cond}} R \to H \otimes_{\mathrm{cond}} R$ is $R$-linear,
+$(\varepsilon \otimes \mathrm{id}_R) \circ \eta_H = m_R \circ (g_\eta \otimes \mathrm{id}_R)$, so
+$\eta_X = \eta^{(g_\eta)}_X$ for every $X \in \Comod_H(\Cpa)$. Finally, $u_H \colon \fs_{\mathrm{triv}} \to H$
+and $m_H \colon H \otimes_{\mathrm{cond}} H \to H$ are morphisms in $\Comod_H(\Cpa)$ (since $u_H, \Delta$
+are algebra maps), and $\varepsilon \colon H \to \fs$ is a morphism in $\CAlg(\Cpa)$; applying
+naturality and monoidality of $\eta$ to $u_H$ and $m_H$ followed by $\varepsilon \otimes \mathrm{id}_R$
+shows $g_\eta \circ u_H = 1_R$ and $g_\eta \circ m_H = m_R \circ (g_\eta \otimes g_\eta)$, so
+$g_\eta \in \Hom_{\CAlg(\Cpa)}(H, R)$.
+\end{proof}
+
+\begin{corollary}[Uniform reconstruction across four group families]
+\label{cor:four-families}
+Theorem~\ref{thm:hopf-recon} yields $\iAut^\otimes_{\Cpa}(\omega) \cong G$ unconditionally for:
+\begin{enumerate}
+\item every diagonalizable group $D(M) = \Spec(\fs[M])$ ($M$ an abelian group, $\Delta(m) = m \otimes m$,
+$S_H(m) = m^{-1}$, with $\Comod_{\fs[M]}(\Cpa)$ given by degree-orthogonally $M$-graded objects);
+\item every finite constant group $W^{\const} = \Spec(\Gamma^{|W|})$ ($\Gamma^{|W|} \otimes_{\mathrm{cond}} \Gamma^{|W|} \cong \Gamma^{|W|^2}$,
+$\Delta$ dual to multiplication in $W$), including every finite Tits extended Weyl group
+$\widetilde{W} = N_\Psi(\fs[\mu_2])$ (for instance $\SL_2(\fs[\mu_2]) \cong \Z/4$);
+\item every classical affine group scheme $G$ over a commutative ring $k$, realized via
+$H = h\Ocal(G) \in \CAlg(\Cpa)$ (since $h(A) \otimes_{\mathrm{cond}} h(B) \cong h(A \otimes_{\Z} B)$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Each family defines a commutative native Hopf algebra $H \in \CAlg(\Cpa)$ whose coproduct in
+$\CAlg(\Cpa)$ is $\otimes_{\mathrm{cond}}$ (Tits' presentation of the extended Weyl group
+$\widetilde{W}$ appears in \cite{Tits1966}); in~(iii), exactness of
+$h(A) \otimes_{\mathrm{cond}} h(B) \cong h(A \otimes_{\Z} B)$ holds by tautness
+\cite[Remark~2.1.3]{Hokoridani2026Curves}. Applying Theorem~\ref{thm:hopf-recon} directly gives
+each isomorphism without case-by-case analysis.
+\end{proof}
+
+\begin{remark}[Non-affineness of the full torus normalizer $N_\Psi$]
+\label{rem:npsi-nonaffine}
+Whereas the finite Tits extended Weyl group $\widetilde{W} = N_\Psi(\fs[\mu_2])$ is represented by
+the native Hopf algebra $\Gamma^{|\widetilde{W}|}$, the full torus normalizer
+$N_\Psi = \coprod_{w \in W} \Spec(\fs[\mu_2][X^*])$ (for a root datum $\Psi$ with character
+lattice $X^*$ and Weyl group $W$ acting nontrivially on $X^*$) is a \emph{non-affine} group
+scheme in $\Tdisj$ rather than $\Spec(H)$ for a single native Hopf algebra in $\CAlg(\Cpa)$.
+Indeed, already for $\Gm \rtimes (\Z/2)^{\const}$, neither $\fs[\Z] \otimes_{\mathrm{taut}} \Gamma^2 = \bigvee_{\Z} \Gamma^2$
+nor $\fs[\Z] \times \fs[\Z]$ admits a comultiplication sending $t \mapsto (t_1 t_2, t_1 t_2^{-1})$
+across the two Weyl cosets, because $\otimes_{\mathrm{taut}}$ distributes over wedges rather than
+products and every level-$1$ element of $\bigvee_{\Z} \Gamma^2$ lies in a single degree summand.
+\end{remark}
+
+\subsection{Profinite native Hopf algebras, orbit-summability, and tautness repair}
+\label{subsec:profinite-orbit}
+
+Passing from discrete $\Gamma$-sets to condensed taut $\Gamma$-sets $\Cpa$ unlocks two essential
+improvements: every profinite group $G \in \ProFin$ becomes an exact affine group scheme in $\Cpa$,
+and tautness repairs a severe obstruction to classical representations that occurs in raw
+$\Gamma\text{-}\Set_*$.
+
+For any profinite set $S \in \ProFin$, write $\Ocal(S) := \iHom_{\Cpa}(S_+^{\mathrm{cond}}, \fs) \in \CAlg(\Cpa)$
+for its condensed function $\Gamma$-algebra. For a finite group $W$, let
+$\Phi_W \colon \Comod_{\Gamma^{|W|}}(\Cpa) \to \Mod_{\fs[W]}(\Cpa)$ denote the comparison functor
+sending a coaction $\rho$ to the $W$-action $w \cdot m := (\mathrm{id} \otimes \mathrm{ev}_w)(\rho(m))$.
+
+\begin{theorem}[Profinite native Hopf algebras, orbit-summability, and tautness repair]
+\label{thm:profinite-orbit}
+In $\Cpa = \Cond(\Epa)$:
+\begin{enumerate}
+\item \emph{Profinite groups:} Let $G = \varprojlim_{i \in I} G_i \in \ProFin$ be any $\kappa$-small
+profinite group (such as $G_K$ or $\widehat{\Z}^\times$). Then there are canonical isomorphisms in
+$\CAlg(\Cpa)$
+\[
+  \Ocal(G) \;\cong\; \varinjlim_{i \in I} \Gamma^{|G_i|},
+  \qquad
+  \Ocal(G) \otimes_{\mathrm{cond}} \Ocal(G) \;\cong\; \Ocal(G \times G),
+\]
+making $\Ocal(G)$ a native Hopf algebra with
+$\iAut^\otimes_{\Cpa}(\omega) \cong \Spec(\Ocal(G))$. Moreover, for every $S \in \ProFin$,
+$\Spec(\Ocal(G))(\Ocal(S)) \cong \Cont(S, G) = G^{\mathrm{cond}}(S)$, and for every indecomposable
+discrete $R \in \CAlg(\Epa)$, $\Spec(\Ocal(G))(R) \cong G$.
+\item \emph{Orbit-summability split:} For a finite group $W$ of order $|W| \ge 2$, the comparison
+functor $\Phi_W \colon \Comod_{\Gamma^{|W|}}(\Cpa) \to \Mod_{\fs[W]}(\Cpa)$ is not essentially
+surjective: the swap action of $\Z/2$ on the wedge $\fs \vee \fs$ does not lift to
+$\Comod_{\Gamma^2}(\Cpa)$, and the abstract regular representation $\fs[W]$ is not algebraic,
+whereas $\Ocal(W^{\const}) = \Gamma^{|W|}$ (whose level-$1$ elements are subsets of $W$, with
+disjoint pairs summable by union) is algebraic.
+\item \emph{Tautness repair:} In raw $\Gamma\text{-}\Set_*$, $(h\Z \wedge \Gamma^2)\bra 1 \cong \Z^3$,
+strictly larger than $(h\Z \times h\Z)\bra 1 = \Z^2$; as a consequence, the sign action
+($\tau \cdot x = -x$) of $\Z/2$ on $h\Z$ admits \emph{no} coassociative $\Gamma^2$-coaction in
+$\Gamma\text{-}\Set_*$, breaking essential surjectivity of $\Phi_{\Z/2}$ even on totally additive
+$h\Z$-modules. In taut $\Epa$ and $\Cpa$, the taut reflection kills the extra bucket and gives a
+canonical isomorphism $hA \otimes_{\mathrm{cond}} \Gamma^{|W|} \xrightarrow{\sim} (hA)^{\times W}$
+for every abelian group $A$, restoring all classical $W$-representations on special modules.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), evaluate both $\Ocal(G)$ and $\varinjlim_i \Gamma^{|G_i|}$ at level $\bra k \in \Finp$
+and test space $S \in \ProFin$. By \eqref{eq:enriched-hom-levels},
+\[
+  \Ocal(G)\bra k(S) \;=\; \Hom_{\Cond(\Set_*)}((S \times G)_+, \bra k) \;=\; \Cont(S \times G, \bra k).
+\]
+Because filtered colimits in $\Cond(\Set)$ are computed objectwise on compact $S \in \ProFin$,
+\[
+  \Bigl(\varinjlim_i \Gamma^{|G_i|}\Bigr)\bra k(S)
+  \;\cong\; \varinjlim_i \Cont\bigl(S, \Finp((G_i)_+, \bra k)\bigr)
+  \;\cong\; \varinjlim_i \Cont(S \times G_i, \bra k).
+\]
+Since $S \times G = \varprojlim_i (S \times G_i)$ is compact Hausdorff and $\bra k$ is finite
+discrete, every continuous map $S \times G \to \bra k$ factors through a single finite quotient
+$S \times G_i$, proving $\Ocal(G) \cong \varinjlim_i \Gamma^{|G_i|}$. Because $\otimes_{\mathrm{cond}}$
+preserves filtered colimits in each variable and
+$\Gamma^{|G_i|} \otimes_{\mathrm{cond}} \Gamma^{|G_i|} \cong \Gamma^{|G_i|^2}$, it follows that
+$\Ocal(G) \otimes_{\mathrm{cond}} \Ocal(G) \cong \varinjlim_i \Gamma^{|G_i \times G_i|} \cong \Ocal(G \times G)$,
+giving the Hopf structure and $\iAut^\otimes_{\Cpa}(\omega) \cong \Spec(\Ocal(G))$ by
+Theorem~\ref{thm:hopf-recon}. For $R = \Ocal(S)$ (or indecomposable discrete $R$),
+\[
+  \Hom_{\CAlg(\Cpa)}\!\Bigl(\varinjlim_i \Gamma^{|G_i|},\, R\Bigr)
+  \;=\; \varprojlim_i \Hom_{\CAlg(\Cpa)}(\Gamma^{|G_i|}, R),
+\]
+which equals $\varprojlim_i \Cont(S, G_i) = \Cont(S, G)$ for $R = \Ocal(S)$ (and
+$\varprojlim_i G_i = G$ for indecomposable $R$).
+
+For~(ii), take $W = \Z/2 = \{1, \tau\}$ and $M = \fs \vee \fs$ with basis elements $e_1, e_2$
+exchanged by $\tau$. Since $M \otimes_{\mathrm{cond}} \Gamma^2 \cong \Gamma^2 \vee \Gamma^2$
+(already taut), every element of $(M \otimes_{\mathrm{cond}} \Gamma^2)\bra 1(*)$ lies in a single
+wedge summand; its image under $(\mathrm{id} \otimes \mathrm{ev}_1,\, \mathrm{id} \otimes \mathrm{ev}_\tau)$
+is therefore one of $(*,*)$, $(e_1,*)$, $(*,e_1)$, $(e_1,e_1)$ or $(e_2,*)$, $(*,e_2)$, $(e_2,e_2)$,
+never $(e_1, e_2)$. The same argument rules out $\fs[W]$ for any $|W| \ge 2$, while $\Gamma^{|W|}$
+is canonically a comodule over itself via $\Delta$.
+
+For~(iii), compute $(h\Z \wedge \Gamma^2)\bra 1$ in raw $\Gamma\text{-}\Set_*$. By the Day
+convolution coend, an element is an equivalence class $[x, \alpha]$ with $x = (x_1, \dots, x_a) \in \Z^a$
+and $\alpha \colon \bra a \wedge \bra 2 \to \bra 1$. Partitioning $\{1, \dots, a\}$ by
+$(\alpha(i, 1), \alpha(i, 2)) \in \{*, 1\}^2$ into four subsets $S_{**}, S_{1*}, S_{*1}, S_{11}$,
+define
+\[
+  \Psi([x, \alpha]) \;:=\; \Bigl(\sum_{i \in S_{1*}} x_i,\; \sum_{i \in S_{*1}} x_i,\; \sum_{i \in S_{11}} x_i\Bigr) \;\in\; \Z^3.
+\]
+For any $f \colon \bra a \to \bra b$ and $\beta \colon \bra b \wedge \bra 2 \to \bra 1$,
+$(\beta \circ (f \wedge \mathrm{id}))(i, t) = \beta(f(i), t)$, so $i$ and $f(i)$ belong to the
+exact same bucket; hence $\Psi$ is a bijection $(h\Z \wedge \Gamma^2)\bra 1 \xrightarrow{\sim} \Z^3$,
+with the two evaluations $(\mathrm{ev}_1, \mathrm{ev}_\tau) \colon \Z^3 \twoheadrightarrow \Z^2$
+sending $(u, v, w) \mapsto (u + w, v + w)$. Identically, $(h\Z \wedge \Gamma^4)\bra 1 \cong \Z^{15}$,
+indexed by the $15$ nonempty subsets of $W \times W$ for $W = \{1, \tau\}$. Any $\Gamma$-set map
+$\rho \colon h\Z \to h\Z \wedge \Gamma^2$ is additive on level~$1$, hence takes the form
+$\rho(x) = (ax, bx, cx)$ for $a, b, c \in \Z$. Comparing the four singleton-bucket coordinates
+$\{(1,1)\}$, $\{(1,\tau)\}$, $\{(\tau,1)\}$, $\{(\tau,\tau)\}$ of $(\rho \wedge \mathrm{id})(\rho(1))$
+and $(\mathrm{id} \wedge \Delta)(\rho(1))$ in $\Z^{15}$, the comultiplication $\Delta \colon \Gamma^2 \to \Gamma^4$
+sends each of the $3$ buckets of $W$ to a $2$-element or $4$-element subset of $W \times W$, so
+$(\mathrm{id} \wedge \Delta)(\rho(1))$ vanishes on all four singletons, whereas
+$(\rho \wedge \mathrm{id})(\rho(1))$ has coordinate $a^2$ on $\{(1,1)\}$ and $b^2$ on $\{(\tau,\tau)\}$.
+Coassociativity therefore forces $a = b = 0$, leaving only $\rho(x) = (0, 0, cx)$ with
+$\mathrm{ev}_1(\rho(x)) = \mathrm{ev}_\tau(\rho(x)) = cx$. In particular, the sign action
+($\tau \cdot x = -x$, requiring $a + c = 1$ and $b + c = -1$) admits no coassociative
+$\Gamma^2$-coaction in raw $\Gamma\text{-}\Set_*$.
+
+Now apply the taut reflection $(-)^\ddagger$ to $Z := h\Z \wedge \Gamma^2$. At level $\bra 2$,
+buckets of $\alpha \colon \bra a \wedge \bra 2 \to \bra 2$ are indexed by pairs
+$(\alpha(i, 1), \alpha(i, 2)) \in \{*, 1, 2\}^2$. The two level-$2$ elements with nonzero bucket
+coordinates $(c_{1*} = 1, c_{*2} = 1)$ and $(c_{12} = 1)$ have the exact same Segal projections
+$((1, 0, 0),\, (0, 1, 0)) \in Z\bra 1^2 = \Z^3 \times \Z^3$, yet fold under
+$\nabla_2 \colon \bra 2 \to \bra 1$ to $(1, 1, 0)$ and $(0, 0, 1)$ respectively. Injectivity of
+$\sigma_2$ in $Z^\ddagger$ therefore forces $(1, 1, 0) = (0, 0, 1)$ in $Z^\ddagger\bra 1$, killing
+the kernel $\Z \cdot (1, 1, -1)$ of $(\mathrm{ev}_1, \mathrm{ev}_\tau) \colon \Z^3 \twoheadrightarrow \Z^2$.
+The identical bucket argument for any abelian group $A$ and finite set $W$ yields
+$hA \otimes_{\mathrm{cond}} \Gamma^{|W|} \xrightarrow{\sim} (hA)^{\times W}$.
+\end{proof}
+
+\subsection{Fiber-functor moduli and Beck-comonadic recognition}
+\label{subsec:fib-beck}
+
+For a $\Cpa$-enriched cocomplete symmetric monoidal category $\mathcal{C}$, define its pseudofunctor
+of fiber functors on $\CAlg(\Cpa)$ by
+\[
+  \Fib_{\mathcal{C}}(R) \;:=\; \Fun^{\otimes,\mathrm{cocont}}_{\Cpa}(\mathcal{C}, \Mod_R).
+\]
+For a native Hopf algebra $H \in \CAlg(\Cpa)$ ($G := \Spec H$), a \emph{native
+$G$-torsor} over $R \in \CAlg(\Cpa)$ is a commutative $R$-algebra $P \in \CAlg(\Mod_R)$ equipped
+with an $H$-comodule algebra coaction $P \to P \otimes_{\mathrm{cond}} H$ such that $R \to P$ is
+a single-map descent cover in the sense of Theorem~\ref{thm:descent-qcoh}(i) and the canonical
+shear map $P \otimes_R P \to P \otimes_{\mathrm{cond}} H$ is an isomorphism. Call a fiber functor
+$F \in \Fib_{\Comod_H(\Cpa)}(R)$ a \emph{descent-cover fiber functor} if $R \to P_F := F(H)$ is
+a single-map descent cover in the sense of Theorem~\ref{thm:descent-qcoh}(i).
+
+\begin{theorem}[Fiber-functor moduli and Beck-comonadic recognition]
+\label{thm:fib-beck}
+Let $H \in \CAlg(\Cpa)$ be a native Hopf algebra with $G = \Spec(H)$.
+\begin{enumerate}
+\item \emph{Classifying stacks as fiber-functor moduli:} For every $R \in \CAlg(\Cpa)$, sending
+$F$ to $P_F = F(H)$ (with right $H$-coaction induced by $\Delta$) establishes an equivalence of
+groupoids between descent-cover fiber functors in $\Fib_{\Comod_H(\Cpa)}(R)$ and native
+$G$-torsors over $R$, identifying $\omega_R$ with the trivial torsor $R \otimes_{\mathrm{cond}} H$
+and recovering $\Aut(\omega_R) \cong G(R)$ from Theorem~\ref{thm:hopf-recon}.
+\item \emph{Beck-comonadic recognition:} Let $\mathcal{C}$ be a $\Cpa$-enriched cocomplete
+symmetric monoidal category and $\omega \colon \mathcal{C} \to \Cpa$ an enriched cocontinuous
+strong symmetric monoidal functor admitting an enriched right adjoint $\omega^{\mathrm{ra}}$ such
+that $\omega$ is conservative and preserves $\omega$-split equalizers. Then the comonad
+$T = \omega \omega^{\mathrm{ra}}$ is oplax-monoidal on $\Cpa$ and
+$\mathcal{C} \simeq \Comod_T(\Cpa)$ compatibly with $\omega$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), since $H$ is a commutative algebra in $\Comod_H(\Cpa)$ and $F$ is strong symmetric
+monoidal, $P_F = F(H)$ is a commutative $R$-algebra with coaction induced by right translation on
+$H$. Letting $\tau \colon H \otimes_{\mathrm{cond}} H \xrightarrow{\sim} H \otimes_{\mathrm{cond}} H$
+denote the symmetry swap, the morphism
+\[
+  (m_H \otimes \mathrm{id}_H) \circ (\mathrm{id}_H \otimes (\tau \circ \Delta))
+  \colon H \otimes_{\mathrm{cond}} H \xrightarrow{\;\sim\;} H \otimes_{\mathrm{cond}} H_{\mathrm{triv}}
+\]
+(sending $a \otimes b \mapsto \sum a b_{(2)} \otimes b_{(1)}$ in Sweedler notation, with explicit
+inverse $(m_H \otimes \mathrm{id}_H) \circ (\mathrm{id}_H \otimes S_H \otimes \mathrm{id}_H) \circ (\mathrm{id}_H \otimes (\tau \circ \Delta))$)
+is an isomorphism of right $H$-comodules (intertwining the diagonal right $H$-coaction on
+$H \otimes_{\mathrm{cond}} H$ with $\Delta \otimes \mathrm{id}_H$ on $H \otimes_{\mathrm{cond}} H_{\mathrm{triv}}$
+even when $H$ is non-cocommutative). Applying $F$ yields the torsor isomorphism
+$P_F \otimes_R P_F \xrightarrow{\sim} P_F \otimes_{\mathrm{cond}} H$. Conversely, a native
+$G$-torsor $P$ over $R$ defines the cotensor functor
+$F_P(X) := \mathrm{eq}(P \otimes_{\mathrm{cond}} X \rightrightarrows P \otimes_{\mathrm{cond}} H \otimes_{\mathrm{cond}} X)$,
+which by comonadic descent along $R \to P$ (Theorem~\ref{thm:descent-qcoh}(i)) is $\Cpa$-enriched
+cocontinuous strong monoidal and quasi-inverse to $F \mapsto P_F$.
+
+Part~(ii) is the enriched Beck comonadicity theorem \cite{Kelly1982}: the hypotheses yield
+$\mathcal{C} \simeq \Comod_T(\Cpa)$ without additivity, and doctrinal adjunction equips the
+right adjoint $\omega^{\mathrm{ra}}$ of a strong monoidal functor with a lax monoidal structure,
+whence $T = \omega \omega^{\mathrm{ra}}$ inherits an oplax-monoidal (bialgebra) comonad structure.
+\end{proof}
+
+\begin{remark}[The exact residual role of rigidity in recognition]
+\label{rem:recognition-gap}
+In Deligne's classical recognition theorem over a field $k$ \cite{Deligne1990}, one continues
+from Theorem~\ref{thm:fib-beck}(ii) by showing $T \cong -\otimes_k C$ for the coend coalgebra
+$C = \int^X \omega(X)^\vee \otimes_k \omega(X)$---precisely the step requiring every object to be
+dualizable. By Theorem~\ref{thm:rigidity-collapse}, this coend does not exist over $\fs$, so
+representability of $T$ by a native Hopf algebra $H$ becomes a genuine condition
+rather than an automatic consequence of the axioms.
+\end{remark}
+
+% ============================================================================
+\section{Finite \'Etale Covers and \texorpdfstring{$\pi_1^{\text{\'et}}(\Spec\fs) \cong \widehat{\Z}^\times$}{pi\_1\^{}et(Spec s) = Z-hat\^{}x}}
+\label{sec:etale}
+
+We now determine the covering theory of the absolute point $\Spec(\fs)$ completely. Over $\fs$,
+two classical notions of connectedness diverge: an algebra can be \emph{indecomposable} (admitting
+no nontrivial decomposition pair) while its geometric fiber splits into multiple monodromy orbits
+(Figure~\ref{fig:clifford-monodromy}). Subsection~\ref{subsec:clifford-class} classifies all
+finite \'etale $\fs$-algebras by finite commutative pointed Clifford monoids, and
+Subsection~\ref{subsec:pi1-failure} computes $\pi_1^{\text{\'et}}(\Spec\fs) \cong \widehat{\Z}^\times$
+while diagnosing the exact additive obstructions to Grothendieck's Galois correspondence.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.88\textwidth]{fig4_clifford_monodromy.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.26, 1.05) {Indecomposable $\fs[\mu_n]$ vs.\ fiber orbits};
+    \node[font=\footnotesize\bfseries] at (0.74, 1.05) {Arithmetic-site isogenies $\psi_m \in \N^\times$};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (0.26, 0.74) {$\fs[\mu_n]$};
+    \node[font=\scriptsize, fill=white, inner sep=1.2pt] at (0.47, 0.30) {$O_d\ (|O_d|=\varphi(d))$};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (0.26, 0.14) {$O_1 = \{0\}$};
+    \node[font=\scriptsize, text=black!75] at (0.26, -0.07) {$F(\fs[\mu_n]) = \bigsqcup_{d \mid n} O_d$};
+    \node[font=\scriptsize, anchor=west] at (0.93, 0.86) {$\fs[\mu_\infty]$};
+    \node[font=\scriptsize, text=black!75] at (0.74, -0.07) {$\End(\fs[\mu_\infty]) \cong \widehat{\Z} \supset \N^\times$, $\Aut = \widehat{\Z}^\times$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the cyclotomic $\Gamma$-ring $\fs[\mu_n]$ is indecomposable (no nontrivial
+decomposition pairs), yet its fiber $F(\fs[\mu_n]) = \Hom(\Z/n, \Q/\Z)$ splits into concentric
+$\widehat{\Z}^\times$-orbits $O_d$ ($d \mid n$, $|O_d| = \varphi(d)$), always containing the
+fixed trivial character $O_1$ (Theorem~\ref{thm:pi1-fs}(ii)). Right: the universal cover
+$\fs[\mu_\infty] = \fs[\Q/\Z]$ carries automorphism group $\widehat{\Z}^\times$ and full
+endomorphism monoid $\widehat{\Z}$ containing the multiplicative power isogenies $\psi_m$
+($m \in \N^\times$).}
+\label{fig:clifford-monodromy}
+\end{figure}
+
+\subsection{Non-splitting and classification by finite pointed Clifford monoids}
+\label{subsec:clifford-class}
+
+Recall from \cite{Hokoridani2026Curves} that a \emph{decomposition pair} in $A \in \CAlg(\Epa)$
+is a level-$2$ element $(e, e') \in A\bra 2$ with fold $\nabla_2(e, e') = 1$ such that
+$e^2 = e$, $(e')^2 = e'$, $ee' = 0$, and $e, e' \ne 0$. Given a decomposition pair, the map
+$x \mapsto (ex, e'x)$ defines an injection $A \hookrightarrow eA \times e'A$ in $\CAlg(\Epa)$
+(multiplying $(e, e')$ by $x$ supplies $x = ex + e'x$), which is an isomorphism precisely when
+$A$ is idempotent-splitting (for instance, $\Gamma^2 \otimes_{\mathrm{taut}} \fs[\mu_2] = \Gamma^2 \vee \Gamma^2$
+has a decomposition pair yet $|(\Gamma^2 \vee \Gamma^2)\bra 1| = 7 < 9 = |(\fs[\mu_2] \times \fs[\mu_2])\bra 1|$).
+We call $A \in \CAlg(\Epa)$ \emph{indecomposable} if it is nonzero and admits no decomposition
+pair. Note that an idempotent $e \notin \{0, 1\}$ alone does not decompose $A$: a pointed monoid
+$\Gamma$-ring $\fs_0[M_0]$ declares no nontrivial sums and is therefore always indecomposable,
+even when $M_0$ contains nontrivial idempotents.
+
+Let $\fs[\mu_\infty] := \varinjlim_n \fs[\mu_n] = \fs[\Q/\Z] \in \CAlg(\Epa)$ be the colimit over
+the divisibility poset ($\mu_m \hookrightarrow \mu_n$ for $m \mid n$), and define the fiber functor
+\[
+  F \colon \CAlg(\Epa)^{\mathrm{op}} \longrightarrow \Set,
+  \qquad F(A) := \Hom_{\CAlg(\Epa)}\bigl(A,\, \fs[\mu_\infty]\bigr).
+\]
+Notice first that the classical criterion of trivialization over a finite cover is unavailable
+over $\fs$.
+
+\begin{lemma}[Non-splitting of cyclotomic covers under base change]
+\label{lem:non-splitting}
+For all integers $m, n \ge 1$, $\fs[\mu_m] \otimes_{\mathrm{taut}} \fs[\mu_n] \cong \fs[\mu_m \times \mu_n]$
+is indecomposable. For every $n \ge 2$, $\fs[\mu_n] \otimes_{\mathrm{taut}} \fs[\mu_n] \not\cong \fs[\mu_n]^{\times n}$
+(at level~$1$, the left side has $n^2 + 1$ elements whereas the right side has $(n + 1)^n$ elements).
+\end{lemma}
+
+\begin{proof}
+Because $\fs[-]$ is strong symmetric monoidal and monoid $\Gamma$-rings are taut,
+$\fs[\mu_m] \otimes_{\mathrm{taut}} \fs[\mu_n] \cong \fs[\mu_m \times \mu_n]$, which declares no
+nontrivial sums and is therefore indecomposable. The level-$1$ counts are immediate ($5 \ne 9$ at $n = 2$).
+\end{proof}
+
+As Lemma~\ref{lem:non-splitting} shows, classical base-change splitting
+$k[G] \otimes_k k[G] \cong \prod_G k[G]$ depends on the orthogonal idempotents
+$\frac{1}{|G|} \sum_{g} \chi(g)g$, which require addition and division. Over $\fs$, separability
+is instead captured by character separation and the geometric fiber count.
+
+\begin{definition}[Finite \'etale $\fs$-algebras]
+\label{def:finite-etale}
+An algebra $A \in \CAlg(\Epa)$ is \emph{finite \'etale} over $\fs$ (forming the full subcategory
+$\Et(\fs) \subset \CAlg(\Epa)$) if:
+\begin{enumerate}
+\item $A$ is levelwise finite and finitely presented flat as an $\fs$-module (a retract of a
+finite wedge $\bigvee_{j=1}^m \Gamma^{k_j}$);
+\item $A$ is \emph{character-separated} in the sense that distinct elements of $A\bra 1$ are
+separated by $F(A) = \Hom_{\CAlg(\Epa)}(A, \fs[\mu_\infty])$;
+\item $A$ decomposes into finitely many indecomposable factors $A \cong \prod_{i=1}^r A_i$, each
+satisfying the full fiber count $\#F(A_i) = |A_i\bra 1 \setminus \{0\}|$.
+\end{enumerate}
+\end{definition}
+
+Why is character-separation~(ii) essential? Consider the square-zero extension
+$A := \fs \vee \Gamma^2$ (with $\fs$ as unit and $\Gamma^2 \cdot \Gamma^2 = 0$). It is commutative,
+levelwise finite, compact projective (hence finitely presented and flat), and indecomposable
+(since $1 \in \fs\bra 1$ lies in the $\fs$-summand, which has no decomposition pairs), yet it is
+not a monoid algebra $\fs_0[M_0]$. Character-separation cleanly excludes every such non-reduced
+or sum-declaring summand because $\fs[\mu_\infty]$ has no nontrivial sums.
+
+Recall that a finite commutative pointed monoid $M_0$ (with zero $0$ and unit $1$) is a
+\emph{pointed Clifford monoid} \cite{Clifford1941} if $M_0 \setminus \{0\} = \bigsqcup_{f \in E} G_f$
+is a disjoint union of finite abelian groups indexed by the set $E$ of nonzero idempotents of
+$M_0$ (forming a finite meet-semilattice with $0$, where $g \cdot h = (f_1 f_2 g)(f_1 f_2 h) \in G_{f_1 f_2}$
+whenever $f_1 f_2 \ne 0$, and $g \cdot h = 0$ if $f_1 f_2 = 0$).
+
+\begin{theorem}[Classification of finite \'etale covers of $\Spec(\fs)$]
+\label{thm:clifford-class}
+The indecomposable finite \'etale $\fs$-algebras are precisely the pointed monoid $\Gamma$-rings
+\[
+  A \;=\; \fs_0[M_0], \qquad M_0 \text{ a finite commutative pointed Clifford monoid},
+\]
+and every $A \in \Et(\fs)$ is a finite product of these. In particular, cyclotomic covers
+(products of $\fs[\mu_n]$) do not exhaust $\Et(\fs)$: already $\fs[\mu_2 \times \mu_2]$ and the
+indecomposable two-point monoid algebra $\fs_0[\{0, 1, e\}]$ ($e^2 = e$) lie in $\Et(\fs)$.
+\end{theorem}
+
+\begin{proof}
+Let $A \in \Et(\fs)$ be indecomposable. By Definition~\ref{def:finite-etale}(i), $A$ is a retract
+of a finite wedge $\bigvee_{j=1}^m \Gamma^{k_j}$ via an idempotent $\pi$. Because colimits in
+$\Gamma\text{-}\Set_*$ are levelwise, Yoneda gives
+$\Hom(\Gamma^{k_j}, \bigvee_{i=1}^m \Gamma^{k_i}) = \bigvee_{i=1}^m \Gamma^{k_i}\bra{k_j}$, so
+$\pi$ maps each summand $\Gamma^{k_j}$ into a single summand $\Gamma^{k_{\tau(j)}}$. Since
+$\pi^2 = \pi$, every summand with nonzero image satisfies $\tau(\tau(j)) = \tau(j)$, so the
+image of $\pi$ is a finite wedge of retracts of individual $\Gamma^{k_j}$ (those with $\tau(j) = j$).
+By the idempotent splitting in $\Finp$ from Theorem~\ref{thm:rigidity-collapse}(i),
+$A \cong \bigvee_{t=1}^s \Gamma^{r_t}$ as an $\fs$-module ($r_t \ge 1$).
+
+Let $B_t = \{e_{t,1}, \dots, e_{t,r_t}\} \subset \Gamma^{r_t}\bra 1$ be the coordinate basis of
+the $t$-th summand (so $|\Gamma^{r_t}\bra 1 \setminus \{0\}| = 2^{r_t} - 1$), and set
+$B := \bigcup_{t=1}^s B_t$, of cardinality $\sum_{t=1}^s r_t$. For every character $\chi \in F(A)$
+and every $t$, the tuple $(e_{t,1}, \dots, e_{t,r_t}) \in \Gamma^{r_t}\bra{r_t}$ maps into
+$\fs[\mu_\infty]\bra{r_t}$, which allows at most one nonzero coordinate. Consequently, every
+subset sum $u = \sum_{j \in J} e_{t,j} \in \Gamma^{r_t}\bra 1$ satisfies
+$\chi(u) = \sum_{j \in J} \chi(e_{t,j})$ in $\C$ (with at most one nonzero term). Defining
+$\mathrm{ev}_a \in \C^{F(A)}$ by $\mathrm{ev}_a(\chi) := \chi(a)$, the $\C$-linear span
+$V := \mathrm{span}_{\C}\{\mathrm{ev}_b : b \in B\} \subseteq \C^{F(A)}$ contains $\mathrm{ev}_a$
+for every $a \in A\bra 1$. In particular, $V$ contains the constant function $1 = \mathrm{ev}_1$,
+is closed under pointwise multiplication ($\mathrm{ev}_{b_1} \mathrm{ev}_{b_2} = \mathrm{ev}_{b_1 b_2} \in V$),
+and is closed under complex conjugation (since $\chi(b) \in \mu_N \cup \{0\}$ for a common finite
+$N \ge 2$ implies $\overline{\chi(b)} = \chi(b)^{N-1}$). Moreover, because $\fs[\mu_\infty]$ is
+taut, any morphism $\chi \colon A \to \fs[\mu_\infty]$ is uniquely determined by its level-$1$
+map $\chi\bra 1 \colon A\bra 1 \to \mu_\infty \cup \{0\}$, so distinct $\chi_1 \ne \chi_2 \in F(A)$
+differ on some $a \in A\bra 1$ and hence on some $b \in B$; thus $V$ separates points of $F(A)$.
+By Stone--Weierstrass on the finite set $F(A)$, $V = \C^{F(A)}$. Comparing dimensions with
+Definition~\ref{def:finite-etale}(iii) yields
+\[
+  \#F(A) \;=\; \dim_{\C} \C^{F(A)} \;\le\; |B| \;=\; \sum_{t=1}^s r_t
+  \;\le\; \sum_{t=1}^s (2^{r_t} - 1) \;=\; |A\bra 1 \setminus \{0\}| \;=\; \#F(A),
+\]
+forcing $2^{r_t} - 1 = r_t$ and hence $r_t = 1$ for every $t$.
+
+Thus $A \cong \bigvee_{t=1}^s \fs$ is a free wedge of copies of $\fs$. Since the product of two
+level-$1$ elements in a wedge lies in a single summand, $M_0 := A\bra 1$ is a finite commutative
+pointed monoid with $A = \fs_0[M_0]$. Every $x \in M_0 \setminus \{0\}$ has a unique idempotent
+power $x^N = f$ ($N \ge 1$). For every character $\chi \in F(\fs_0[M_0])$, either $\chi(x) = 0$
+(whence $\chi(fx) = 0 = \chi(x)$) or $\chi(x) \in \mu_\infty$ (whence $\chi(f) = \chi(x)^N = 1$
+since $f^2 = f$, and $\chi(fx) = \chi(f)\chi(x) = \chi(x)$). By character-separation, $fx = x$
+for every $x \in M_0 \setminus \{0\}$; in particular $f \ne 0$ and $x$ lies in the unit group
+$G_f$ of $f M_0$ (with inverse $fx^{N-1}$). Thus $M_0 \setminus \{0\} = \bigsqcup_{f \in E} G_f$
+is a pointed Clifford monoid.
+
+Conversely, let $M_0 = \{0\} \sqcup \bigsqcup_{f \in E} G_f$ be any finite commutative pointed
+Clifford monoid. Then $\fs_0[M_0]$ is levelwise finite, free of rank $|M_0 \setminus \{0\}|$, and
+indecomposable (declaring no nontrivial sums). For any $\chi \in F(\fs_0[M_0])$, the set
+$E_\chi := \{f \in E : \chi(f) = 1\}$ is finite, nonempty ($1 \in E_\chi$), and closed under
+multiplication, hence admits a unique \emph{smallest} idempotent $f_0 := \prod_{f \in E_\chi} f \in E_\chi$
+under $f' \le f \iff f' f = f'$. Then $\chi$ is uniquely determined by
+$\psi := \chi|_{G_{f_0}} \in \widehat{G_{f_0}}$ via $\chi(x) = \psi(f_0 x)$ for
+$x \in \bigsqcup_{f \ge f_0} G_f$ and $\chi(x) = 0$ otherwise; conversely, every pair
+$(f_0, \psi)$ ($f_0 \in E$, $\psi \in \widehat{G_{f_0}}$) defines $\chi_{f_0, \psi} \in F(\fs_0[M_0])$.
+These characters separate distinct elements of $M_0$ (if $x \in G_{f_1}$, $y \in G_{f_2}$ with
+$f_1 \ne f_2$, choose $f_0 \in \{f_1, f_2\}$ not below the other and $\psi = 1$; if $f_1 = f_2 = f_0$,
+characters of $G_{f_0}$ separate $x \ne y$), and their count is
+\[
+  \#F(\fs_0[M_0]) \;=\; \sum_{f_0 \in E} |\widehat{G_{f_0}}| \;=\; \sum_{f_0 \in E} |G_{f_0}| \;=\; |M_0 \setminus \{0\}|.
+\]
+Hence $\fs_0[M_0] \in \Et(\fs)$.
+\end{proof}
+
+\subsection{The fundamental group and failure of Grothendieck's Galois correspondence}
+\label{subsec:pi1-failure}
+
+Let $\Et(\fs)^{\mathrm{op}}$ be the category of finite \'etale covers of $\Spec(\fs)$, equipped
+with the finite-set-valued fiber functor $F(A) = \Hom_{\CAlg(\Epa)}(A, \fs[\mu_\infty])$, and
+define the \'etale fundamental group $\Pi := \pi_1^{\text{\'et}}(\Spec\fs) := \Aut(F)$.
+
+\begin{theorem}[Fundamental group of $\Spec(\fs)$ and failure of the Galois correspondence]
+\label{thm:pi1-fs}
+With $\Pi = \pi_1^{\text{\'et}}(\Spec\fs) = \Aut(F)$ as above:
+\begin{enumerate}
+\item \emph{Unconditional fundamental group and arithmetic-site data:} The fiber functor $F$ on all
+of $\Et(\fs)^{\mathrm{op}}$ is pro-represented by the cyclotomic tower $\{\fs[\mu_n]\}_{n \ge 1}$,
+giving canonical isomorphisms
+\[
+  \pi_1^{\text{\'et}}(\Spec\fs) \;\cong\; \Aut_{\Grp}(\Q/\Z) \;\cong\; \widehat{\Z}^\times
+  \;\cong\; \Gal(\Q^{\mathrm{ab}}/\Q),
+\]
+while the full endomorphism monoid of the universal cover $\fs[\mu_\infty] = \fs[\Q/\Z]$ satisfies
+\[
+  \End_{\CAlg(\Epa)}(\fs[\mu_\infty]) \;\cong\; \End_{\Grp}(\Q/\Z) \;\cong\; \widehat{\Z} \;\supset\; \N^\times,
+\]
+with $m \in \N^\times$ acting as the $m$-th power self-isogeny $\psi_m(\zeta) = \zeta^m$.
+\item \emph{Indecomposability versus monodromy orbits:} For each $n \ge 1$, $\fs[\mu_n]$ is
+indecomposable, yet its fiber $F(\fs[\mu_n]) = \Hom(\Z/n, \Q/\Z) \cong \Z/n$ decomposes under
+$\Pi = \widehat{\Z}^\times$ (acting via $(\Z/n)^\times$ by multiplication) into the disjoint
+order-strata
+\[
+  F(\fs[\mu_n]) \;=\; \bigsqcup_{d \mid n} O_d, \qquad |O_d| = \varphi(d).
+\]
+Hence $\fs[\mu_n]$ is monodromy-transitive if and only if $n = 1$. Moreover, every cover
+$A \in \Et(\fs)$ has at least one $\Pi$-fixed point in $F(A)$ (the trivial character sending
+$G_1 \mapsto 1$ and all $f \ne 1$ to $0$), so no nontrivial transitive $\Pi$-set (in particular
+no orbit $O_d$ for $d \ge 2$) is realizable and no Galois objects exist.
+\item \emph{Failure of Grothendieck's Galois correspondence:} The monodromy functor
+$\Phi_{\mathrm{mon}} \colon \Et(\fs)^{\mathrm{op}} \to \widehat{\Z}^\times\text{-}\mathrm{FinSet}$
+is neither conservative (Grothendieck's axiom~G6 fails: $\fs_0[\{0, 1, e\}]$ and $\fs \times \fs$
+are non-isomorphic covers with identical two-point trivial fibers), nor full
+($|\Hom_{\Et}(\fs[\mu_2], \fs[\mu_2])| = 2 < 4 = |\Hom_{\Pi}(F(\fs[\mu_2]), F(\fs[\mu_2]))|$),
+nor essentially surjective (axiom~G2 fails: $\fs[\mu_5]$ admits no quotient by $\{\pm 1\}$ in
+$\Et(\fs)$, because the real subfield $\Q(\zeta_5)^+ = \Q(\sqrt{5})$ is generated by the sum
+$\zeta + \zeta^{-1}$). Among quadratic number fields, precisely $\Q(i)$ and $\Q(\sqrt{-3})$
+arise as direct factors of the base change $-\otimes_{\fs} h\Q$ of native cyclotomic covers
+(via $\varphi(n) = 2 \iff n \in \{3, 4, 6\}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), by Theorem~\ref{thm:clifford-class} every indecomposable $A \in \Et(\fs)$ is $\fs_0[M_0]$
+for a finite commutative pointed Clifford monoid $M_0$. Every character $\chi \in F(\fs_0[M_0])$
+takes values in $\mu_n \cup \{0\}$ for some $n \ge 1$ (by finiteness of $M_0$), hence factors as
+$\chi = F(\tilde{\chi})(\iota_n)$ where $\tilde{\chi} \colon \fs_0[M_0] \to \fs[\mu_n]$ is the
+algebra morphism induced by $\chi$ and $\iota_n \in F(\fs[\mu_n])$ is the canonical inclusion
+$\mu_n \hookrightarrow \mu_\infty$. For any natural automorphism $\alpha \in \Aut(F)$, naturality
+against $\tilde{\chi}$ forces $\alpha_A(\chi) = F(\tilde{\chi})(\alpha_{\fs[\mu_n]}(\iota_n))$,
+so $\alpha$ is uniquely determined by its restriction to the cyclotomic tower $\{\fs[\mu_n]\}_{n \ge 1}$.
+On that tower, a compatible system of bijections of $F(\fs[\mu_n]) = \Hom(\Z/n, \Q/\Z)$ commuting
+with all group homomorphisms $\mu_m \to \mu_n$ is precisely an automorphism of the pro-object
+$\Q/\Z = \varinjlim_n \Z/n$, giving $\Aut(F) \cong \Aut_{\Grp}(\Q/\Z) \cong \widehat{\Z}^\times$.
+Similarly, any $\phi \in \End_{\CAlg(\Epa)}(\fs[\mu_\infty])$ satisfies $\phi(\zeta)^n = \phi(1) = 1 \ne 0$
+for every $\zeta \in \mu_n$, so $\phi(\mu_\infty) \subseteq \mu_\infty$, giving
+$\End_{\CAlg(\Epa)}(\fs[\mu_\infty]) \cong \End_{\Grp}(\Q/\Z) \cong \widehat{\Z}$ (recovering
+the pair $(\widehat{\Z}, \N^\times)$ of the Connes--Consani arithmetic site
+\cite{ConnesConsani2014}, while Kronecker--Weber identifies $\widehat{\Z}^\times \cong \Gal(\Q^{\mathrm{ab}}/\Q)$).
+
+For~(ii), the action of $\widehat{\Z}^\times$ on $\Hom(\Z/n, \Q/\Z) \cong \Z/n$ factors through
+multiplication by $(\Z/n)^\times$, whose orbits are the elements of exact order $d$ ($d \mid n$),
+of cardinality $\varphi(d)$ (for $n = 2$, $F(\fs[\mu_2]) = O_1 \sqcup O_2$ has two distinct fixed
+points, so only $n = 1$ is transitive). For any indecomposable $A = \fs_0[M_0] \in \Et(\fs)$,
+the trivial character $\chi_{\mathrm{triv}}$ sending $G_1 \mapsto 1$ and every $G_f$ ($f \ne 1$)
+to $0$ lies in $F(A)$ and is fixed by $\widehat{\Z}^\times$ (since $\widehat{\Z}^\times$ acts by
+postcomposition on $\mu_\infty$ and fixes $1$ and $0$); hence $F(A)$ always has a $\Pi$-fixed
+point, excluding every nontrivial transitive $\Pi$-set (in particular $O_d$ for $d \ge 2$).
+
+For~(iii), $\fs_0[\{0, 1, e\}]$ ($e^2 = e$) is indecomposable with $|\fs_0[\{0, 1, e\}]\bra 1| = 3$,
+whereas $\fs \times \fs = \Gamma^2$ is decomposable with $|\Gamma^2\bra 1| = 4$; both have
+$2$-point fibers with trivial $\Pi$-action, refuting G6. For fullness,
+$\Hom_{\Et}(\fs[\mu_2], \fs[\mu_2]) = \Hom_{\Grp}(\mu_2, \mu_2)$ has size~$2$, while all $4$ set
+maps between two trivial $2$-point $\Pi$-sets are $\Pi$-equivariant. For G2, any quotient of
+$\fs[\mu_5]$ by $\{\pm 1\}$ realizing $\Q(\sqrt{5})$ would yield a nontrivial transitive
+$\Pi$-orbit of size~$2$, excluded by~(ii) (and the $\{\pm 1\}$-fixed elements of $\fs[\mu_5]\bra 1$
+are solely $\{0, 1\}$). Finally, the cyclotomic orbits $O_d$ of degree $\varphi(d) = 2$ occur
+precisely for $d \in \{3, 4, 6\}$, corresponding under base change to $\Q(\sqrt{-3})$ and $\Q(i)$.
+\end{proof}
+
+% ============================================================================
+\section{Archimedean Tannaka--Krein Over \texorpdfstring{$hB_1^{\C}$}{hB\_1\^{}C}, Symmetric Spaces, and Arithmetic Realizations}
+\label{sec:archimedean}
+
+Over $\fs$ and $\fs[\mu_2]$, automorphisms of free rank-$n$ modules are monomial:
+$\GL_{n,\fs}(A) = A\bra 1(*)^\times \wr S_n$ and $\GL_n(\fs[\mu_2]) = \mu_2 \wr S_n = W(B_n)$
+(by Lemma~\ref{lem:gamma-levels}, since every endomorphism of $\bigvee_{i=1}^n A$ maps each
+summand into a single summand). Every representation over $\fs$ is therefore confined to the
+monomial stratum. In this final section we show that passing to the condensed archimedean unit
+ball $hB_1^{\C} \in \CAlg(\Cpa)$ overcomes this monomial wall (Figure~\ref{fig:monomial-symspace}):
+Subsection~\ref{subsec:arch-tk} recovers Tannaka--Krein and Tatsuuma duality without $\dagger$-axioms;
+Subsection~\ref{subsec:monomial-symspace} realizes all non-abelian Artin representations and
+identifies Riemannian symmetric spaces with integral ball structures; and
+Subsection~\ref{subsec:classical-motives} maps the exact relationship to classical Tannaka
+duality and native arithmetic motives.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.90\textwidth]{fig5_monomial_wall_symspace.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.25, 1.05) {Crossing the monomial wall over $hB_1^{\C}$};
+    \node[font=\footnotesize\bfseries] at (0.75, 1.05) {Symmetric space of ball structures};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (0.26, 0.51) {$S_2$};
+    \node[font=\scriptsize, anchor=west] at (0.41, 0.81) {$A_5 \subset \PU(2)$};
+    \node[font=\scriptsize] at (0.25, -0.05) {$U(2) = \Aut_{hB_1^{\C}}(hB_1^{\C^2})$};
+    \node[font=\scriptsize, text=black!75] at (0.25, -0.14) {all Artin reps $G_K \to U(n)$ over $\Ocal_{\mathrm{sup}}$};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (0.71, 0.63) {$B_0$};
+    \node[font=\scriptsize, anchor=west] at (0.83, 0.81) {$G(K_v)/K_v^{\max}$};
+    \node[font=\scriptsize, text=black!75] at (0.75, -0.07) {$hB_1^{K_v}$-integral models of $\omega_{hK_v}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: replacing the base $\fs$ (where $\Aut = S_n$ is trapped in the inner coordinate
+cross) by the archimedean ball $hB_1^{\C}$ promotes automorphisms to $U(n)$, capturing continuous
+unitary rotations and non-solvable icosahedral Artin representations $A_5 \subset \PU(2)$
+(Theorems~\ref{thm:arch-tk} and~\ref{thm:monomial-symspace}(i)). Right: Cartan $hB_1^{K_v}$-ball
+structures on the fiber functor $\omega_{hK_v}$ of a reductive group $G/K_v$ are parametrized by
+the Riemannian symmetric space $G(K_v)/K_v^{\max}$ (Theorem~\ref{thm:monomial-symspace}(ii)).}
+\label{fig:monomial-symspace}
+\end{figure}
+
+\subsection{Archimedean Tannaka--Krein and Tatsuuma duality without \texorpdfstring{$\dagger$}{dagger}-axioms}
+\label{subsec:arch-tk}
+
+Let $K_v \in \{\R, \C\}$ and let $\Hcal$ be a Hilbert space over $K_v$, with condensed unit-ball
+module $hB_1^{\Hcal} \in \Mod_{hB_1^{K_v}}(\Cpa)$ equipped with the \emph{norm} topology on
+$B_1^{\Hcal}$ (compactly generated Hausdorff, hence embedding fully faithfully into $\Cpa$ for
+every $\Hcal$ of cardinality $< \kappa$). For any compact Hausdorff group $K$, let
+$(\Rep^{\mathrm{unit}}_{\mathrm{fd}}(K), \otimes_2)$ denote the symmetric monoidal category of
+finite-dimensional continuous unitary representations of $K$ with $K$-equivariant contractive
+($\|f\|_{\mathrm{op}} \le 1$) linear maps and Hilbert tensor product $\otimes_2$. Because the
+projective ($\ell^1$) tensor ball embeds into the Hilbert ($\ell^2$) tensor ball
+($hB_1^V \otimes_{hB_1^{\C}} hB_1^W \hookrightarrow hB_1^{V \otimes_2 W}$, strictly when
+$\dim V, \dim W \ge 2$ since $\frac{1}{\sqrt{2}}(e_1 \otimes e_1 + e_2 \otimes e_2)$ has
+$\ell^2$-norm~$1$ and projective norm $\sqrt{2}$), the ball-valued fiber functor
+\[
+  \omega_{\mathrm{ball}} \colon (\Rep^{\mathrm{unit}}_{\mathrm{fd}}(K), \otimes_2)
+  \longrightarrow (\Mod_{hB_1^{\C}}(\Cpa), \otimes_{hB_1^{\C}}),
+  \qquad V \longmapsto hB_1^V,
+\]
+is \emph{lax} symmetric monoidal. To record the condensed topology on automorphisms cleanly
+(avoiding the Banach-space discrepancy between projective and injective norms on $C(S) \otimes V$),
+define for each $S \in \ProFin$ the $S$-cotensored functor
+\[
+  \omega_{\mathrm{ball}}^S(V) \;:=\; \iHom_{\Cpa}(S_+^{\mathrm{cond}}, hB_1^V) \;\cong\; \Cont(S, hB_1^V)
+\]
+in $\Mod_{\Cont(S, hB_1^{\C})}(\Cpa)$, and let $\Aut^{\otimes,\mathrm{cond}}_{\mathrm{ball}}(\omega_{\mathrm{ball}})(S)$
+be the group of lax-monoidal natural automorphisms of $\omega_{\mathrm{ball}}^S$ over
+$\Cont(S, hB_1^{\C})$ (a condensed group in $\Cond(\Grp)$).
+
+\begin{theorem}[Archimedean Tannaka--Krein and Tatsuuma duality without $\dagger$-axioms]
+\label{thm:arch-tk}
+Let $K_v \in \{\R, \C\}$.
+\begin{enumerate}
+\item \emph{Automatic unitarity:} For every Hilbert space $\Hcal$ over $K_v$ (finite- or
+infinite-dimensional, with $|\Hcal| < \kappa$), every $hB_1^{K_v}$-module automorphism of
+$hB_1^{\Hcal}$ in $\Mod_{hB_1^{K_v}}(\Cpa)$ extends uniquely to a unitary operator on $\Hcal$:
+\[
+  \Aut_{\Mod_{hB_1^{K_v}}(\Cpa)}(hB_1^{\Hcal}) \;=\; U_{K_v}(\Hcal)
+  \qquad \bigl(\text{$O(\Hcal)$ for $K_v = \R$, $U(\Hcal)$ for $K_v = \C$}\bigr).
+\]
+\item \emph{Compact groups (Tannaka--Krein without $\dagger$-axioms):} For every compact
+Hausdorff group $K$ of cardinality $|K| < \kappa$, the canonical map
+$K^{\mathrm{cond}}(S) = \Cont(S, K) \to \Aut^{\otimes,\mathrm{cond}}_{\mathrm{ball}}(\omega_{\mathrm{ball}})(S)$
+is an isomorphism of condensed groups:
+\[
+  \Aut^{\otimes,\mathrm{cond}}_{\mathrm{ball}}(\omega_{\mathrm{ball}}) \;\xrightarrow{\;\sim\;}\; K^{\mathrm{cond}}
+  \qquad\text{in }\Cond(\Grp).
+\]
+If $K$ is a compact Lie group, base change along $hB_1^{\C} \hookrightarrow h\C$ yields
+$\Aut^\otimes(\omega_{\mathrm{ball}} \otimes_{hB_1^{\C}} h\C) \cong K_{\C}$, the complexification of $K$.
+\item \emph{Locally compact groups (Tatsuuma without $\dagger$-axioms):} For any locally compact
+Hausdorff group $G$ ($|G| < \kappa$, including non-compact reductive Lie groups such as $\SL_2(\R)$),
+extending $\omega_{\mathrm{ball}}$ to the category $\Rep^{\mathrm{unit}}(G)$ of all continuous
+unitary Hilbert representations of $G$ (including the left regular ball $hB_1^{L^2(G)}$) yields an
+isomorphism $\Aut^{\otimes,\mathrm{cond}}_{\mathrm{ball}}(\omega_{\mathrm{ball}}) \xrightarrow{\sim} G^{\mathrm{cond}}$
+in $\Cond(\Grp)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $T \colon hB_1^{\Hcal} \xrightarrow{\sim} hB_1^{\Hcal}$ be an automorphism in
+$\Mod_{hB_1^{K_v}}(\Cpa)$. Evaluating at $S = *$ gives a bijection $T \colon B_1^{\Hcal} \to B_1^{\Hcal}$
+preserving $0$, scalar multiplication by $B_1^{K_v} = \{a \in K_v : |a| \le 1\}$, and sums
+$T(v + w) = T(v) + T(w)$ whenever $\|v\| + \|w\| \le 1$. Extend $T$ homogeneously to all of $\Hcal$
+by $\widetilde{T}(v) := \|v\|\, T(v/\|v\|)$ for $v \ne 0$ (and $\widetilde{T}(0) = 0$). For any
+$v, w \in \Hcal$, setting $C := \|v\| + \|w\| > 0$ gives $\|v/C\| + \|w/C\| = 1$, whence
+$\widetilde{T}((v + w)/C) = T(v/C + w/C) = T(v/C) + T(w/C)$, so $\widetilde{T}$ is additive and
+$K_v$-linear. Since $T(B_1^{\Hcal}) = B_1^{\Hcal}$ bijectively, $\|\widetilde{T}(v)\| \le 1 \iff \|v\| \le 1$,
+forcing $\|\widetilde{T}(v)\| = \|v\|$ for all $v \in \Hcal$; a surjective linear isometry of a
+Hilbert space is unitary. Conversely, every $U \in U_{K_v}(\Hcal)$ is norm-continuous on
+$B_1^{\Hcal}$ and preserves $\sum_i \|v_i\| \le 1$, hence defines an automorphism of $hB_1^{\Hcal}$
+in $\Mod_{hB_1^{K_v}}(\Cpa)$.
+
+For~(ii), let $S \in \ProFin$ and $\eta \in \Aut^{\otimes,\mathrm{cond}}_{\mathrm{ball}}(\omega_{\mathrm{ball}})(S)$.
+For any Hilbert space $\Hcal$ (with norm topology on $B_1^{\Hcal}$) and any
+$\Cont(S, hB_1^{\C})$-linear automorphism
+$\eta_{\Hcal} \colon \Cont(S, hB_1^{\Hcal}) \xrightarrow{\sim} \Cont(S, hB_1^{\Hcal})$, we first
+verify that $\eta_{\Hcal}$ acts pointwise on $S$: if $f \in \Cont(S, B_1^{\Hcal})$ satisfies
+$f(s) = 0$, then for every $\varepsilon \in (0, 1]$ norm-continuity of $f$ yields a clopen
+neighborhood $U_\varepsilon \ni s$ in $S$ on which $\|f(t)\| \le \varepsilon$; letting
+$\mathbf{1}_{U_\varepsilon} \in \Cont(S, B_1^{\C})$ be its indicator function, we have
+$\mathbf{1}_{U_\varepsilon} f = \varepsilon g_\varepsilon$ for a continuous section
+$g_\varepsilon \in \Cont(S, B_1^{\Hcal})$. By $\Cont(S, hB_1^{\C})$-linearity,
+$\eta_{\Hcal}(f)(s) = (\mathbf{1}_{U_\varepsilon}\eta_{\Hcal}(f))(s) = \varepsilon \eta_{\Hcal}(g_\varepsilon)(s)$,
+whence $\|\eta_{\Hcal}(f)(s)\| \le \varepsilon$ for all $\varepsilon > 0$ and thus
+$\eta_{\Hcal}(f)(s) = 0$. Therefore $\eta_{\Hcal}$ descends to a well-defined $hB_1^{\C}$-linear
+automorphism $\eta_{\Hcal}(s) \in \Aut_{hB_1^{\C}}(hB_1^{\Hcal}) = U(\Hcal)$ at every $s \in S$
+by~(i), and applying $\eta_{\Hcal}$ to constant sections $v \in B_1^{\Hcal}$ shows that
+$s \mapsto \eta_{\Hcal}(s)v$ is norm-continuous (strong operator continuity).
+
+For $V \in \Rep^{\mathrm{unit}}_{\mathrm{fd}}(K)$ and each fixed $s \in S$:
+\begin{itemize}
+\item lax-monoidal compatibility with $hB_1^V \otimes_{hB_1^{\C}} hB_1^W \to hB_1^{V \otimes_2 W}$
+gives $\eta_{V \otimes_2 W}(s)(v \otimes w) = \eta_V(s)(v) \otimes \eta_W(s)(w)$ on pure tensors
+in $B_1^V \times B_1^W$, hence $\eta_{V \otimes_2 W}(s) = \eta_V(s) \otimes \eta_W(s)$ on all of
+$V \otimes_2 W$ by $\C$-linearity;
+\item unitality gives $\eta_{\C}(s) = \mathrm{id}_{\C}$;
+\item naturality against every nonzero $K$-equivariant linear map $f \colon V \to W$ holds by
+rescaling to the contractive map $f / \|f\|_{\mathrm{op}} \colon hB_1^V \to hB_1^W$.
+\end{itemize}
+By classical Tannaka--Krein duality \cite{Tannaka1939,Krein1949}, for each $s \in S$ there is a
+unique $g(s) \in K$ with $\eta_V(s) = \rho_V(g(s))$ for all $V \in \Rep^{\mathrm{unit}}_{\mathrm{fd}}(K)$.
+Because the matrix coefficients of finite-dimensional unitary representations separate points and
+generate the compact Hausdorff topology of $K$ (Peter--Weyl), continuity of $s \mapsto \eta_V(s)$
+for all $V$ forces $g \colon S \to K$ to be continuous, giving $g \in \Cont(S, K)$. When $K$ is
+compact Lie, base change along $hB_1^{\C} \hookrightarrow h\C$ collapses $hB_1^V \mapsto hV$ and
+forgets the norm constraint, recovering $\Aut^\otimes(\omega_{\C}) \cong K_{\C}$
+\cite{DeligneMilne1982}.
+
+For~(iii), the exact same clopen-bump localization and pointwise reduction via~(i) show that at
+each $s \in S$, the family $\{\eta_{\Hcal}(s) \in U(\Hcal)\}_{\Hcal \in \Rep^{\mathrm{unit}}(G)}$
+consists of unitary operators intertwining all $G$-equivariant bounded operators (by rescaling to
+contractions) and Hilbert tensor products (via lax-monoidal compatibility on pure tensors). By
+Tatsuuma's duality theorem \cite{Tatsuuma1967}, there is a unique $g(s) \in G$ realizing
+$\eta_{\Hcal}(s) = \rho_{\Hcal}(g(s))$ for every $\Hcal \in \Rep^{\mathrm{unit}}(G)$ (pinned by
+the left regular representation $L^2(G)$), and strong operator continuity of
+$s \mapsto \eta_{L^2(G)}(s)$ implies $g \in \Cont(S, G)$.
+\end{proof}
+
+\subsection{Crossing the monomial wall and integral ball models of reductive groups}
+\label{subsec:monomial-symspace}
+
+For a number field $K$, recall from \cite{Hokoridani2026Curves} the condensed compactified
+arithmetic curve
+\[
+  \Xcal_K^{\ntv} \;:=\; \Spec(hK) \sqcup_{\Spec(h\A_K)} \Spec(h\Ocal_{\A_K}) \;\in\; \Tdisj,
+  \qquad
+  h\Ocal_{\A_K} \;:=\; \prod_{\mathfrak{p}} h\Ocal_{K,\mathfrak{p}} \times \prod_{v \mid \infty} hB_1^{K_v} \;\subset\; h\A_K.
+\]
+Let $\mathbf{K}_n := \prod_{\mathfrak{p}} \GL_n(\Ocal_{K,\mathfrak{p}}) \times \prod_{v \mid \infty} U_n(K_v) \subset \GL_n(\A_K)$
+be the standard maximal compact subgroup, and write $\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\ntv})$ for
+the set of isomorphism classes of rank-$n$ Euclidean Arakelov bundles on $\Xcal_K^{\ntv}$
+(locally free rank-$n$ $\Ocal_K$-lattices $\Lambda \subset K^n$ paired with Euclidean unit balls
+$B_v \subset K_v^n$ at each $v \mid \infty$). For $G_K = \Gal(\overline{K}/K) \in \ProFin$, set
+\[
+  \Ocal_{\mathrm{lc}}(G_K; hB_1^{\C}) \;:=\; \varinjlim_{L/K} (hB_1^{\C})^{\times [L:K]}
+  \;\subsetneq\;
+  \Ocal_{\mathrm{sup}}(G_K; hB_1^{\C}) \;:=\; \iHom_{\Cpa}(G_{K,+}^{\mathrm{cond}}, hB_1^{\C})
+\]
+for the locally constant subalgebra inside the condensed sup-norm function algebra
+$\Cont(G_K, hB_1^{\C})$ (which is strictly larger because $B_1^{\C}$ is not discrete, with
+$\Ocal_{\mathrm{lc}}$ uniformly dense in $\Ocal_{\mathrm{sup}}$). For a connected reductive
+algebraic group $G$ over $K_v \in \{\R, \C\}$ with fiber functor
+$\omega_{hK_v} \colon \Rep^{\mathrm{fd}}_{K_v}(G) \to \Mod_{hK_v}(\Cpa)$ and a fixed maximal
+compact subgroup $K_v^{\max} \subset G(K_v)$, a \emph{Cartan $hB_1^{K_v}$-ball structure} on
+$\omega_{hK_v}$ is a family of Euclidean balls $hB_1^V \subset hV$ in the $G(K_v)$-orbit of a
+$K_v^{\max}$-invariant compatible ball structure $\omega_{\mathrm{ball}}^0$.
+
+\begin{theorem}[Crossing the monomial wall and symmetric spaces as integral ball structures]
+\label{thm:monomial-symspace}
+Let $K$ be a number field with absolute Galois group $G_K = \Gal(\overline{K}/K) \in \ProFin$.
+\begin{enumerate}
+\item \emph{All Artin representations over $hB_1^{\C}$:} Over $\fs$,
+$\GL_{n,\fs}(A) = A\bra 1(*)^\times \wr S_n$, so every $\fs$-representation of $G_K$ is monomial
+(a direct sum of characters induced from finite-index subgroups). Over $hB_1^{\C}$, every
+continuous finite-image representation $\rho \colon G_K \to \GL_n(\C)$ (factoring through a
+finite Galois quotient $\Gal(L/K)$, including every tetrahedral, octahedral, and icosahedral
+Artin representation) admits a $G_K$-invariant Hermitian unit ball $hB_1^{\C^n}$ with an exact
+norm-$\le 1$ coaction
+\[
+  hB_1^{\C^n} \longrightarrow \iHom_{\Cpa}(\Gal(L/K)_+, hB_1^{\C^n}) \;=\; (hB_1^{\C^n})^{\times [L:K]}
+  \;\hookrightarrow\; \iHom_{\Cpa}(G_{K,+}^{\mathrm{cond}}, hB_1^{\C^n})
+\]
+compatible with the locally constant subalgebra $\Ocal_{\mathrm{lc}}(G_K; hB_1^{\C}) \subset \Ocal_{\mathrm{sup}}(G_K; hB_1^{\C})$.
+\item \emph{Symmetric spaces and $\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\ntv})$:} For a connected
+reductive group $G/K_v$ ($K_v \in \{\R, \C\}$) with maximal compact subgroup $K_v^{\max} \subset G(K_v)$,
+Cartan $hB_1^{K_v}$-ball structures on $\omega_{hK_v}$ are canonically parametrized by the
+Riemannian symmetric space $G(K_v)/K_v^{\max}$ (for $G = \GL_n$, $\Herm_n^+(K_v)$). Gluing across
+all places along $h\Ocal_{\A_K} \hookrightarrow h\A_K$ identifies the moduli of global
+$h\Ocal_{\A_K}$-integral structures on the trivial rank-$n$ fiber functor with
+$\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\ntv}) \cong \GL_n(K)\backslash \GL_n(\A_K)/\mathbf{K}_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), the monomial characterization $\End_A(\bigvee_{i=1}^n A) \cong \prod_{j=1}^n \bigvee_{i=1}^n A\bra 1(*)$
+forces $\GL_{n,\fs}(A) = A\bra 1(*)^\times \wr S_n$, whose complex points preserve the set of $n$
+coordinate lines and hence decompose into orbit-induced characters. For any continuous
+finite-image $\rho \colon G_K \to \GL_n(\C)$ factoring through $\Gal(L/K)$, averaging the
+standard inner product over $\Gal(L/K)$ produces a $\Gal(L/K)$-invariant Hermitian norm with unit
+ball $hB_1^{\C^n} \in \Mod_{hB_1^{\C}}(\Cpa)$, so $\rho$ lands in
+$\Aut_{hB_1^{\C}}(hB_1^{\C^n}) = U(n)$ (Theorem~\ref{thm:arch-tk}(i)). Note that while constant
+orbits $(v, \dots, v)$ lie in $hB_1^{\C^n} \otimes_{\mathrm{cond}} \Gamma^{[L:K]}$, nontrivial
+unit-vector orbits such as $(v, -v)$ fail the $\ell^1$-norm bound $\sum_\sigma \|v_\sigma\|_2 \le 1$;
+working instead with the condensed sup-norm cotensor
+$\iHom_{\Cpa}(\Gal(L/K)_+, hB_1^{\C^n}) = (hB_1^{\C^n})^{\times [L:K]}$ gives the exact
+norm-$\le 1$ coaction $v \mapsto (\rho(\sigma)v)_{\sigma \in \Gal(L/K)}$, since
+$\max_\sigma \|\rho(\sigma)v\|_2 = \|v\|_2 \le 1$. (By contrast, infinite-image continuous
+$\ell$-adic Galois representations $G_K \to \GL_n(\Z_\ell)$ are not locally constant and live
+inside $\Cpa$ as condensed continuous $G_K^{\mathrm{cond}}$-modules over $h\Z_\ell$.)
+
+For~(ii), let $\omega_{\mathrm{ball}}^0$ be a $K_v^{\max}$-invariant Cartan ball structure on
+$\omega_{hK_v}$ (constructed by averaging on each representation over $K_v^{\max}$). By
+Corollary~\ref{cor:four-families}(iii) and classical Tannaka duality over $K_v$
+\cite{DeligneMilne1982}, $\Aut^\otimes(\omega_{hK_v}) = G(K_v)$. Any $g \in G(K_v)$ preserving
+$\omega_{\mathrm{ball}}^0$ acts on every finite-dimensional representation $V$ as an automorphism
+of $hB_1^V$, hence lies in $U_{K_v}(V)$ by Theorem~\ref{thm:arch-tk}(i). Choosing a faithful
+representation $V$ of $G$, the stabilizer of $\omega_{\mathrm{ball}}^0$ in $G(K_v)$ is a closed
+subgroup of $G(K_v) \cap U_{K_v}(V)$ (hence compact) containing $K_v^{\max}$; by maximality of
+$K_v^{\max}$, the stabilizer equals $K_v^{\max}$ exactly. Thus the $G(K_v)$-orbit of Cartan
+ball structures on $\omega_{hK_v}$ identifies canonically with $G(K_v)/K_v^{\max}$. For $G = \GL_n$,
+polar decomposition $\GL_n(K_v) = \Herm_n^+(K_v) \cdot U_n(K_v)$ identifies
+$\GL_n(K_v)/U_n(K_v) \cong \Herm_n^+(K_v)$ (Euclidean unit balls $B_v = g_v B_0$), while at finite
+primes $\GL_n(K_{\mathfrak{p}})/\GL_n(\Ocal_{K,\mathfrak{p}})$ parametrizes $\Ocal_{K,\mathfrak{p}}$-lattices;
+pairing local integral charts across $h\Ocal_{\A_K} \hookrightarrow h\A_K$ modulo global
+automorphisms $\GL_n(K)$ yields
+$\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\ntv}) \cong \GL_n(K)\backslash \GL_n(\A_K)/\mathbf{K}_n$.
+\end{proof}
+
+\subsection{Comparison with classical Tannaka duality and native arithmetic motives}
+\label{subsec:classical-motives}
+
+Table~\ref{tab:classical-comparison} summarizes precisely which classical Tannakian theorems arise
+as specializations of nonadditive Tannaka duality in $\Cpa$ and where classical rigidity performs
+irreducible additional work.
+
+\begin{table}[t]
+\centering
+\caption{Exact relation between nonadditive Tannaka duality in $\Cpa$ and the four classical
+branches of Tannaka theory.}
+\label{tab:classical-comparison}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.45\textwidth} @{}}
+\toprule
+\textbf{Classical theorem} & \textbf{Nonadditive status} & \textbf{Specialization mechanism / exact caveat} \\
+\midrule
+Affine \& stack Tannaka \cite{Lurie2004Tannaka,BrandenburgChirvasitu2014,Schappi2018} &
+Recovered directly &
+Apply Theorems~\ref{thm:affine-tannaka} and~\ref{thm:descent-qcoh} to $hR, hS$ and restrict to
+special modules $\Mod_R \subset \Mod_{hR}(\Epa)$ (and $\Cond(\Mod_R) \subset \Mod_{hR}(\Cpa)$). \\
+Group-scheme reconstruction \cite{SaavedraRivano1972,DeligneMilne1982} &
+Recovered directly &
+Apply Theorem~\ref{thm:hopf-recon} to $H = h\Ocal(G)$; passing from all comodules to
+$\Rep^{\mathrm{fd}}_k(G)$ uses classical local finiteness over $k$. \\
+Tannaka--Krein \& Tatsuuma \cite{Tannaka1939,Krein1949,Tatsuuma1967} &
+Recovered directly (no $\dagger$-axioms) &
+Specialize to $hB_1^{\C}$ via Theorem~\ref{thm:arch-tk}; base change $hB_1^{\C} \hookrightarrow h\C$
+switches compact $K$ to complexification $K_{\C}$. \\
+Abstract recognition \& fiber functors \cite{Deligne1990} &
+Beck half only &
+Theorem~\ref{thm:fib-beck}(ii) gives $\mathcal{C} \simeq \Comod_T$ additivity-free; representing
+$T \cong -\otimes C$ via $\int^X \omega(X)^\vee \otimes \omega(X)$ requires total addition and
+rigidity (Theorem~\ref{thm:rigidity-collapse}, Remark~\ref{rem:recognition-gap}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Native arithmetic motives and the Langlands group]
+\label{rem:motives-langlands}
+In Grothendieck's original vision, an abelian rigid heart $\mathcal{MM}_K \subset \mathcal{DM}_K$
+was sought primarily to supply a Tannakian motivic Galois group $G_{\mathrm{mot}}$ governing
+periods, Hodge symmetries, and Weil positivity---a route blocked by Beilinson--Soul\'e vanishing
+and the Standard Conjectures. Ayoub's weak Tannaka duality \cite{Ayoub2014} demonstrated that a
+derived motivic Hopf algebra can be extracted directly from $\mathcal{DM}_K$ without constructing
+a $t$-structure, yet classical Betti realization over $\Q$ or $\C$ still sees only the
+complexification $G_{\mathrm{mot}}(\C)$, forgetting archimedean Hodge metrics, compact real
+forms, and integral lattices. Pairing native motives over $\Xcal_K^{\ntv}$ with nonadditive
+Tannaka duality over $hB_1^{\C}$ and $h\Ocal_{\A_K}$ supplies two concrete arithmetic structures
+without waiting for a motivic $t$-structure:
+\begin{enumerate}
+\item \emph{Archimedean polarizations and integral realizations:} Evaluating an enriched Arakelov
+realization into $\Mod_{h\Ocal_{\A_K}}(\Cpa)$ places finite-prime lattices and archimedean unit
+balls on equal footing. Over $hB_1^{\C}$, Theorem~\ref{thm:arch-tk} automatically restricts
+complex motivic symmetries to the compact unitary real form inside $U(H_B(M))$---mirroring
+Grothendieck's equivalence between Hodge-index positivity and compactness of the real motivic
+group, now built directly into the base ring $hB_1^{\C}$---while global integral structures lie
+in $\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\ntv})$ (Theorem~\ref{thm:monomial-symspace}(ii)).
+\item \emph{A Tannakian home for the global Langlands group $\mathcal{L}_K$:} Langlands'
+conjectured global group $\mathcal{L}_K$ parametrizing tempered automorphic representations of
+$\GL_n(\A_K)$ is not a pro-algebraic group over $\C$, but a locally compact topological group
+combining $G_K$ with compact Lie groups ($SU(2)$, $U(n)$) and archimedean Weil groups $W_{\R}$.
+Classical algebraic Tannaka theory splits profinite groups, compact Lie groups, and algebraic
+groups into three incompatible formalisms; inside $\Cpa$, profinite $G_K$ over $\fs$
+(Theorem~\ref{thm:profinite-orbit}(i)), compact and locally compact groups over $hB_1^{\C}$
+(Theorem~\ref{thm:arch-tk}), and algebraic $G_{\C}$ over $h\C$ coexist in one condensed
+Tannakian category.
+\end{enumerate}
+As with Ayoub's weak Tannaka duality, this leaves the classical abelian heart $\mathcal{MM}_K$
+and the Standard Conjectures untouched; what it provides is a working integral, profinite, and
+unitary Tannakian theory already operative on $\Cpa$ and $\Xcal_K^{\ntv}$.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Ayoub2014}
+J.~Ayoub, \emph{L'alg\`ebre de Hopf et le groupe de Galois motiviques d'un corps de
+caract\'eristique nulle, I--II}, J.\ Reine Angew.\ Math.\ \textbf{693} (2014), 1--149 and
+151--226.
+
+\bibitem{BhattHalpernLeistner2017}
+B.~Bhatt and D.~Halpern-Leistner, \emph{Tannaka duality revisited}, Adv.\ Math.\ \textbf{316}
+(2017), 576--606.
+
+\bibitem{BrandenburgChirvasitu2014}
+M.~Brandenburg and A.~Chirvasitu, \emph{Tensor functors between categories of quasi-coherent
+sheaves}, J.\ Algebra \textbf{399} (2014), 675--692.
+
+\bibitem{ClausenScholze2019}
+D.~Clausen and P.~Scholze, \emph{Lectures on Condensed Mathematics}, lecture notes,
+University of Bonn, 2019.
+
+\bibitem{Clifford1941}
+A.~H.~Clifford, \emph{Semigroups admitting relative inverses}, Ann.\ of Math.\ (2) \textbf{42}
+(1941), no.~4, 1037--1049.
+
+\bibitem{ConnesConsani2014}
+A.~Connes and C.~Consani, \emph{The arithmetic site}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris
+\textbf{352} (2014), no.~12, 971--975.
+
+\bibitem{ConnesConsani2016}
+A.~Connes and C.~Consani, \emph{Absolute algebra and Segal's $\Gamma$-rings}, J.\ Number
+Theory \textbf{162} (2016), 518--551.
+
+\bibitem{Day1970}
+B.~Day, \emph{On closed categories of functors}, in \emph{Reports of the Midwest Category
+Seminar IV}, Lecture Notes in Math.\ \textbf{137}, Springer-Verlag, Berlin, 1970,
+pp.~1--38.
+
+\bibitem{Deligne1990}
+P.~Deligne, \emph{Cat\'egories tannakiennes}, in \emph{The Grothendieck Festschrift, Vol.~II},
+Progr.\ Math.\ \textbf{87}, Birkh\"auser Boston, 1990, pp.~111--195.
+
+\bibitem{DeligneMilne1982}
+P.~Deligne and J.~S.~Milne, \emph{Tannakian categories}, in \emph{Hodge Cycles, Motives,
+and Shimura Varieties}, Lecture Notes in Math.\ \textbf{900}, Springer-Verlag, Berlin, 1982,
+pp.~101--228.
+
+\bibitem{Gleason1958}
+A.~M.~Gleason, \emph{Projective topological spaces}, Illinois J.\ Math.\ \textbf{2} (1958),
+no.~4, 482--489.
+
+\bibitem{GrothendieckSGA1}
+A.~Grothendieck, \emph{Rev\^etements \'etales et groupe fondamental (SGA~1)}, Lecture Notes
+in Math.\ \textbf{224}, Springer-Verlag, Berlin, 1971.
+
+\bibitem{Hokoridani2026Curves}
+A.~Hokoridani, \emph{Condensed partially additive geometry: compactified arithmetic curves
+and the local bridge to Weil's explicit formula}, preprint,
+\href{https://hexagonmath.org/2612.12431v1}{hexagon:2612.12431v1}, December 2026.
+
+\bibitem{Kelly1982}
+G.~M.~Kelly, \emph{Basic Concepts of Enriched Category Theory}, London Math.\ Soc.\ Lecture
+Note Ser.\ \textbf{64}, Cambridge Univ.\ Press, Cambridge, 1982.
+
+\bibitem{Krein1949}
+M.~G.~Krein, \emph{A principle of duality for bicompact groups and quadratic block algebras},
+Dokl.\ Akad.\ Nauk SSSR \textbf{69} (1949), 725--728 (in Russian).
+
+\bibitem{Lurie2004Tannaka}
+J.~Lurie, \emph{Tannaka duality for geometric stacks}, preprint, arXiv:math/0412266, 2004.
+
+\bibitem{Lydakis1999}
+M.~Lydakis, \emph{Smash products and $\Gamma$-spaces}, Math.\ Proc.\ Cambridge Philos.\
+Soc.\ \textbf{126} (1999), 311--328.
+
+\bibitem{SaavedraRivano1972}
+N.~Saavedra Rivano, \emph{Cat\'egories tannakiennes}, Lecture Notes in Math.\ \textbf{265},
+Springer-Verlag, Berlin, 1972.
+
+\bibitem{Schappi2018}
+D.~Sch\"appi, \emph{Which abelian tensor categories are geometric?}, J.\ Reine Angew.\
+Math.\ \textbf{734} (2018), 145--186.
+
+\bibitem{Segal1974}
+G.~Segal, \emph{Categories and cohomology theories}, Topology \textbf{13} (1974),
+293--312.
+
+\bibitem{Tannaka1939}
+T.~Tannaka, \emph{\"Uber den Dualit\"atssatz der nichtkommutativen topologischen Gruppen},
+Tohoku Math.\ J.\ \textbf{45} (1939), 1--12.
+
+\bibitem{Tatsuuma1967}
+N.~Tatsuuma, \emph{A duality theorem for locally compact groups}, J.\ Math.\ Kyoto Univ.\
+\textbf{6} (1967), no.~2, 187--293.
+
+\bibitem{Tits1966}
+J.~Tits, \emph{Normalisateurs de tores.~I. Groupes de Coxeter \'etendus}, J.\ Algebra
+\textbf{4} (1966), 96--116.
+
+\bibitem{ToenVaquie2009}
+B.~To\"en and M.~Vaqui\'e, \emph{Au-dessous de $\operatorname{Spec}\Z$}, J.\ K-Theory
+\textbf{3} (2009), 437--500.
+
+\end{thebibliography}
+
+\end{document}

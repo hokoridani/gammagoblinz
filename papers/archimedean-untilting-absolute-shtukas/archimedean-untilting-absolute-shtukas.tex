@@ -1,0 +1,2676 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fourier}
+\DeclareMathAlphabet{\mathcal}{U}{eus}{m}{n}
+\linespread{1.05}
+\usepackage[margin=1.1in]{geometry}
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\textup{(\theenumi)}}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{microtype}
+\definecolor{linkink}{HTML}{16426B}
+\definecolor{citeink}{HTML}{1B5E63}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=citeink,urlcolor=linkink,bookmarksdepth=2]{hyperref}
+
+% --- Refined AMS editorial typography ---
+\makeatletter
+\def\@settitle{\begin{center}%
+  \vspace*{-36pt}%
+  \baselineskip17\p@\relax
+  \bfseries\Large
+  \@title
+\end{center}}
+\def\@setauthors{%
+  \begingroup
+  \def\thanks{\protect\thanks@warning}%
+  \trivlist
+  \centering\footnotesize \@topsep18\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \author@andify\authors
+  \def\\{\protect\linebreak}%
+  {\large\scshape\authors}\\[5pt]
+  \ifx\@empty\contribs
+  \else
+    ,\penalty-3 \space \@setcontribs
+    \@closetoccontribs
+  \fi
+  {\color{black!28}\rule{0.28\textwidth}{0.45pt}}%
+  \endtrivlist
+  \endgroup
+}
+\def\@secnumfont{\bfseries}
+\def\section{\@startsection{section}{1}%
+  \z@{.85\linespacing\@plus\linespacing}{.45\linespacing}%
+  {\normalfont\large\bfseries}}
+\def\subsection{\@startsection{subsection}{2}%
+  \z@{.65\linespacing\@plus.5\linespacing}{.3\linespacing}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% --- Theorem apparatus ---
+\makeatletter
+\newcounter{shtitem}[subsection]
+\@addtoreset{shtitem}{section}
+\renewcommand{\theshtitem}{\thesubsection.\arabic{shtitem}}
+\providecommand{\theHshtitem}{}\renewcommand{\theHshtitem}{\theHsubsection.\arabic{shtitem}}
+\makeatother
+\theoremstyle{plain}
+\newtheorem{theorem}[shtitem]{Theorem}
+\newtheorem{proposition}[shtitem]{Proposition}
+\newtheorem{lemma}[shtitem]{Lemma}
+\newtheorem{corollary}[shtitem]{Corollary}
+\newtheorem{conjecture}[shtitem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[shtitem]{Definition}
+\newtheorem{example}[shtitem]{Example}
+\newtheorem{remark}[shtitem]{Remark}
+\numberwithin{equation}{subsection}
+% Prevent amsart from orphaning theorem/proposition lead-in lines before an enumerate list
+\makeatletter
+\AddToHook{env/theorem/begin}{\@beginparpenalty=10000}
+\AddToHook{env/proposition/begin}{\@beginparpenalty=10000}
+\AddToHook{env/lemma/begin}{\@beginparpenalty=10000}
+\AddToHook{env/corollary/begin}{\@beginparpenalty=10000}
+\AddToHook{env/definition/begin}{\@beginparpenalty=10000}
+\AddToHook{env/conjecture/begin}{\@beginparpenalty=10000}
+\AddToHook{env/example/begin}{\@beginparpenalty=10000}
+\makeatother
+
+% --- Macros ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\fs}{\mathfrak{s}}
+\newcommand{\Epa}{\mathcal{E}_{+}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Ycal}{\mathcal{Y}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Wcal}{\mathcal{W}}
+\newcommand{\Cond}{\mathrm{Cond}}
+\newcommand{\Set}{\mathrm{Set}}
+\newcommand{\CAlg}{\mathrm{CAlg}}
+\newcommand{\Liq}{\mathrm{Liq}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Pichat}{\widehat{\operatorname{Pic}}}
+\newcommand{\Sch}{\mathcal{S}}
+\newcommand{\Mellin}{\mathfrak{M}}
+\newcommand{\Lap}{\mathrm{Lap}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\HP}{\operatorname{HP}}
+\newcommand{\HH}{\operatorname{HH}}
+\newcommand{\TP}{\operatorname{TP}}
+\newcommand{\bra}[1]{\langle #1\rangle}
+
+\title[Archimedean Untilting and Absolute Shtukas]{Archimedean Liquid Untilting and\\ Absolute Shtukas over \texorpdfstring{$\F_1$}{F1}}
+\author{Aata Hokoridani}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Building on the compactified curve $\Xcal_K^{\mathrm{cond}} \to \Spec(\F_1)$ and liquid
+$r$-ball $\Gamma$-rings $B_{1,r}^{K_v}$ ($0 < r \le 1$), we construct an archimedean
+analogue of Scholze--Weinstein tilting, Witt-vector untilting, and Fargues--Fontaine
+shtukas. Contracting $r \searrow 0$ yields the multiplicative tilt
+$R_v^\flat = \fs_{\mathrm{top}}[B_1^{K_v}]$ with continuous Frobenius
+$\phi_\alpha(x) = |x|_v^{\alpha - 1} x$; lifting to the discrete-support $r$-liquid
+convolution ring $\widetilde{\Mcal}_r(B_1^{K_v})$ promotes $\phi_\alpha$ to an isometric
+automorphism $\Phi_\alpha$ with surjective Fontaine maps $\theta_s$ on
+$\Ycal_\infty = \{\operatorname{Re}(s) > 0\}$ obeying $\theta_s \circ \Phi_\alpha = \theta_{\alpha s}$.
+From this we obtain adelic lattice-and-metric gluing to $\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\mathrm{cond}})$,
+global $\N^\times$-synchronization, cuspidal $\GL_n$ scaling cohomology, exact archimedean
+Langlands parameter reconstruction and rank-$1$ reciprocity, unified Euler and Gamma jet
+determinants, and Cayley--twistor gluing $\Ycal_\infty \hookrightarrow \widetilde{\mathbb{P}}^1_{\R}$
+realizing real Jacquet--Langlands $\GL_2(\R) \leftrightarrow \mathbb{H}^\times$ and
+categorical $\GL_1(K_v)$ in $\Liq_r(\C)$.
+\end{abstract}
+
+\subjclass[2020]{Primary 14G45, 11R56; Secondary 14G40, 46H25}
+\keywords{Absolute shtukas, archimedean tilting, liquid convolution rings, Fargues--Fontaine half-plane, condensed $\Gamma$-rings}
+
+\maketitle
+\vspace{-22pt}
+
+\section{Introduction}
+\label{sec:intro}
+
+Over a smooth projective curve $C / \F_q$, Drinfeld's shtukas \cite{Drinfeld1987,Lafforgue2002}
+are rank-$n$ vector bundles $\mathcal{E}$ on $C \times_{\F_q} S$ equipped with a
+modification $(\mathrm{id}_C \times \mathrm{Frob}_S)^*\mathcal{E} \dashrightarrow \mathcal{E}$
+along designated legs. In mixed characteristic, a characteristic-$0$ ring $R^\sharp$ admits
+no Frobenius endomorphism; Scholze and Weinstein \cite{ScholzeWeinstein2020} resolve this
+by tilting $R^\sharp \mapsto R^\flat = \varprojlim_{x \mapsto x^p} R^\sharp$ to a
+multiplicative perfectoid limit where Frobenius acts, forming the Witt ring $W(R^{\flat,+})$
+with Fontaine's surjection $\theta \colon W(R^{\flat,+}) \twoheadrightarrow R^{\sharp,+}$,
+and defining local shtukas as Frobenius-modified bundles on the Fargues--Fontaine curve
+$\Ycal_S$ \cite{FarguesFontaine2018} (Figure~\ref{fig:tilt-halfplane}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  thinink/.style={black!65, line width=0.5pt, line cap=round},
+  font=\scriptsize
+]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.76\textwidth]{fig1_tilt_halfplane.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.25, 0.99)
+      {Archimedean tilt $r \searrow 0$ and $\phi_\alpha$};
+    \node[font=\footnotesize\bfseries] at (0.74, 0.99)
+      {Laplace half-plane $\Ycal_\infty = \{\operatorname{Re}(s) > 0\}$};
+
+    \node[fill=white, inner sep=1pt] at (0.09, 0.84) {$r = 1$ ($\ell^1$)};
+    \draw[thinink] (0.145, 0.80) -- (0.195, 0.72);
+    \node[fill=white, inner sep=1pt] at (0.39, 0.84) {$0 < r < 1$};
+    \draw[thinink] (0.345, 0.80) -- (0.295, 0.68);
+    \node[fill=white, inner sep=1pt] at (0.08, 0.14) {$R_v^\flat = \fs_{\mathrm{top}}[B_1^{K_v}]$};
+    \draw[thinink] (0.155, 0.19) -- (0.215, 0.35);
+    \node[fill=white, inner sep=1pt] at (0.41, 0.20) {$\phi_\alpha$};
+
+    \node[fill=white, inner sep=1.2pt, font=\tiny] at (0.48, 0.56) {$\theta_\bullet \colon \widetilde{\Mcal}_r \to \Ocal(\Ycal_\infty)$};
+
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.54, 0.24) {$\operatorname{Re}(s) = 0$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.67, 0.60) {$\Phi_\alpha \colon s \mapsto \alpha s$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.625, 0.37) {$D_\beta$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.705, 0.34) {$D_{\alpha\beta}$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.79, 0.31) {$D_{\alpha^2\beta}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: contracting $B_{1,r}^{K_v}$ ($r \searrow 0$) produces the multiplicative
+archimedean tilt $R_v^\flat = \fs_{\mathrm{top}}[B_1^{K_v}]$ with continuous Frobenius
+$\phi_\alpha$ (Theorem~\ref{thm:arch-tilt}). Right: lifting to $\widetilde{\Mcal}_r(B_1^{K_v})$
+yields the Laplace half-plane $\Ycal_\infty = \{\operatorname{Re}(s) > 0\}$, where
+$\Phi_\alpha$ acts by $s \mapsto \alpha s$ and shifts principal leg divisors $D_\beta \mapsto D_{\alpha\beta}$
+(Theorem~\ref{thm:liquid-untilting}, Proposition~\ref{prop:laplace-annulus}).}
+\label{fig:tilt-halfplane}
+\end{figure}
+
+In the companion foundations papers \cite{Hokoridani2026Unified,Hokoridani2026LiquidMod},
+we constructed the compactified arithmetic curve
+$\Xcal_K^{\mathrm{cond}} = \Spec(hK) \sqcup_{\Spec(h\A_K)} \Spec(\Ocal_{\A_K}) \to \Spec(\F_1)$
+inside condensed partially additive sets $\Cond(\Epa)$ (over $\F_1 := \fs$, combining
+\cite{ClausenScholze2019} and \cite{ConnesConsani2016}), together with
+the liquid $r$-ball $\Gamma$-rings $B_{1,r}^{K_v}$ ($0 < r \le 1$). At every $r \in (0, 1]$,
+$B_{1,r}^{\R}$ is automorphism-rigid ($\Aut(B_{1,r}^{\R}) = \{\mathrm{id}\}$), mirroring
+the absence of Frobenius in characteristic~$0$; only in the limit $r \searrow 0$ does the
+continuous $\R_{>0}$-Frobenius group $\phi_\alpha$ emerge.
+
+In this paper we develop the archimedean untilting construction that lifts $\phi_\alpha$
+back into an additive ring: replacing Witt vectors by the discrete-support reduced
+$r$-liquid convolution ring $\widetilde{\Mcal}_{r, \C}(B_1^{K_v})$ (whose union
+$\widetilde{\Mcal}_{<r, \C}(B_1^{K_v}) := \bigcup_{r' < r} \widetilde{\Mcal}_{r', \C}(B_1^{K_v})$
+embeds densely into Clausen--Scholze's reduced liquid measure ring
+$\Mcal_{<r}(B_1^{K_v})/\C\delta_0$ in $\Liq_r(\C)$ \cite{ClausenScholze2020}),
+we obtain a complete commutative $r$-Banach ring carrying an isometric
+$\R_{>0}^{\mathrm{disc}}$-Frobenius automorphism group $\Phi_\alpha$ and a holomorphic
+half-plane $\Ycal_\infty = \{\operatorname{Re}(s) > 0\}$ of archimedean Fontaine maps
+$\theta_s$ obeying $\theta_s \circ \Phi_\alpha = \theta_{\alpha s}$.
+
+The paper is organized into six sections:
+\begin{itemize}
+\item Section~\ref{sec:tilt} establishes the $r \searrow 0$ archimedean tilt and perfect
+$\F_1$-test objects, and Section~\ref{sec:untilting} proves the liquid untilting and
+quotient-annulus theorems.
+\item Section~\ref{sec:shtukas} constructs rank-$1$ absolute shtukas over $\Pichat$,
+local rank-$n$ archimedean shtukas on $\Ycal_\infty$, and the global Dirichlet--Laplace
+monoid.
+\item Section~\ref{sec:gln-global} establishes archimedean Phragm\'en--Lindel\"of
+gluing to $\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\mathrm{cond}})$, global Borger
+$\N^\times$-Frobenius synchronization for arbitrary number fields $K$, and unconditional
+cuspidal $\GL_n(\A_K)$ scaling cohomology.
+\item Section~\ref{sec:langlands-reciprocity} computes the complete analytic spectrum of
+$\widetilde{\Mcal}_{r, \C}(B_1^{K_v})$, gives exact archimedean Langlands parameter
+reconstruction via a discrete wave operator $\Box_{\mathrm{V}}$, and recovers rank-$1$
+global abelian reciprocity from ray-rigidified condensed Picard cohomology.
+\item Section~\ref{sec:twistor-geometrization} proves periodic cyclic collapse on the
+tilt monoid, unifies finite-prime Euler and archimedean Gamma factors via regularized
+determinants, glues $\Ycal_\infty$ via the Cayley map into the twistor line
+$\widetilde{\mathbb{P}}^1_{\R}$ to realize the minuscule
+$\GL_2(\R) \leftrightarrow \mathbb{H}^\times$ Hecke correspondence and categorical
+$\GL_1(K_v)$ equivalence in $\Liq_r(\C)$, and isolates the four remaining global
+obstructions in Section~\ref{subsec:remaining-frontier}.
+\end{itemize}
+
+\subsection{Notation and conventions}
+\label{subsec:notation}
+
+Throughout, $K$ is a number field with ring of integers $\Ocal_K$, finite places
+$M_K^{\mathrm{fin}}$, archimedean places $M_K^\infty = M_K^{\R} \sqcup M_K^{\C}$
+($r_1$ real, $r_2$ complex), adele ring $\A_K$, and idele class group
+$C_K := K^\times \backslash \A_K^\times$. At an archimedean place $v \in M_K^\infty$
+($K_v \in \{\R, \C\}$, local degree $n_v := [K_v : \R] \in \{1, 2\}$), $|x|_v$ denotes
+the Euclidean modulus ($|z|_v = \sqrt{z\bar{z}}$ for $K_v = \C$), $\|x\|_v := |x|_v^{n_v}$
+the normalized valuation, $B_1^{K_v} := \{x \in K_v : |x|_v \le 1\}$ the closed unit
+ball, $S(K_v) := \{x \in K_v : |x|_v = 1\}$ its compact unit sphere ($\{\pm 1\}$ for
+$\R$, $S^1$ for $\C$), and $\widehat{S(K_v)} := \Hom_{\mathrm{cont}}(S(K_v), S^1)$ its
+Pontryagin dual ($\Z/2\Z$ for $\R$, $\Z$ for $\C$). Fixing an uncountable strong-limit
+cutoff cardinal $\kappa$ \cite{ClausenScholze2019}, $\Cond(\mathcal{C})$ denotes
+$\kappa$-condensed objects (identifying compactly generated weakly Hausdorff spaces with
+their condensed sheaves), $\Epa$ denotes taut (partially additive) $\Gamma$-sets with
+monoidal unit $\fs$ (representing $\F_1$), $h \colon \mathrm{CRing} \to \CAlg(\Epa)$
+denotes the fully faithful ring embedding ($hA\bra n = A^n$), and for $r \in (0, 1]$ we
+write $B_{1,r}^{K_v}$ for the liquid $r$-ball $\Gamma$-ring (denoted $h_r B_1^{K_v}$ in
+\cite{Hokoridani2026Unified}) and
+$\Ocal_{\A_K} := \prod_{\mathfrak{p}} h\Ocal_{K,\mathfrak{p}} \times \prod_{v\mid\infty} B_1^{K_v}$
+for the compact adelic integral $\Gamma$-subring of $h\A_K$. For any monoid $N$, $N_+$
+adjoins a disjoint absorbing zero basepoint; $\Liq_r(E)$ denotes Clausen--Scholze's
+category of $r$-liquid $E$-vector spaces \cite{ClausenScholze2020}, $\Sch$ denotes
+Bruhat--Schwartz spaces, $\widetilde{\Mcal}_{r,E}(M)$ (abbreviated $\widetilde{\Mcal}_r(M)$
+when $E = \C$) denotes the reduced $r$-liquid convolution ring, $\Mellin$ denotes the
+Mellin transform, and $\Lap$ denotes the Laplace transform.
+
+\section{The Archimedean Tilt and Perfect \texorpdfstring{$\F_1$}{F1}-Test Objects}
+\label{sec:tilt}
+
+We begin by identifying the $r \searrow 0$ intersection limit of the liquid $r$-ball
+$\Gamma$-rings $B_{1,r}^{K_v}$ as a multiplicative archimedean tilt carrying a continuous
+$\R_{>0}$-Frobenius group, and abstract its structure into perfect $\F_1$-test objects.
+
+\subsection{The \texorpdfstring{$r \searrow 0$}{r -> 0+} limit and continuous Frobenius}
+\label{subsec:tilt-limit}
+
+For each $v \in M_K^\infty$ and each liquid exponent $r \in (0, 1]$, recall from
+\cite{Hokoridani2026Unified} the compact Hausdorff commutative condensed taut $\Gamma$-ring
+$B_{1,r}^{K_v}\bra n := \{(x_1, \dots, x_n) \in K_v^n : \sum_{i=1}^n |x_i|_v^r \le 1\}$.
+Whenever two entries $x_i, x_j$ are both nonzero, $|x_i|_v^r + |x_j|_v^r \to 2 > 1$ as
+$r \searrow 0$; hence only tuples supported on a single coordinate survive in the
+intersection limit, giving the pure multiplicative tilt
+\begin{equation}
+\label{eq:arch-tilt}
+  R_v^\flat
+  \;:=\;
+  \bigcap_{0 < r \le 1} B_{1,r}^{K_v}
+  \;=\;
+  \fs_{\mathrm{top}}\bigl[B_1^{K_v}\bigr]
+  \;\in\; \CAlg(\Cond(\Epa)),
+\end{equation}
+where $\fs_{\mathrm{top}}[M]\bra n := \bigvee_{i=1}^n M$ denotes the condensation of the
+compact Hausdorff wedge for a compact Hausdorff pointed multiplicative monoid $(M, 0, \cdot)$.
+Because raising $x$ directly to a non-integer real exponent $\alpha > 0$ is undefined on
+$\R_{<0}$ and multi-valued on $\C^\times$, the unique continuous multiplicative lift
+scaling moduli by $|x|_v \mapsto |x|_v^\alpha$ while preserving the angular/sign factor
+$x/|x|_v \in S(K_v)$ is $\phi_\alpha \colon B_1^{K_v} \to B_1^{K_v}$ defined by
+$\phi_\alpha(0) := 0$ and
+\begin{equation}
+\label{eq:frob-power}
+  \phi_\alpha(x) \;:=\; |x|_v^{\alpha - 1} x \qquad (x \in B_1^{K_v} \setminus \{0\})
+\end{equation}
+(equivalently $\operatorname{sgn}(x)|x|^\alpha$ for $K_v = \R$ and $\rho^\alpha e^{i\theta}$
+for $x = \rho e^{i\theta} \in B_1^{\C}$).
+
+\begin{theorem}[Archimedean tilting and perfect $\R_{>0}$-Frobenius]
+\label{thm:arch-tilt}
+Let $K_v \in \{\R, \C\}$.
+\begin{enumerate}
+\item For every $\alpha \in \R_{>0}$, $\phi_\alpha$ defines a unital automorphism of
+$R_v^\flat = \fs_{\mathrm{top}}[B_1^{K_v}]$ in $\CAlg(\Cond(\Epa))$ satisfying
+$\phi_\alpha \circ \phi_\beta = \phi_{\alpha\beta}$, $\phi_1 = \mathrm{id}$,
+$|\phi_\alpha(x)|_v = |x|_v^\alpha$, and $\phi_\alpha^{-1} = \phi_{\alpha^{-1}}$.
+By contrast, for every $r \in (0, 1]$, $\phi_\alpha$ preserves summable pairs in
+$B_{1,r}^{K_v}$ if and only if $\alpha = 1$.
+\item The self-product in $\CAlg(\Cond(\Epa))$ is the compact Hausdorff smash-monoid ring
+$R_v^\flat \otimes_{\mathrm{cond}} R_v^\flat \cong \fs_{\mathrm{top}}[B_1^{K_v} \wedge B_1^{K_v}]$
+(collapsing $(B_1^{K_v} \times \{0\}) \cup (\{0\} \times B_1^{K_v})$ to $0$), which is
+non-collapsing of real dimension $2[K_v : \R]$ and contains the distinct closed Frobenius
+graphs $\Gamma_\alpha^{\mathrm{Frob}} = \{[x, \phi_\alpha(x)] : x \in B_1^{K_v}\} \subset B_1^{K_v} \wedge B_1^{K_v}$
+for all $\alpha \in \R_{>0}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $\phi_\alpha$ is a continuous bijection on compact Hausdorff $B_1^{K_v}$ (hence a
+homeomorphism) fixing $0$ and $1$, and multiplicativity follows from
+$|xy|_v^\alpha = |x|_v^\alpha |y|_v^\alpha$ together with multiplicativity of
+$\operatorname{sgn}$ (for $\R$) and $e^{i\theta}$ (for $\C$). Since $R_v^\flat$ carries no
+nontrivial additive fold relations, $\phi_\alpha$ is an automorphism in $\CAlg(\Cond(\Epa))$
+with inverse $\phi_{\alpha^{-1}}$. For $r \in (0, 1]$, let
+$t := 2^{-\max(1, 1/\alpha)/r} \in (0, 1)$; then both $(t, t)$ and
+$(\phi_\alpha(t), \phi_\alpha(t))$ lie in $B_{1,r}^{K_v}\bra 2$, and preserving their fold
+sum requires $(2t)^\alpha = \phi_\alpha(2t) = 2\phi_\alpha(t) = 2 t^\alpha$, forcing
+$2^\alpha = 2$ and $\alpha = 1$. Part~(ii) is Theorem~3.3.4(ii) of
+\cite{Hokoridani2026Unified}: extremal disconnectedness identifies
+$(M \vee M)^{\mathrm{cond}} \cong M^{\mathrm{cond}} \vee M^{\mathrm{cond}}$ in
+$\Cond(\Set_*)$, whence Day convolution gives
+$(\fs \wedge M^{\mathrm{cond}}) \otimes_{\mathrm{cond}} (\fs \wedge M^{\mathrm{cond}}) \cong \fs \wedge (M \wedge M)^{\mathrm{cond}}$,
+and $\phi_\alpha(x) = 0 \iff x = 0$ ensures that the graphs $\Gamma_\alpha^{\mathrm{Frob}}$ embed distinctly.
+\end{proof}
+
+\begin{definition}[Perfect $\F_1$-test object]
+\label{def:perfect-f1-test}
+A \emph{perfect $\F_1$-test monoid} is a compact Hausdorff commutative pointed
+multiplicative monoid $(M, 0, \cdot)$ equipped with a continuous multiplicative norm
+$|\cdot| \colon M \to [0, 1]$ ($|0| = 0$, $|1| = 1$) and a continuous group action
+$\R_{>0} \to \Aut(M)$, $\alpha \mapsto \phi_\alpha$, satisfying
+$|\phi_\alpha(m)| = |m|^\alpha$ for all $m \in M$ and $\alpha \in \R_{>0}$. Its associated
+\emph{perfect $\F_1$-test space} is $S := \Spec(\fs_{\mathrm{top}}[M])$.
+\end{definition}
+
+The canonical local examples are $[0, 1] \subset B_1^{\R}$, $B_1^{\R}$, and $B_1^{\C}$,
+together with finite smash products $B_1^{K_{v_1}} \wedge \cdots \wedge B_1^{K_{v_d}}$.
+
+\section{Liquid Untilting Rings and the Laplace Half-Plane \texorpdfstring{$\Ycal_\infty$}{Y\_infty}}
+\label{sec:untilting}
+
+We next restore addition to the multiplicative tilt $R_v^\flat$ by forming the reduced
+$r$-liquid convolution ring $\widetilde{\Mcal}_{r,E}(M)$ (Subsection~\ref{subsec:liquid-ring}),
+and analyze its holomorphic evaluation image on the Laplace half-plane $\Ycal_\infty$ and
+quotient annulus $A_q$ (Subsection~\ref{subsec:laplace-annulus}).
+
+\subsection{The reduced \texorpdfstring{$r$}{r}-liquid convolution ring \texorpdfstring{$\widetilde{\Mcal}_r(M)$}{M\_r(M)}}
+\label{subsec:liquid-ring}
+
+Just as $p$-adic Witt vectors $W(R^{\flat,+})$ restore addition from a multiplicative tilt
+via formal Teichm\"uller sums $\sum [a_n] p^n$, forming $\ell^r$-summable formal sums of
+Dirac masses restores addition with convolution multiplication (recovering the classical
+$\ell^1$ monoid algebra at $r = 1$), while subadditivity $|a + b|^r \le |a|^r + |b|^r$
+ensures that $r$-unit balls map back into $B_{1,r}^{K_v}$.
+Let $(M, 0, \cdot)$ be any commutative pointed multiplicative monoid, fix a liquid
+exponent $r \in (0, 1]$, and let $E \in \{\R, \C\}$ be a coefficient field (equipped with
+the Euclidean modulus $|\cdot|$). Define the \emph{discrete-support reduced $r$-liquid
+convolution ring} $\widetilde{\Mcal}_{r, E}(M)$ to be the space of functions
+$c \colon M \setminus \{0\} \to E$ of countable support written as formal sums over
+pairwise distinct $m_j \in M \setminus \{0\}$,
+\begin{equation}
+\label{eq:liquid-conv-ring}
+  \widetilde{\Mcal}_{r, E}(M)
+  \;:=\;
+  \biggl\{ \mu = \sum_{j \ge 1} c_j \delta_{m_j} \;:\;
+    c_j \in E,\; m_j \in M \setminus \{0\} \text{ distinct},\;
+    \|\mu\|_r^r := \sum_{j \ge 1} |c_j|^r < \infty \biggr\},
+\end{equation}
+with $\delta_0 := 0$, coordinatewise addition, complete metric $d_r(\mu, \nu) := \|\mu - \nu\|_r^r$,
+and convolution product
+$(\sum_i a_i \delta_{m_i}) \cdot (\sum_j b_j \delta_{n_j}) := \sum_{i,j} a_i b_j \delta_{m_i n_j}$
+(discarding any term with $m_i n_j = 0$). Write
+$\Wcal_{r, E}(M)\bra n := \{(\mu_1, \dots, \mu_n) \in \widetilde{\Mcal}_{r, E}(M)^n : \sum_{i=1}^n \|\mu_i\|_r^r \le 1\}$
+for its $r$-unit ball $\Gamma$-ring (equipped with the product $d_r$-metric topology,
+making each level $\Wcal_{r, E}(M)\bra n$ a complete metric, hence compactly generated
+weakly Hausdorff, space). When $M = B_1^{K_v}$ ($K_v \in \{\R, \C\}$), $\phi_\alpha$
+extends analytically to $\phi_s \colon B_1^{K_v} \to B_1^{\C} \subset \C$ precisely on
+the right half-plane $\Ycal_\infty := \{s \in \C : \operatorname{Re}(s) > 0\}$ (where
+$|\phi_s(x)| = |x|_v^{\operatorname{Re}(s)} \le 1$ vanishes at $0$), via $\phi_s(0) := 0$
+and $\phi_s(x) := |x|_v^{s - 1} x = e^{(s-1)\log|x|_v} x$ on $B_1^{K_v} \setminus \{0\}$
+(Figure~\ref{fig:liquid-annulus}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  thinink/.style={black!65, line width=0.5pt, line cap=round},
+  font=\scriptsize
+]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.90\textwidth]{fig2_liquid_annulus.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.25, 0.99)
+      {Equivariant liquid untilting square};
+    \node[font=\footnotesize\bfseries] at (0.74, 0.99)
+      {Fargues--Fontaine style quotient annulus};
+
+    \node[fill=white, inner sep=1pt] at (0.14, 0.87) {$\Wcal_{r,K_v}(B_1^{K_v})$};
+    \node[fill=white, inner sep=1pt] at (0.35, 0.87) {$\Wcal_{r,K_v}(B_1^{K_v})$};
+    \node[fill=white, inner sep=1pt] at (0.245, 0.80) {$\Phi_\alpha$};
+
+    \node[left, fill=white, inner sep=1pt] at (0.13, 0.48) {$\theta_{\alpha\beta}$};
+    \node[right, fill=white, inner sep=1pt] at (0.36, 0.48) {$\theta_\beta$};
+
+    \node[below, fill=white, inner sep=1pt] at (0.14, 0.22) {$B_{1,r}^{K_v}$};
+    \node[below, fill=white, inner sep=1pt] at (0.35, 0.22) {$B_{1,r}^{K_v}$};
+    \node[below, font=\tiny] at (0.245, 0.24) {$\mathrm{id}$};
+
+    \node[font=\tiny, fill=white, inner sep=0.8pt] at (0.505, 0.12) {$\operatorname{Re}(s)=0$};
+    \node[font=\tiny, fill=white, inner sep=0.8pt] at (0.585, 0.72) {$1 \le |s| \le q$};
+    \node[font=\tiny, fill=white, inner sep=0.8pt] at (0.665, 0.61) {$\bmod\, q^{\Z}$};
+    \node[font=\tiny, fill=white, inner sep=0.8pt] at (0.835, 0.80) {$A_q = \Ycal_\infty / q^{\Z}$};
+    \node[below, font=\tiny, fill=white, inner sep=0.8pt] at (0.865, 0.24) {leg $\bar{D}_\beta$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the commuting untilting square $\theta_\beta \circ \Phi_\alpha = \theta_{\alpha\beta}$
+on the $r$-liquid measure ball $\Wcal_{r,K_v}(B_1^{K_v})$ (Theorem~\ref{thm:liquid-untilting}).
+Right (preview of Subsection~\ref{subsec:laplace-annulus}): quotienting the Laplace
+half-plane $\Ycal_\infty$ by a discrete Frobenius subgroup $q^{\Z}$ folds the radial
+fundamental strip $1 \le |s| \le q$ into the open complex annulus
+$A_q = \Ycal_\infty / q^{\Z}$ carrying the leg point $\bar{D}_\beta$ on $|w| = 1$
+(Proposition~\ref{prop:laplace-annulus}).}
+\label{fig:liquid-annulus}
+\end{figure}
+
+\begin{theorem}[Liquid untilting ring and equivariant archimedean Fontaine maps]
+\label{thm:liquid-untilting}
+Let $(M, 0, \cdot)$ be a commutative pointed monoid, $E \in \{\R, \C\}$,
+$K_v \in \{\R, \C\}$, and $0 < r \le 1$.
+\begin{enumerate}
+\item $\widetilde{\Mcal}_{r, E}(M)$ is a complete commutative unital $r$-Banach algebra
+with identity $\delta_1$ and submultiplicative $r$-norm
+$\|\mu_1 \mu_2\|_r^r \le \|\mu_1\|_r^r \|\mu_2\|_r^r$. Its $r$-unit ball $\Wcal_{r, E}(M)$
+(with the $d_r$-metric topology) lies in $\CAlg(\Cond(\Epa))$, and whenever $M$ is a
+perfect $\F_1$-test monoid, the discrete group $\R_{>0}^{\mathrm{disc}}$ acts by isometric
+ring automorphisms
+\begin{equation}
+\label{eq:lifted-frob}
+  \Phi_\alpha \colon \widetilde{\Mcal}_{r, E}(M) \xrightarrow{\;\sim\;} \widetilde{\Mcal}_{r, E}(M),
+  \qquad
+  \Phi_\alpha\!\biggl(\sum_{j \ge 1} c_j \delta_{m_j}\biggr) \;=\; \sum_{j \ge 1} c_j \delta_{\phi_\alpha(m_j)}.
+\end{equation}
+\item For $M = B_1^{K_v}$ and every $s \in \Ycal_\infty = \{\operatorname{Re}(s) > 0\}$,
+the archimedean Fontaine map
+\begin{equation}
+\label{eq:arch-fontaine}
+  \theta_s \colon \widetilde{\Mcal}_{r, \C}(B_1^{K_v}) \;\twoheadrightarrow\; \C,
+  \qquad
+  \theta_s\!\biggl(\sum_{j \ge 1} c_j \delta_{x_j}\biggr) \;=\; \sum_{j \ge 1} c_j \phi_s(x_j),
+\end{equation}
+converges absolutely, defines a continuous surjective $\C$-algebra homomorphism whose
+values $\theta_s(\mu)$ are holomorphic in $s \in \Ycal_\infty$ for every fixed $\mu$, and
+obeys exact Frobenius equivariance:
+\begin{equation}
+\label{eq:frob-equivariance}
+  \theta_s \circ \Phi_\alpha \;=\; \theta_{\alpha s}
+  \qquad (\alpha \in \R_{>0},\; s \in \Ycal_\infty).
+\end{equation}
+\item For every real $\beta \in \R_{>0}$ and $E = K_v$, restricting $\theta_\beta$ to
+$\widetilde{\Mcal}_{r, K_v}(B_1^{K_v})$ yields a split-surjective morphism of condensed
+taut $\Gamma$-rings
+$\theta_\beta \colon \Wcal_{r, K_v}(B_1^{K_v}) \twoheadrightarrow B_{1,r}^{K_v}$ at every
+level $\bra n$ ($n \ge 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), because $0 < r \le 1$, the subadditivity inequality $|a + b|^r \le |a|^r + |b|^r$
+makes $d_r(\mu, \nu) := \|\mu - \nu\|_r^r$ a complete translation-invariant metric on
+$\widetilde{\Mcal}_{r, E}(M)$ and gives
+\begin{equation*}
+  \biggl\|\biggl(\sum_i a_i \delta_{m_i}\biggr)\biggl(\sum_j b_j \delta_{n_j}\biggr)\biggr\|_r^r
+  \;\le\;
+  \sum_{i,j} |a_i b_j|^r
+  \;=\;
+  \biggl(\sum_i |a_i|^r\biggr)\biggl(\sum_j |b_j|^r\biggr),
+\end{equation*}
+proving both submultiplicativity and that $\Wcal_{r, E}(M)$ is closed under fold maps and
+multiplication in $\CAlg(\Cond(\Epa))$. Because $\phi_\alpha$ is a multiplicative bijection
+of $M \setminus \{0\}$, $\Phi_\alpha$ permutes the basis $\{\delta_m\}$ multiplicatively
+and preserves $\|\cdot\|_r^r$ identically.
+
+For~(ii), fix $s \in \Ycal_\infty$. For every $x \in B_1^{K_v} \setminus \{0\}$,
+$|\phi_s(x)| = |x|_v^{\operatorname{Re}(s)} \le 1$; because $0 < r \le 1$,
+$\sum_j |c_j| |\phi_s(x_j)| \le \sum_j |c_j| \le (\sum_j |c_j|^r)^{1/r} = \|\mu\|_r < \infty$,
+giving absolute convergence, uniform convergence on compact subsets of $\Ycal_\infty$
+(hence holomorphicity of $s \mapsto \theta_s(\mu)$), and continuity of $\theta_s$.
+Multiplicativity of $\theta_s$ follows directly from
+$\phi_s(xy) = \phi_s(x)\phi_s(y)$ on $B_1^{K_v} \setminus \{0\}$ (since $|x|_v, |y|_v > 0$
+avoids branch cuts), and $\theta_s(c\,\delta_1) = c$ proves surjectivity onto $\C$.
+Finally, $\phi_s(\phi_\alpha(x)) = \phi_{\alpha s}(x)$ yields \eqref{eq:frob-equivariance}.
+
+For~(iii), let $(\mu_1, \dots, \mu_n) \in \Wcal_{r, K_v}(B_1^{K_v})\bra n$ with
+$\mu_i = \sum_j c_{i,j}\delta_{x_{i,j}}$ and $\sum_{i=1}^n \sum_j |c_{i,j}|_v^r \le 1$.
+Since $|x_{i,j}|_v^{r\beta} \le 1$ and $0 < r \le 1$,
+\begin{equation*}
+  \sum_{i=1}^n |\theta_\beta(\mu_i)|_v^r
+  \;\le\;
+  \sum_{i=1}^n \biggl(\sum_j |c_{i,j}|_v |x_{i,j}|_v^\beta\biggr)^r
+  \;\le\;
+  \sum_{i=1}^n \sum_j |c_{i,j}|_v^r |x_{i,j}|_v^{r\beta}
+  \;\le\;
+  \sum_{i=1}^n \|\mu_i\|_r^r
+  \;\le\; 1,
+\end{equation*}
+so $(\theta_\beta(\mu_1), \dots, \theta_\beta(\mu_n)) \in B_{1,r}^{K_v}\bra n$.
+Moreover, $|\theta_\beta(\mu) - \theta_\beta(\nu)|_v^r = |\theta_\beta(\mu - \nu)|_v^r \le d_r(\mu, \nu)$
+proves continuity of $\theta_\beta$, while the map
+$\sigma(y_1, \dots, y_n) := (y_1\delta_1, \dots, y_n\delta_1)$ satisfies
+$\sum \|y_i \delta_1\|_r^r = \sum |y_i|_v^r \le 1$,
+$d_r(y_i\delta_1, y_i'\delta_1) = |y_i - y_i'|_v^r$, and $\theta_\beta \circ \sigma = \mathrm{id}$,
+yielding a continuous section on every profinite probe $S$ and proving split surjectivity
+in $\CAlg(\Cond(\Epa))$.
+\end{proof}
+
+\begin{remark}[Continuity in $\alpha$ and condensed liquid measure comparison]
+\label{rem:condensed-liquid-measures}
+In the complete $d_r$-metric topology on $\widetilde{\Mcal}_{r, E}(M)$, each individual
+$\Phi_\alpha$ is an isometry, whereas $\alpha \mapsto \Phi_\alpha(\delta_m)$ is
+discontinuous in $\alpha$ (for $m = 1/2$, $d_r(\Phi_\alpha(\delta_{1/2}), \delta_{1/2}) = 2$
+whenever $\alpha \ne 1$). Continuity in $\alpha$ is restored both after evaluating via
+$\theta_s$ (where $\alpha \mapsto \theta_{\alpha s}(\mu)$ is real-analytic) and upon
+passing to Clausen--Scholze's reduced condensed liquid measure rings
+\cite{ClausenScholze2020}: specifically, $\widetilde{\Mcal}_{r, E}(M)$ maps into the
+reduced $r$-measure ring $\Mcal_r(M)/E\delta_0$ (which lies in $\Liq_{r'}(E)$ for any
+$r' \in (r, 1]$), while the union
+$\widetilde{\Mcal}_{<r, E}(M) := \bigcup_{r' < r} \widetilde{\Mcal}_{r', E}(M)$ embeds
+densely (in the coarser profinite-limit topology remembering the topology of $M$) into
+the reduced liquid measure ring $\Mcal_{<r}(M)/E\delta_0 \in \Liq_r(E)$ ($0 < r \le 1$).
+There $\Phi_\alpha$ acts continuously by pushforward along $\phi_\alpha$, and because
+$\phi_s \in C(B_1^{K_v}, \C)$ vanishes at $0$ for $\operatorname{Re}(s) > 0$ and
+$\Mcal_r(M) \hookrightarrow \Mcal_1(M) = C(M, \R)^\vee$, $\theta_s$ vanishes on $E\delta_0$
+and extends continuously via $\mu \mapsto \int_M \phi_s(x)\,d\mu(x)$.
+\end{remark}
+
+\subsection{The Laplace half-plane, principal Cartier legs, and the quotient annulus}
+\label{subsec:laplace-annulus}
+
+In the full infinite-dimensional ring $\widetilde{\Mcal}_{r, \C}(B_1^{K_v})$, each kernel
+$\mathfrak{m}_\beta := \ker(\theta_\beta)$ is a closed maximal ideal of codimension~$1$,
+not a principal ideal (unlike Fontaine's $(\xi) \subset W(R^{\flat,+})$). Passing to the
+holomorphic image of $\theta_\bullet$ on the positive submonoid $(0, 1] \cong (\R_{\ge 0}, +)$
+($x = e^{-u}$) resolves this cleanly: for $\mu = \sum_{j \ge 1} c_j \delta_{e^{-u_j}}$,
+\begin{equation}
+\label{eq:laplace-eval}
+  \theta_s(\mu)
+  \;=\;
+  \sum_{j \ge 1} c_j e^{-s u_j}
+  \;=\;
+  \Lap(\mu)(s)
+  \;\in\; \Ocal(\Ycal_\infty)
+\end{equation}
+is the Laplace transform of $\mu$, holomorphic on $\Ycal_\infty = \{\operatorname{Re}(s) > 0\}$.
+Equip $\Ycal_\infty$ with the radial Frobenius action $\Phi_\alpha(s) := \alpha s$ and
+pullback $(\Phi_\alpha^* f)(s) := f(\alpha s)$ on $\Ocal(\Ycal_\infty)$
+($\alpha \in \R_{>0}$), and denote by $D_\beta := V(s - \beta) \subset \Ycal_\infty$ the
+principal divisor at $\beta \in \R_{>0}$. For any discrete step $q > 1$, the principal
+logarithm maps $\Ycal_\infty$ conformally onto the horizontal strip
+$\{|\operatorname{Im}(\log s)| < \pi/2\}$ on which $s \mapsto qs$ translates by $\log q$;
+rescaling by $\frac{2\pi i}{\log q}$ turns this period into $2\pi i$, so
+$w(s) := \exp\!\bigl(\frac{2\pi i}{\log q}\log s\bigr)$ folds $A_q := \Ycal_\infty / q^{\Z}$
+onto an open annulus (Figure~\ref{fig:liquid-annulus}, right).
+
+\begin{proposition}[Principal Cartier legs and the Fargues--Fontaine style quotient annulus]
+\label{prop:laplace-annulus}
+Let $0 < r \le 1$.
+\begin{enumerate}
+\item On the positive submonoid $[0, 1] \subset B_1^{\R}$, the Laplace transform
+$\Lap \colon \widetilde{\Mcal}_{r, \C}([0, 1]) \to \Ocal(\Ycal_\infty)$ is a
+$\Phi_\bullet$-equivariant injective homomorphism of $\C$-algebras (whereas on $B_1^{\R}$
+and $B_1^{\C}$, $\delta_{-x} + \delta_x$ and $\delta_{e^{i\theta}x} - e^{i\theta}\delta_x$
+lie in $\ker \theta_\bullet$). In the ambient ring $\Ocal(\Ycal_\infty)$ (though not in
+the bounded subring $\operatorname{im}(\Lap)$), evaluation at each archimedean
+untilt $\beta \in \R_{>0}$ cuts out the principal Cartier divisor $D_\beta$, shifted by
+$\Phi_\alpha(D_\beta) = D_{\alpha\beta}$.
+\item For any discrete Frobenius step $q > 1$, the map $w$ induces a conformal
+isomorphism from the quotient $A_q = \Ycal_\infty / q^{\Z}$ onto the open complex annulus
+\begin{equation}
+\label{eq:quotient-annulus}
+  A_q
+  \;\xrightarrow{\;\sim\;}\;
+  \bigl\{w \in \C \;:\; e^{-\pi^2/\log q} < |w| < e^{+\pi^2/\log q}\bigr\},
+\end{equation}
+of logarithmic modulus $2\pi^2 / \log q$ (conformal modulus $\pi / \log q$), carrying the
+single leg point $\bar{D}_\beta \in A_q$ on the unit circle $|w| = 1$ (the image of the
+positive real ray $\R_{>0} \subset \Ycal_\infty$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), injectivity of $\Lap$ on $\widetilde{\Mcal}_{r, \C}([0, 1])$ ($0 < r \le 1$)
+follows from Weierstrass approximation on $[0, 1]$: because $\sum |c_j| \le \|\mu\|_r < \infty$,
+$\mu = \sum_{j \ge 1} c_j \delta_{x_j}$ ($x_j = e^{-u_j} \in (0, 1]$) is a finite complex
+Borel measure supported on $(0, 1]$. If $\Lap(\mu)(s) = \int_0^1 x^s\,d\mu(x) \equiv 0$
+on $\Ycal_\infty$, then evaluating at all positive integers $s = n \in \N_{>0}$ gives
+$\int_0^1 P(x)\,d\mu(x) = 0$ for every polynomial $P$ with $P(0) = 0$; by the Weierstrass
+approximation theorem these polynomials are uniformly dense in $\{f \in C([0, 1]) : f(0) = 0\}$,
+so the Riesz representation theorem forces $\mu = 0$ (covering arbitrary countable subsets
+of exponents, including accumulating sequences $u_j \searrow 0$). In $\Ocal(\Ycal_\infty)$,
+the vanishing ideal of $s = \beta$ is generated by the single holomorphic function $s - \beta$,
+giving the principal Cartier divisor $D_\beta$.
+
+For~(ii), write $s = \rho e^{i\vartheta}$ with $\rho > 0$ and $\vartheta \in (-\pi/2, \pi/2)$.
+Then $\log(qs) = \log s + \log q$ shifts $\frac{2\pi i}{\log q}\log s$ by $2\pi i$, so
+$w(qs) = w(s)$ and $w(s_1) = w(s_2)$ iff $s_2 = q^k s_1$ for some $k \in \Z$. Moreover,
+$|w(s)| = \exp(-2\pi\vartheta / \log q)$ ranges bijectively over
+$(e^{-\pi^2/\log q},\; e^{+\pi^2/\log q})$, with the real ray $\vartheta = 0$ mapping onto
+the unit circle $|w| = 1$.
+\end{proof}
+
+\section{Absolute Shtukas on \texorpdfstring{$\Xcal_K^{\mathrm{cond}}$}{X\_K\^cond}}
+\label{sec:shtukas}
+
+With $\Ycal_\infty$ and its Frobenius action $\Phi_\alpha$ in place, we define rank-$1$
+global and rank-$n$ local archimedean shtukas (Subsection~\ref{subsec:rank1-rankn}) and
+package finite-prime and archimedean legs inside one global Dirichlet--Laplace monoid
+(Subsection~\ref{subsec:global-monoid}).
+
+\subsection{Rank-\texorpdfstring{$1$}{1} absolute shtukas and local rank-\texorpdfstring{$n$}{n} archimedean shtukas}
+\label{subsec:rank1-rankn}
+
+Over the compactified arithmetic curve $\Xcal_K^{\mathrm{cond}} \to \Spec(\F_1)$ of
+\cite{Hokoridani2026Unified}, line bundles are parametrized by
+$H^1(\Xcal_K^{\mathrm{cond}}, \mathbb{G}_m) = \Pichat(\overline{\Spec\Ocal_K})$.
+On $\Ycal_\infty$, holomorphic rank-$n$ modifications are equally explicit
+(Figure~\ref{fig:shtuka-ribbon}).
+
+\begin{definition}[Rank-$1$ absolute shtukas and local rank-$n$ archimedean shtukas]
+\label{def:shtukas}
+Let $K$ be a number field.
+\begin{enumerate}
+\item For $\alpha \in \R_{>0}$, let $\sigma_\alpha \in \Pichat(\overline{\Spec\Ocal_K})$
+denote the uniform archimedean scaling class of degree $\log\alpha$ (scaling each
+archimedean norm by $\alpha^{-1/[K:\Q]}$, equivalently dilating each unit ball by
+$\alpha^{+1/[K:\Q]}$). A \emph{rank-$1$ absolute shtuka} on
+$\Xcal_K^{\mathrm{cond}}$ with finite legs $\mathfrak{p}_1, \dots, \mathfrak{p}_k$,
+archimedean legs $v_1, \dots, v_\ell$, and scaling step $\alpha$ consists of a condensed
+Arakelov line bundle $\mathcal{L} \in \Pichat(\overline{\Spec\Ocal_K})$ and a modification
+$(\mathbf{m}, \mathbf{u}) \in \Z^k \times \R^\ell$ multiplying the local lattice at
+$\mathfrak{p}_i$ by $\mathfrak{p}_i^{-m_i}$ (degree shift $+m_i \log N\mathfrak{p}_i$)
+and dilating the unit ball at $v_j$ by $e^{u_j}$ (degree shift $+n_{v_j} u_j$) such that
+$\mathcal{L} \otimes \Ocal(\sum m_i \mathfrak{p}_i + \sum u_j v_j) = \sigma_\alpha \otimes \mathcal{L}$
+in $\Pichat$ (equivalently $\Ocal(\sum m_i \mathfrak{p}_i + \sum u_j v_j) = \sigma_\alpha$).
+\item Fix a discrete Frobenius step $\alpha > 1$ and an archimedean leg $\beta \in \R_{>0}$
+with principal divisor $D_\beta = V(s - \beta) \subset \Ycal_\infty$. A \emph{local rank-$n$
+archimedean shtuka} on $\Ycal_\infty$ with leg at $D_\beta$ is a pair
+$(\mathcal{E}_\infty, \varphi_\infty)$ consisting of a holomorphic rank-$n$ vector bundle
+$\mathcal{E}_\infty$ on $\Ycal_\infty$ and an isomorphism
+\begin{equation}
+\label{eq:local-arch-shtuka}
+  \varphi_\infty \colon (\Phi_\alpha^*\mathcal{E}_\infty)\big|_{\Ycal_\infty \setminus D_\beta}
+  \;\xrightarrow{\;\sim\;}\;
+  \mathcal{E}_\infty\big|_{\Ycal_\infty \setminus D_\beta}
+\end{equation}
+that is meromorphic at $s = \beta$.
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  thinink/.style={black!65, line width=0.5pt, line cap=round},
+  font=\scriptsize
+]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.90\textwidth]{fig3_shtuka_ribbon.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.24, 0.99)
+      {Rank-$n$ absolute shtuka modification};
+    \node[font=\footnotesize\bfseries] at (0.76, 0.99)
+      {Global Dirichlet--Laplace unification};
+
+    \node[fill=white, inner sep=1pt] at (0.24, 0.85)
+      {$\varphi \colon \Phi^*\mathcal{E} \dashrightarrow \mathcal{E}$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.10, 0.59) {$\mathcal{E}$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.22, 0.65) {lattice shift $\mathfrak{p}^{-m}$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.445, 0.72) {Hodge jump $\mu$};
+
+    \node[left, font=\tiny] at (0.145, 0.23) {$\mathfrak{p}$};
+    \node[right, font=\tiny] at (0.375, 0.25) {$v \mid \infty$};
+    \node[below, font=\tiny] at (0.26, 0.22) {$\Xcal_K^{\mathrm{cond}}$};
+    \node[below, font=\tiny] at (0.16, 0.08) {$h\Ocal_{K,\mathfrak{p}}$};
+    \node[below, font=\tiny] at (0.36, 0.08) {$B_1^{K_v}$};
+
+    \node[font=\tiny, fill=white, inner sep=1pt] at (0.56, 0.50)
+      {$\sum c_n n^{-s}$ (finite primes)};
+    \node[font=\tiny, fill=white, inner sep=1pt] at (0.81, 0.72)
+      {$\sum c_j e^{-s u_j}$ (archimedean)};
+    \node[below, font=\tiny] at (0.76, 0.12)
+      {$\widetilde{\Mcal}_{r,\C}\bigl((\N^\times)_+ \wedge B_1^{\R}\bigr) \xrightarrow{\;\theta_\bullet^{\mathrm{glob}}\;} \Ocal(\Ycal_\infty)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: a rank-$n$ absolute shtuka over $\Xcal_K^{\mathrm{cond}}$ pairing a finite-prime
+lattice modification above $\mathfrak{p}$ (with Bruhat--Tits stalk) and an archimedean Hodge
+metric jump above $v \mid \infty$ (with unit ball $B_1^{K_v}$), closed by a Frobenius
+modification $\varphi \colon \Phi^*\mathcal{E} \dashrightarrow \mathcal{E}$
+(Proposition~\ref{prop:arch-shtuka-hodge}). Right (preview of Subsection~\ref{subsec:global-monoid}):
+evaluating the liquid convolution ring $\widetilde{\Mcal}_{r,\C}((\N^\times)_+ \wedge B_1^{\R})$
+on $\Ycal_\infty$ unifies $\ell^r$-summable Dirichlet series $\sum c_n n^{-s}$ and
+archimedean Laplace series $\sum c_j e^{-s u_j}$ on one shared half-plane.}
+\label{fig:shtuka-ribbon}
+\end{figure}
+
+In rank~$1$, global leg modifications directly match the idele-class scaling cohomology
+and local Weil distributions of \cite{Weil1952,Hokoridani2026Unified}:
+
+\begin{proposition}[Matrix classification and Hodge coweight of local archimedean shtukas]
+\label{prop:arch-shtuka-hodge}
+Let $\alpha > 1$ and $\beta \in \R_{>0}$.
+\begin{enumerate}
+\item Every local rank-$n$ archimedean shtuka $(\mathcal{E}_\infty, \varphi_\infty)$ on
+$\Ycal_\infty$ with leg at $D_\beta$ admits a global trivialization
+$\mathcal{E}_\infty \cong \Ocal_{\Ycal_\infty}^{\oplus n}$, under which $\varphi_\infty$
+is represented by a meromorphic matrix
+$A(s) \in \GL_n\bigl(\Ocal(\Ycal_\infty \setminus \{\beta\})\bigr)$ with finite pole order
+at $s = \beta$, unique up to $\Phi_\alpha$-conjugacy
+$A(s) \mapsto g(s)^{-1} A(s) g(\alpha s)$ by $g \in \GL_n(\Ocal(\Ycal_\infty))$.
+\item Passing to the discrete valuation ring
+$\Ocal_{\Ycal_\infty, \beta} \cong \C\{s - \beta\}$ assigns to $(\mathcal{E}_\infty, \varphi_\infty)$
+a well-defined dominant \emph{Hodge coweight}
+$\mu = (k_1 \ge k_2 \ge \cdots \ge k_n) \in \Z^n$ via the Smith normal form
+$A(s) = U(s)\,\operatorname{diag}\bigl((s - \beta)^{k_1}, \dots, (s - \beta)^{k_n}\bigr)\,V(s)$
+with $U, V \in \GL_n(\Ocal_{\Ycal_\infty, \beta})$, invariant under $\Phi_\alpha$-conjugacy
+and encoding the exact lattice/Hodge modification type at $D_\beta$.
+\item In rank $1$, global modifications $(\mathbf{m}, \mathbf{u})$ act by translation on
+$\Pichat(\overline{\Spec\Ocal_K})$, generating the idele-class scaling and Hecke operators
+on $H^1_{\mathrm{scal}}(\Xcal_K^{\mathrm{cond}})$; lifting each leg modification to a
+local multiplicative correspondence $\Gamma_\lambda = \{(x, \lambda x)\}$
+($\lambda \in K_v^\times$) on the stalk $B_1^{K_v}$ or $h\Ocal_{K,\mathfrak{p}}$
+(retaining the compact local unit group $\Ocal_{\A_K}^\times$ quotiented out in $\Pichat$)
+recovers every local Weil distribution $W_v(h)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), $\Ycal_\infty = \{\operatorname{Re}(s) > 0\}$ is a non-compact Riemann surface, so
+every holomorphic vector bundle on $\Ycal_\infty$ is holomorphically trivial
+\cite[Theorem~30.4]{Forster1981}. Choosing a global frame identifies $\varphi_\infty$ with a
+matrix $A(s) \in \GL_n(\Ocal(\Ycal_\infty \setminus \{\beta\}))$ meromorphic at $\beta$
+(whence $\det A \not\equiv 0$ is meromorphic at $\beta$, so $A(s)^{-1}$ is automatically
+meromorphic at $\beta$ as well); changing the frame by $g \in \GL_n(\Ocal(\Ycal_\infty))$
+changes $\Phi_\alpha^*\mathcal{E}_\infty$ by $g(\alpha s)$ and transforms
+$A(s) \mapsto g(s)^{-1} A(s) g(\alpha s)$.
+
+For~(ii), $\Ocal_{\Ycal_\infty, \beta}$ is a discrete valuation ring with uniformizer
+$\varpi_\beta := s - \beta$, so every $A \in \GL_n(\operatorname{Frac}(\Ocal_{\Ycal_\infty, \beta}))$
+admits a unique Smith normal form
+$U\,\operatorname{diag}(\varpi_\beta^{k_1}, \dots, \varpi_\beta^{k_n})\,V$ with
+$k_1 \ge \cdots \ge k_n$. Because $g \in \GL_n(\Ocal(\Ycal_\infty))$ and
+$\Phi_\alpha(\beta) = \alpha\beta \in \Ycal_\infty$, both $g(s)^{-1}$ and $g(\alpha s)$
+are holomorphic and invertible at $s = \beta$, hence lie in $\GL_n(\Ocal_{\Ycal_\infty, \beta})$;
+consequently $\Phi_\alpha$-conjugacy multiplies $A(s)$ on the left and right by units of
+$\GL_n(\Ocal_{\Ycal_\infty, \beta})$ and preserves the elementary divisors $(k_1, \dots, k_n)$
+identically (with $\alpha > 1$ decoupling the germs of $g(s)$ and $g(\alpha s)$ at $\beta$).
+Part~(iii) follows directly from \cite{Weil1952} and
+\cite[Theorems~3.2.1, 5.1.1, 6.2.1, and~7.3.1]{Hokoridani2026Unified}.
+\end{proof}
+
+\subsection{The global Dirichlet--Laplace monoid \texorpdfstring{$(\N^\times)_+ \wedge B_1^{\R}$}{(N\^x)\_+ wedge B\_1\^R}}
+\label{subsec:global-monoid}
+
+To combine finite-prime and archimedean legs over $K = \Q$ inside a single liquid untilting
+ring, form the pointed multiplicative monoid
+$M_{\Q}^{\mathrm{glob}} := (\N^\times)_+ \wedge B_1^{\R} = (\N^\times \times B_1^{\R})/(\N^\times \times \{0\})$
+(whose $r \searrow 0$ condensed $\Gamma$-ring is
+$\fs[\N^\times] \otimes_{\mathrm{cond}} \fs_{\mathrm{top}}[B_1^{\R}]$; note that
+$M_{\Q}^{\mathrm{glob}}$ is non-compact and carries no continuous $\R_{>0}$-action, yet
+Theorem~\ref{thm:liquid-untilting}(i) still defines the commutative $r$-Banach algebra
+$\widetilde{\Mcal}_{r, \C}(M_{\Q}^{\mathrm{glob}})$). Extending \eqref{eq:arch-fontaine}
+to $\theta_s^{\mathrm{glob}} \colon \widetilde{\Mcal}_{r, \C}(M_{\Q}^{\mathrm{glob}}) \to \C$ via
+\begin{equation}
+\label{eq:dirichlet-laplace}
+  \theta_s^{\mathrm{glob}}\!\biggl(\sum_{n \ge 1} \sum_j c_{n,j}\,\delta_{(n, x_{n,j})}\biggr)
+  \;:=\;
+  \sum_{n \ge 1} \sum_j c_{n,j}\,n^{-s}\,\phi_s(x_{n,j})
+  \qquad (s \in \Ycal_\infty)
+\end{equation}
+converges absolutely on $\Ycal_\infty = \{\operatorname{Re}(s) > 0\}$ for every $0 < r \le 1$
+(since $|n^{-s}\phi_s(x_{n,j})| = n^{-\operatorname{Re}(s)}|x_{n,j}|^{\operatorname{Re}(s)} \le 1$
+and $\sum |c_{n,j}| \le \|\mu\|_r < \infty$), unifies $\ell^r$-summable Dirichlet series
+(supported at $x = 1$; note $\zeta(s) = \sum n^{-s}$ itself lies outside $\ell^r$) with
+archimedean Laplace transforms (supported at $n = 1$) inside one commutative $r$-Banach
+algebra, and sends $\delta_{(p, 1)} \mapsto p^{-s}$ and $\delta_{(1, e^{-u})} \mapsto e^{-su}$.
+Note that $\theta_\bullet^{\mathrm{glob}}$ is non-injective: it factors through
+$(n, x) \mapsto x/n$ (so $\delta_{(p, 1)} - \delta_{(1, p^{-1})} \in \ker \theta_\bullet^{\mathrm{glob}}$),
+meaning the separation between finite primes and archimedean shifts lives inside
+$\widetilde{\Mcal}_{r, \C}(M_{\Q}^{\mathrm{glob}})$ prior to evaluation. For a general
+number field $K$, $\N^\times$ is replaced by the monoid $\mathcal{I}_K^+$ of nonzero
+integral ideals (via $(N\mathfrak{a})^{-s}$) and $B_1^{\R}$ by
+$\bigwedge_{v \mid \infty} B_1^{K_v}$ with complex places weighted by $n_v = 2$
+($|z|_v^{2s}$).
+
+\section{Global \texorpdfstring{$\GL_n$}{GL\_n} Resolution: Archimedean Gluing, Synchronization, and Scaling Cohomology}
+\label{sec:gln-global}
+
+We now work out the rigorous core of the three global $\GL_n$ steps---archimedean
+lattice-and-metric gluing to condensed Euclidean Arakelov bundles, global Frobenius
+synchronization for arbitrary number fields $K$, and unconditional rank-$n$ scaling
+cohomology for cuspidal automorphic $L$-functions---and isolate the sharper geometric
+frontier that remains open.
+
+\subsection{Phragm\'en--Lindel\"of rigidity and archimedean gluing}
+\label{subsec:arch-beauville-laszlo}
+
+Meromorphic modifications at an interior leg $D_\beta = V(s - \beta) \subset \Ycal_\infty$
+(Proposition~\ref{prop:arch-shtuka-hodge}(ii)) carry discrete integer coweights
+$\mu \in \Z^n$. To realize continuous real ball dilations $e^{u_1}, \dots, e^{u_n}$ and
+arbitrary Hermitian Euclidean unit balls $B_v = e^H B_0 \subset K_v^n$, we analytically
+continue $e^H \in \Herm_n^+(K_v)$ along the one-parameter holomorphic family
+$s \mapsto \exp(sH)$ on $\Ycal_\infty$---which is unitary on $\operatorname{Re}(s) = 0$
+and evaluates to $e^H$ at the canonical untilt $s = 1$---modulo holomorphic gauge changes
+preserving the unitary boundary condition (Figure~\ref{fig:gluing-godement-jacquet}).
+
+For $K_v \in \{\R, \C\}$, write $U_n(K_v)$ for $O(n)$ ($K_v = \R$) or $U(n)$ ($K_v = \C$),
+$\Herm_n(K_v)$ for real symmetric ($K_v = \R$) or complex Hermitian ($K_v = \C$)
+$n \times n$ matrices, $\Herm_n^+(K_v) := \{\exp(H) : H \in \Herm_n(K_v)\}$ for the
+symmetric space of positive-definite matrices, and $B_0 \subset K_v^n$ for the standard
+Euclidean unit ball. Let $\mathcal{U}_n(\Ycal_\infty; K_v)$ denote the group of holomorphic
+maps $g \colon \Ycal_\infty \to \GL_n(\C)$ extending continuously to
+$\overline{\Ycal_\infty} = \{\operatorname{Re}(s) \ge 0\}$ such that $g$ and $g^{-1}$ are
+bounded on $\overline{\Ycal_\infty}$ and $g(it) \in U_n(K_v)$ for every $t \in \R$, and
+define the space of \emph{exponential archimedean leg modifications}
+\begin{equation}
+\label{eq:exp-mod-space}
+  \mathcal{E}_n^{\mathrm{exp}}(\Ycal_\infty; K_v)
+  \;:=\;
+  \bigl\{ M(s) = \exp(s H)\,U \;:\; H \in \Herm_n(K_v),\; U \in U_n(K_v) \bigr\}
+  \;\subset\; \GL_n(\Ocal(\Ycal_\infty)),
+\end{equation}
+writing $M_H(s) := \exp(sH) \in \mathcal{E}_n^{\mathrm{exp}}(\Ycal_\infty; K_v)$ for the
+canonical Hermitian representative.
+(For $n \ge 2$, $\mathcal{E}_n^{\mathrm{exp}}(\Ycal_\infty; K_v)$ is a $U_n(K_v)$-bi-invariant
+submanifold closed under inversion, though not a subgroup under multiplication.)
+Set
+$\mathbf{K}_n := \prod_{\mathfrak{p} \in M_K^{\mathrm{fin}}} \GL_n(\Ocal_{K,\mathfrak{p}}) \times \prod_{v \in M_K^\infty} U_n(K_v) \subset \GL_n(\A_K)$,
+and let $\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\mathrm{cond}})$ be the set of isomorphism
+classes of rank-$n$ condensed Euclidean Arakelov vector bundles $\mathcal{E} = (\Lambda, B_\infty)$
+on $\Xcal_K^{\mathrm{cond}}$: a locally free rank-$n$ $\Ocal_K$-lattice $\Lambda$ inside an
+$n$-dimensional $K$-vector space $V_K$ equipped, at each $v \in M_K^\infty$, with the
+closed unit ball $B_v \subset V_v := V_K \otimes_K K_v$ of a positive-definite real
+symmetric ($K_v = \R$) or complex Hermitian ($K_v = \C$) inner product. This supplies an
+archimedean lattice-and-metric counterpart of Beauville--Laszlo gluing
+\cite{BeauvilleLaszlo1995}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  thinink/.style={black!65, line width=0.5pt, line cap=round},
+  font=\scriptsize
+]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.90\textwidth]{fig4_gluing_godement_jacquet.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.25, 0.99)
+      {Archimedean gluing on $\Herm_n^+(K_v)$};
+    \node[font=\footnotesize\bfseries] at (0.76, 0.99)
+      {Rank-$n$ Godement--Jacquet scaling cohomology};
+
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.255, 0.67) {$B_0$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.295, 0.795) {$e^{H_v} B_0$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.295, 0.922) {$\Phi_\alpha^* \colon H_v \mapsto \alpha H_v$};
+    \node[anchor=west, fill=white, inner sep=1pt, font=\tiny] at (0.448, 0.815) {$e^{\alpha H_v} B_0$};
+    \node[below, font=\tiny] at (0.255, 0.34)
+      {$\mathcal{E}_n^{\mathrm{exp}}(\Ycal_\infty)/\mathcal{U}_n(\Ycal_\infty) \cong \GL_n(K_v)/U_n(K_v)$};
+
+    \node[font=\tiny] at (0.603, 0.708)
+      {\scalebox{0.68}{$\Sch(M_n(\A_K))\!\otimes_\C\!\mathcal{C}(\pi)$}};
+    \node[left, font=\tiny] at (0.595, 0.53) {$\Sigma_\pi$};
+    \node[font=\tiny] at (0.603, 0.362) {$\mathcal{F}_{\Omega_\delta}(\R_{>0})$};
+
+    \node[font=\tiny, fill=white, inner sep=1pt] at (0.833, 0.86)
+      {$J \colon s \leftrightarrow 1 - \bar{s}$};
+    \node[right, font=\tiny, fill=white, inner sep=0.8pt] at (0.848, 0.40) {$\rho_1(\pi)$};
+    \node[right, font=\tiny, fill=white, inner sep=0.8pt] at (0.848, 0.51) {$\rho_2(\pi)$};
+    \node[right, font=\tiny, fill=white, inner sep=0.8pt] at (0.848, 0.62) {$\rho_3(\pi)$};
+    \node[below, font=\tiny] at (0.747, 0.25) {$0$};
+    \node[below, font=\tiny] at (0.920, 0.25) {$1$};
+    \node[below, font=\tiny] at (0.833, 0.16)
+      {$H^1_{\mathrm{scal}}(\Bun_n^{\mathrm{Eucl}}, \pi) \hookrightarrow \prod \C[s]/(s-\rho)^{m_\rho(\pi)}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: Phragm\'en--Lindel\"of rigidity identifies exponential leg modifications
+modulo $\mathcal{U}_n(\Ycal_\infty)$ with the symmetric space $\Herm_n^+(K_v)$ of
+Euclidean unit balls, where Frobenius pullback scales log-metrics linearly
+$H_v \mapsto \alpha H_v$ (Theorem~\ref{thm:arch-beauville-laszlo}). Right (preview of
+Subsection~\ref{subsec:gln-godement-jacquet}): the Godement--Jacquet averaging map
+$\Sigma_\pi$ on $\Sch(M_n(\A_K)) \otimes_\C \mathcal{C}(\pi)$ constructs an unconditional
+nuclear scaling cohomology in $\Liq_r(\C)$ whose $\Theta$-spectrum is the zero set of
+$\Lambda(s, \pi)$ (Theorem~\ref{thm:gln-scaling-coh}).}
+\label{fig:gluing-godement-jacquet}
+\end{figure}
+
+\begin{theorem}[Phragm\'en--Lindel\"of rigidity and adelic lattice-and-metric gluing]
+\label{thm:arch-beauville-laszlo}
+Let $K$ be a number field and $n \ge 1$.
+\begin{enumerate}
+\item \emph{Boundary-unitary rigidity:} Any $g \in \mathcal{U}_n(\Ycal_\infty; K_v)$ is
+constant and lies in $U_n(K_v)$, so $\mathcal{U}_n(\Ycal_\infty; K_v) = U_n(K_v)$.
+\item \emph{Symmetric-space identification and Frobenius scaling:} By~(i),
+$\mathcal{U}_n(\Ycal_\infty; K_v) = U_n(K_v)$ acts freely on the right of
+$\mathcal{E}_n^{\mathrm{exp}}(\Ycal_\infty; K_v)$, and evaluation at $s = 1$ induces a
+canonical bijection
+\begin{equation}
+\label{eq:sym-space-bij}
+  \mathcal{E}_n^{\mathrm{exp}}(\Ycal_\infty; K_v) \,/\, \mathcal{U}_n(\Ycal_\infty; K_v)
+  \;\xrightarrow{\;\sim\;}\;
+  \Herm_n^+(K_v)
+  \;\cong\;
+  \GL_n(K_v) / U_n(K_v),
+\end{equation}
+sending $[\exp(s H) U]$ to the unit ball $B_v = e^H B_0 \subset K_v^n$
+(local Arakelov degree $+n_v\operatorname{tr}(H)$). The Frobenius pullback $\Phi_\alpha^*$
+(induced by $s \mapsto \alpha s$) acts on $\mathcal{E}_n^{\mathrm{exp}}/\mathcal{U}_n$
+via $H \mapsto \alpha H$, raising the positive-definite Hermitian metric matrix
+$G_v = e^{-2H}$ (where $B_v = \{x \in K_v^n : x^* G_v x \le 1\}$) to $G_v^\alpha$ and
+scaling the local Arakelov degree by $\alpha$.
+\item \emph{Adelic lattice-and-metric gluing:} Pairing finite-prime affine Grassmannian
+lattices $\Lambda_{\mathfrak{p}} = g_{\mathfrak{p}}\Ocal_{K,\mathfrak{p}}^n \in \GL_n(K_{\mathfrak{p}})/\GL_n(\Ocal_{K,\mathfrak{p}})$
+(with $\Lambda_{\mathfrak{p}} = \Ocal_{K,\mathfrak{p}}^n$ for almost all $\mathfrak{p}$)
+with archimedean exponential leg classes $[M_{H_v}]$ matching the two-chart decomposition
+$\Xcal_K^{\mathrm{cond}} = \Spec(hK) \sqcup_{\Spec(h\A_K)} \Spec(\Ocal_{\A_K})$ produces
+a canonical bijection
+\begin{equation}
+\label{eq:bun-n-double-coset}
+  \Bun_n^{\mathrm{Eucl}}\bigl(\Xcal_K^{\mathrm{cond}}\bigr)
+  \;\xrightarrow{\;\sim\;}\;
+  \GL_n(K) \backslash \GL_n(\A_K) / \mathbf{K}_n,
+\end{equation}
+recovering $\Bun_1^{\mathrm{Eucl}}(\Xcal_K^{\mathrm{cond}}) = \Pichat(\overline{\Spec\Ocal_K})$
+for $n = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $g \in \mathcal{U}_n(\Ycal_\infty; K_v)$ and fix unit vectors $v, w \in \C^n$.
+The scalar function $f(s) := \langle w, g(s) v \rangle$ is holomorphic and bounded on
+$\Ycal_\infty$, continuous on $\overline{\Ycal_\infty}$, and obeys
+$|f(it)| \le \|g(it)\|_{\mathrm{op}} = 1$ on $\operatorname{Re}(s) = 0$. For any
+$\varepsilon > 0$, $f_\varepsilon(s) := f(s)/(1 + \varepsilon s)$ tends to $0$ as
+$|s| \to \infty$ in $\overline{\Ycal_\infty}$, so the maximum modulus principle gives
+$|f_\varepsilon(s)| \le 1$; letting $\varepsilon \searrow 0$ yields $|f(s)| \le 1$ and
+hence $\|g(s)\|_{\mathrm{op}} \le 1$ on $\Ycal_\infty$. The same argument for $g^{-1}$
+gives $\|g(s)^{-1}\|_{\mathrm{op}} \le 1$, forcing $\|g(s) v\|_2 = \|v\|_2$ identically on
+$\Ycal_\infty$. Taking the Laplacian $\Delta \|g(s) v\|_2^2 = 4\|g'(s) v\|_2^2 = 0$ on the
+connected domain $\Ycal_\infty$ forces $g'(s) \equiv 0$, so $g$ is constant and equals
+$g(0) \in U_n(K_v)$.
+
+For~(ii), polar decomposition $\GL_n(K_v) = \Herm_n^+(K_v) \cdot U_n(K_v)$ together with
+part~(i) identifies right $\mathcal{U}_n$-cosets in $\mathcal{E}_n^{\mathrm{exp}}$
+uniquely by $H \in \Herm_n(K_v)$, hence with $e^H \in \Herm_n^+(K_v)$ and the Euclidean
+ball $B_v = e^H B_0 = \{x \in K_v^n : x^* e^{-2H} x \le 1\}$ (with respect to whose
+metric $G_v = e^{-2H}$ the covolume of the standard lattice scales by
+$\det(G_v)^{n_v/2} = e^{-n_v\operatorname{tr}(H)}$, giving local Arakelov degree
+$-\log\det(G_v)^{n_v/2} = +n_v\operatorname{tr}(H)$ matching \cite{Hokoridani2026Unified}).
+Clearly $\Phi_\alpha^*(\exp(s H)) = \exp(\alpha s H) = \exp(s(\alpha H))$, scaling
+$H \mapsto \alpha H$ and $G_v = e^{-2H} \mapsto G_v^\alpha$.
+
+For~(iii), given $(g_{\mathfrak{p}}, g_v) \in \GL_n(\A_K)$, the lattice
+$\Lambda := K^n \cap \prod_{\mathfrak{p}} g_{\mathfrak{p}}\Ocal_{K,\mathfrak{p}}^n$ is a
+locally free rank-$n$ $\Ocal_K$-module and $B_v := g_v B_0 = e^{H_v} B_0$ (via polar
+decomposition $g_v = e^{H_v} u_v$) is a Euclidean unit ball in $K_v^n$; right
+multiplication by $\mathbf{K}_n$ preserves $(\Lambda, B_\infty)$, while left
+multiplication by $\gamma \in \GL_n(K)$ acts by $K$-basis change
+$(\Lambda, B_\infty) \mapsto (\gamma\Lambda, \gamma B_\infty)$. Conversely, any
+$(\Lambda, B_\infty) \in \Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\mathrm{cond}})$ defines an
+element of $\GL_n(K) \backslash \GL_n(\A_K) / \mathbf{K}_n$ upon choosing a $K$-basis of
+$V_K = \Lambda \otimes_{\Ocal_K} K$, an $\Ocal_{K,\mathfrak{p}}$-basis of
+$\Lambda \otimes_{\Ocal_K} \Ocal_{K,\mathfrak{p}}$ at each $\mathfrak{p}$, and an
+orthonormal basis of $(V_v, B_v)$ at each $v \mid \infty$; two such choices differ by
+left multiplication in $\GL_n(K)$ and right multiplication in $\mathbf{K}_n$, establishing
+both well-definedness and bijectivity of \eqref{eq:bun-n-double-coset}.
+\end{proof}
+
+\subsection{Global Borger \texorpdfstring{$\N^\times$}{N\^x}-Frobenius synchronization for arbitrary number fields}
+\label{subsec:global-sync}
+
+In Borger's $\Lambda$-ring interpretation of $\F_1$-geometry \cite{Borger2009}, global
+Frobenius lifts assemble into a commuting $\N^\times$-action across all primes. For an
+arbitrary number field $K$, let $\mathcal{I}_K^+$ be the multiplicative monoid of nonzero
+integral ideals of $\Ocal_K$ with absolute norm $N\mathfrak{a} := [\Ocal_K : \mathfrak{a}]$,
+and form the global pointed multiplicative monoid
+\begin{equation*}
+  M_K^{\mathrm{glob}}
+  \;:=\;
+  (\mathcal{I}_K^+)_+ \;\wedge\; \bigwedge_{v \in M_K^\infty} B_1^{K_v}.
+\end{equation*}
+For every $s \in \Ycal_\infty = \{\operatorname{Re}(s) > 0\}$ and each $v \in M_K^\infty$
+(local degree $n_v = [K_v : \R] \in \{1, 2\}$), weight the archimedean power map by $n_v$
+so that $|\phi_{s,v}(x)| = \|x\|_v^{\operatorname{Re}(s)}$ matches the ideal norm
+$N\mathfrak{a}$ in the product formula, defining
+$\phi_{s, v} \colon B_1^{K_v} \to B_1^{\C} \subset \C$ by
+$\phi_{s, v}(x) := |x|_v^{n_v s - 1} x$ on $B_1^{K_v} \setminus \{0\}$ (and $0$ at $0$).
+At each finite prime $\mathfrak{p} \in M_K^{\mathrm{fin}}$, let $\Ycal_{\mathfrak{p}}$
+denote the local Fargues--Fontaine adic curve over $K_{\mathfrak{p}}$ with radial
+parameter $\kappa_{\mathfrak{p}} \colon \Ycal_{\mathfrak{p}} \to (0, \infty)$ on which
+the local Frobenius $\mathrm{Frob}_{\mathfrak{p}}$ acts by scaling by
+$q_{\mathfrak{p}} := N\mathfrak{p}$ \cite{FarguesFontaine2018}. Define the global Fontaine
+evaluation map $\theta_s^{\mathrm{glob}} \colon \widetilde{\Mcal}_{r, \C}(M_K^{\mathrm{glob}}) \to \C$
+and, for every positive integer $m \in \N_{>0}$, the global $m$-th Frobenius operator
+$\Psi_m \colon \widetilde{\Mcal}_{r, \C}(M_K^{\mathrm{glob}}) \to \widetilde{\Mcal}_{r, \C}(M_K^{\mathrm{glob}})$
+by continuous $\C$-linear extension of
+\begin{equation}
+\label{eq:global-frob-sync}
+  \theta_s^{\mathrm{glob}}\!\bigl(\delta_{(\mathfrak{a}, (x_v))}\bigr)
+  \;:=\;
+  (N\mathfrak{a})^{-s} \prod_{v \in M_K^\infty} \phi_{s, v}(x_v),
+  \qquad
+  \Psi_m\!\bigl(\delta_{(\mathfrak{a}, (x_v))}\bigr)
+  \;:=\;
+  \delta_{(\mathfrak{a}^m,\, (\phi_m(x_v)))}.
+\end{equation}
+
+\begin{theorem}[Global Borger $\N^\times$-Frobenius synchronization and period matching]
+\label{thm:global-frob-sync}
+Let $K$ be any number field and $0 < r \le 1$.
+\begin{enumerate}
+\item For every $m \in \N_{>0}$, $\Psi_m$ is an isometric $\C$-algebra endomorphism of
+$\widetilde{\Mcal}_{r, \C}(M_K^{\mathrm{glob}})$ obeying
+$\Psi_{m_1} \circ \Psi_{m_2} = \Psi_{m_1 m_2}$ and $\Psi_1 = \mathrm{id}$.
+\item For every $s \in \Ycal_\infty$, $\theta_s^{\mathrm{glob}}$ converges absolutely to a
+continuous $\C$-algebra homomorphism holomorphic in $s$, and every $\Psi_m$ ($m \in \N_{>0}$)
+intertwines $\theta_\bullet^{\mathrm{glob}}$ simultaneously across all finite and
+archimedean places:
+\begin{equation}
+\label{eq:global-intertwine}
+  \theta_s^{\mathrm{glob}} \circ \Psi_m \;=\; \theta_{m s}^{\mathrm{glob}}
+  \qquad (m \in \N_{>0},\; s \in \Ycal_\infty).
+\end{equation}
+\item At each individual finite prime $\mathfrak{p} \in M_K^{\mathrm{fin}}$, embedding
+$q_{\mathfrak{p}} = N\mathfrak{p} \in \R_{>0}$ matches the discrete logarithmic Frobenius
+period $\log N\mathfrak{p}$ of the local Fargues--Fontaine curve
+$\Ycal_{\mathfrak{p}} / \mathrm{Frob}_{\mathfrak{p}}^{\Z}$ with the open quotient
+annulus $A_{N\mathfrak{p}} = \Ycal_\infty / (N\mathfrak{p})^{\Z}$ of
+Proposition~\ref{prop:laplace-annulus}(ii).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $\mathfrak{a} \mapsto \mathfrak{a}^m$ is an injective monoid endomorphism of
+$\mathcal{I}_K^+$ (by unique factorization of ideals in the Dedekind domain $\Ocal_K$),
+and $\phi_m$ is a multiplicative bijection of $B_1^{K_v} \setminus \{0\}$
+(Theorem~\ref{thm:arch-tilt}(i)), so $(\mathfrak{a}, (x_v)) \mapsto (\mathfrak{a}^m, (\phi_m(x_v)))$
+is an injective monoid endomorphism of $M_K^{\mathrm{glob}} \setminus \{0\}$; hence
+$\Psi_m$ preserves $\|\cdot\|_r^r$ identically and satisfies
+$\Psi_{m_1}\circ\Psi_{m_2} = \Psi_{m_1 m_2}$.
+
+For~(ii), $|(N\mathfrak{a})^{-s} \prod_v \phi_{s,v}(x_v)| = (N\mathfrak{a})^{-\operatorname{Re}(s)} \prod_v |x_v|_v^{n_v \operatorname{Re}(s)} \le 1$,
+giving absolute convergence and holomorphicity as in Theorem~\ref{thm:liquid-untilting}(ii).
+For every $x_v \in B_1^{K_v} \setminus \{0\}$, $|\phi_m(x_v)|_v = |x_v|_v^m$ gives
+\begin{equation*}
+  \phi_{s, v}(\phi_m(x_v))
+  \;=\;
+  \bigl(|x_v|_v^m\bigr)^{n_v s - 1}\,|x_v|_v^{m - 1} x_v
+  \;=\;
+  |x_v|_v^{n_v m s - 1} x_v
+  \;=\;
+  \phi_{m s, v}(x_v),
+\end{equation*}
+and $(N(\mathfrak{a}^m))^{-s} = (N\mathfrak{a})^{-m s}$, proving \eqref{eq:global-intertwine}.
+Part~(iii) follows from Proposition~\ref{prop:laplace-annulus}(ii) at $q = N\mathfrak{p}$
+and the $\mathrm{Frob}_{\mathfrak{p}}$-scaling $\kappa_{\mathfrak{p}} \mapsto (N\mathfrak{p})\kappa_{\mathfrak{p}}$
+on $\Ycal_{\mathfrak{p}}$ \cite{FarguesFontaine2018}.
+\end{proof}
+
+\subsection{Unconditional rank-\texorpdfstring{$n$}{n} scaling cohomology for cuspidal \texorpdfstring{$\GL_n(\A_K)$}{GL\_n(A\_K)} representations}
+\label{subsec:gln-godement-jacquet}
+
+We now lift the rank-$1$ Connes--Meyer scaling cohomology on
+$\Pichat = \Bun_1^{\mathrm{Eucl}}(\Xcal_K^{\mathrm{cond}})$ \cite{Connes1999,Meyer2005,Hokoridani2026Unified}
+to every cuspidal automorphic representation of $\GL_n(\A_K)$ ($n \ge 2$;
+Figure~\ref{fig:gluing-godement-jacquet}, right).
+
+Let $n \ge 2$ and let $\pi = \bigotimes'_v \pi_v$ be an irreducible \emph{unitary cuspidal}
+automorphic representation of $\GL_n(\A_K)$ (with contragredient $\tilde{\pi}$) whose
+central character is trivial on the diagonally embedded central subgroup
+$\R_{>0} \subset \A_K^\times$, where $t \in \R_{>0}$ acts by uniform archimedean scaling
+$t^{1/(n[K:\Q])}$ at every $v \in M_K^\infty$ so that $t_{\mathrm{cent}} \in Z(\GL_n(\A_K))$
+has $|\det(t_{\mathrm{cent}})|_{\A_K} = t$. Set
+$\GL_n(\A_K)^1 := \{g \in \GL_n(\A_K) : |\det g|_{\A_K} = 1\}$ and
+$\Bun_n^0(\Xcal_K^{\mathrm{cond}}) := \GL_n(K)\backslash \GL_n(\A_K)^1/\mathbf{K}_n$,
+splitting $\GL_n(\A_K) = \R_{>0} \times \GL_n(\A_K)^1$ (with Haar measure
+$d^\times g = \frac{dt}{t}\,d^\times g_1$) and
+$\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\mathrm{cond}}) = \R_{>0} \times \Bun_n^0(\Xcal_K^{\mathrm{cond}})$.
+
+Fix any $\delta > 0$ (e.g.\ $\delta = \frac{1}{2}$) and form the symmetric open strip
+$\Omega_\delta := \{s \in \C : -\delta < \operatorname{Re}(s) < 1 + \delta\}$ strictly
+containing the closed critical strip $0 \le \operatorname{Re}(s) \le 1$. Let
+$\Theta := -t\frac{d}{dt}$, let $\mathcal{F}_{\Omega_\delta}(\R_{>0})$ be the nuclear
+Fr\'echet space of smooth functions $g \in C^\infty(\R_{>0})$ obeying
+$\sup_{t>0}(t^a + t^b)|(\Theta^k g)(t)| < \infty$ for every $[a, b] \subset (-\delta, 1+\delta)$
+and $k \ge 0$, and let $\mathcal{H}_{\mathrm{rapid}}(\Omega_\delta)$ be its Mellin image
+(holomorphic functions on $\Omega_\delta$ rapidly decaying along vertical lines in every
+closed substrip $[a, b] \subset (-\delta, 1+\delta)$) \cite{Meyer2005}. For
+$g \in \mathcal{F}_{\Omega_\delta}(\R_{>0})$ and $h \in C_c^\infty(\R_{>0})$, the Mellin
+transform $\Mellin \colon \mathcal{F}_{\Omega_\delta}(\R_{>0}) \xrightarrow{\sim} \mathcal{H}_{\mathrm{rapid}}(\Omega_\delta)$
+and scaling convolution action $\pi_{\mathrm{scal}}(h)$ are given by
+\[
+  \Mellin(g)(s) \;:=\; \int_0^\infty g(t)\,t^s\,\frac{dt}{t},
+  \qquad
+  \bigl(\pi_{\mathrm{scal}}(h)g\bigr)(t) \;:=\; \int_0^\infty h(\lambda)\,g(\lambda^{-1} t)\,\frac{d\lambda}{\lambda},
+\]
+obeying $\Mellin(\Theta g)(s) = s\,\Mellin(g)(s)$ and
+$\Mellin(\pi_{\mathrm{scal}}(h)g)(s) = \Mellin(h)(s)\,\Mellin(g)(s)$.
+
+Let $\mathcal{C}(\pi)$ be the space of smooth $\mathbf{K}_n$-finite matrix coefficients
+$f_\pi(g) = \langle \pi(g) v, \tilde{v} \rangle$ of $\pi$, and let $\Sch(M_n(\A_K))$ be
+the Bruhat--Schwartz space of $n \times n$ adelic matrices. Because left multiplication by
+$g$ on $M_n(\A_K)$ has Haar Jacobian $|\det g|_{\A_K}^n$, weighting by $t^{\frac{n-1}{2}}$
+(which reduces to $1$ at $n = 1$) centers Godement--Jacquet's functional equation at
+$s \leftrightarrow 1 - s$, while $n \ge 2$ and cuspidality ensure entire zeta integrals.
+Define the $\C$-linear \emph{Godement--Jacquet averaging map}
+$\Sigma_\pi \colon \Sch(M_n(\A_K)) \otimes_\C \mathcal{C}(\pi) \to \mathcal{F}_{\Omega_\delta}(\R_{>0})$
+by linear extension of
+\begin{equation}
+\label{eq:gj-summation}
+  \bigl(\Sigma_\pi(F \otimes f_\pi)\bigr)(t)
+  \;:=\;
+  t^{\frac{n-1}{2}} \int_{\GL_n(\A_K)^1} F\bigl(t_{\mathrm{cent}}\, g_1\bigr)\,f_\pi(g_1)\,d^\times g_1
+  \qquad (t \in \R_{>0}).
+\end{equation}
+Let $\Lambda(s, \pi) = L_\infty(s, \pi) L(s, \pi)$ be the completed automorphic
+$L$-function of $\pi$ with zero multiplicities $m_\rho(\pi) := \ord_\rho(\Lambda(\cdot, \pi))$
+and closed vanishing ideal
+$I_{\Lambda(\cdot, \pi)} := \{G \in \mathcal{H}_{\mathrm{rapid}}(\Omega_\delta) : \ord_\rho(G) \ge m_\rho(\pi)\ \forall\,\rho \in \Omega_\delta\}$,
+and define the \emph{$\pi$-isotypic rank-$n$ condensed scaling cohomology} as the
+Hausdorff nuclear Fr\'echet quotient (whose condensation agrees with the condensed
+quotient in $\Liq_r(\C)$)
+\begin{equation}
+\label{eq:gln-h1-def}
+  H^1_{\mathrm{scal}}\bigl(\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\mathrm{cond}}),\, \pi\bigr)
+  \;:=\;
+  \mathcal{F}_{\Omega_\delta}(\R_{>0}) \,/\, \overline{\im(\Sigma_\pi)}.
+\end{equation}
+When $\pi$ is everywhere unramified and $F$ is bi-$\mathbf{K}_n$-invariant,
+abbreviating $\Bun_n^0 := \Bun_n^0(\Xcal_K^{\mathrm{cond}})$, writing
+$f_\pi(g) = \int_{\Bun_n^0} \varphi_1(xg)\,\overline{\varphi_2(x)}\,dx$ for spherical
+cusp forms $\varphi_1, \varphi_2 \in L^2(\Bun_n^0)$, and folding over $\GL_n(K)$ expresses
+\eqref{eq:gj-summation} via the automorphic theta-kernel
+$K_{F_t}(x, y) := \sum_{\gamma \in \GL_n(K)} F(t_{\mathrm{cent}} x^{-1}\gamma y)$
+on $\Bun_n^0 \times \Bun_n^0$:
+\begin{equation*}
+  \bigl(\Sigma_\pi(F \otimes f_\pi)\bigr)(t)
+  \;=\;
+  t^{\frac{n-1}{2}} \int_{\Bun_n^0}\!\int_{\Bun_n^0}
+    K_{F_t}(x, y)\,\varphi_1(y)\,\overline{\varphi_2(x)}\,dy\,dx.
+\end{equation*}
+
+\begin{theorem}[Unconditional rank-$n$ condensed scaling cohomology for cuspidal $\GL_n$ $L$-functions]
+\label{thm:gln-scaling-coh}
+Let $K$ be a number field, $n \ge 2$, $0 < r < 1$, $\delta > 0$, and let $\pi$ be an
+irreducible unitary cuspidal automorphic representation of $\GL_n(\A_K)$ with central
+character trivial on $\R_{>0}$.
+\begin{enumerate}
+\item The linear map $\Sigma_\pi$ lands in $\mathcal{F}_{\Omega_\delta}(\R_{>0})$, and
+$H^1_{\mathrm{scal}}(\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\mathrm{cond}}), \pi)$ is a nuclear
+condensed $\C$-vector space in $\Liq_r(\C)$ carrying a continuous $\R_{>0}$-action with
+generator $\Theta$.
+\item Under the Mellin transform,
+$\Mellin(\Sigma_\pi(F \otimes f_\pi))(s) = Z(F, f_\pi, s)$ is the
+Godement--Jacquet zeta integral, $\overline{\Mellin(\im(\Sigma_\pi))} = I_{\Lambda(\cdot, \pi)}$,
+and $\Mellin$ induces a continuous injection with dense image
+\begin{equation}
+\label{eq:gln-mellin-quotient}
+  H^1_{\mathrm{scal}}\bigl(\Bun_n^{\mathrm{Eucl}}(\Xcal_K^{\mathrm{cond}}),\, \pi\bigr)
+  \;\cong\;
+  \mathcal{H}_{\mathrm{rapid}}(\Omega_\delta) / I_{\Lambda(\cdot, \pi)}
+  \;\hookrightarrow\;
+  \prod_{\Lambda(\rho, \pi) = 0} \C[s] / (s - \rho)^{m_\rho(\pi)},
+\end{equation}
+identifying each generalized eigenspace
+$\ker((\Theta - \rho)^{m_\rho(\pi)}) \cong \C[s]/(s - \rho)^{m_\rho(\pi)}$.
+\item Matrix Fourier inversion $F \mapsto \widehat{F}$ with contragredient
+$f_\pi \mapsto \check{f}_\pi$ ($\check{f}_\pi(g) = f_\pi(g^{-1})$) induces a $\C$-linear
+isomorphism
+$I_\pi \colon H^1_{\mathrm{scal}}(\Bun_n^{\mathrm{Eucl}}, \pi) \xrightarrow{\sim} H^1_{\mathrm{scal}}(\Bun_n^{\mathrm{Eucl}}, \tilde{\pi})$
+intertwining $\Theta \leftrightarrow 1 - \Theta$, while the conjugate-linear involution
+$(Jg)(t) = t^{-1}\overline{g(t^{-1})}$ preserves
+$H^1_{\mathrm{scal}}(\Bun_n^{\mathrm{Eucl}}, \pi)$ itself with
+$\Theta \circ J = J \circ (1 - \Theta)$. For every $h \in C_c^\infty(\R_{>0})$, the
+spectral trace of $\pi_{\mathrm{scal}}(h)$ over the generalized $\Theta$-eigenspaces of
+$H^1_{\mathrm{scal}}(\Bun_n^{\mathrm{Eucl}}, \pi)$ converges absolutely and unconditionally
+to $\sum_{\Lambda(\rho, \pi) = 0} m_\rho(\pi)\,\Mellin(h)(\rho)$, matching the automorphic
+Weil explicit formula for $\Lambda(s, \pi)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i) and~(ii), fix $t > 0$. Because the finite-adelic component of $F \in \Sch(M_n(\A_K))$
+has compact support, $|\det g_{1,f}|_{\A_{K,f}}$ is bounded above on its support, hence
+$|\det g_{1,\infty}|_\infty = |\det g_{1,f}|_{\A_{K,f}}^{-1}$ is bounded away from $0$;
+at any place where $|\det g_{1,v}|_v$ becomes small the local Haar volume grows at most
+polynomially (and likewise for the finite-place determinant sum), which is dominated by
+the rapid Schwartz decay of $F_\infty$ at the remaining large archimedean place(s), while
+$f_\pi$ is bounded by unitarity of $\pi$, so \eqref{eq:gj-summation} converges absolutely.
+Using $d^\times g = \frac{dt}{t}\,d^\times g_1$, unfolding $g = t_{\mathrm{cent}} g_1$ in the
+region of absolute convergence $\operatorname{Re}(s) > \frac{n+1}{2}$ yields
+$\Mellin(\Sigma_\pi(F \otimes f_\pi))(s) = \int_{\GL_n(\A_K)} F(g)f_\pi(g)|\det g|_{\A_K}^{s + \frac{n-1}{2}}\,d^\times g = Z(F, f_\pi, s)$.
+Because $\pi$ is cuspidal and $n \ge 2$, the Godement--Jacquet theorem
+\cite[Theorem~13.8]{GodementJacquet1972} proves that $Z(F, f_\pi, s)$ extends to an
+entire function bounded in every closed vertical strip $a \le \operatorname{Re}(s) \le b$.
+Applying the central radial Euler operator
+$(DF)(X) := \left.\frac{d}{du}\right|_{u=1} F(u_{\mathrm{cent}} X)$ (which preserves
+$\Sch(M_n(\A_K))$ and obeys $Z(DF, f_\pi, s) = -(s + \frac{n-1}{2})Z(F, f_\pi, s)$)
+shows that $Z(F, f_\pi, s)$ decays faster than every power of $|\operatorname{Im}(s)|$
+on every vertical strip; shifting the Mellin inversion contour to any vertical line
+$\operatorname{Re}(s) = \sigma \in (-\delta, 1+\delta)$ therefore yields
+$\Sigma_\pi(F \otimes f_\pi) \in \mathcal{F}_{\Omega_\delta}(\R_{>0})$.
+By the Open Mapping Theorem and Michael's Selection Theorem \cite{Michael1956}, the
+condensed Hausdorff quotient in $\Liq_r(\C)$ coincides with the condensation of the
+classical nuclear Fr\'echet quotient \cite{ClausenScholze2020}.
+
+To identify $\overline{\Mellin(\im(\Sigma_\pi))} = I_{\Lambda(\cdot, \pi)}$, note first
+that every $Z(F, f_\pi, s)$ is an entire multiple of $\Lambda(s, \pi)$
+\cite{GodementJacquet1972}, so $\overline{\Mellin(\im(\Sigma_\pi))} \subseteq I_{\Lambda(\cdot, \pi)}$.
+Conversely, combining Godement--Jacquet \cite{GodementJacquet1972} at finite places with
+Jacquet \cite{Jacquet1979} at archimedean places supplies a finite linear combination
+$\sum_i F_i \otimes f_{\pi,i} \in \Sch(M_n(\A_K)) \otimes_\C \mathcal{C}(\pi)$ with
+$\Mellin(\Sigma_\pi(\sum_i F_i \otimes f_{\pi,i}))(s) = \Lambda(s, \pi)$ identically.
+Given any closed substrip $[a, b] \subset (-\delta, 1+\delta)$, enlarge it to
+$[a', b'] \subset (-\delta, 1+\delta)$ with $a' < 0$ and $b' > 1$. Since $\Lambda(s, \pi)$
+is entire of order~$1$ with all zeros in $0 < \operatorname{Re}(s) < 1$ and $O(\log(2+|T|))$
+zeros in each unit vertical interval $[T, T+1]$, by the pigeonhole principle each
+$[T, T+1]$ contains a horizontal line $\operatorname{Im}(s) = T_k$ at distance
+$\ge c / \log(2 + |T|)$ from all zeros. On the boundary of each rectangle
+$[a', b'] \times [T_k, T_{k+1}] \subset \Omega_\delta$ (both the zero-free vertical sides
+$\operatorname{Re}(s) = a', b'$ and the horizontal segments $\operatorname{Im}(s) = T_k, T_{k+1}$),
+Hadamard and Stirling estimates yield $|\Lambda(s, \pi)| \ge e^{-C|s|\log(2+|s|)}$. For
+any $G \in I_{\Lambda(\cdot, \pi)}$, the quotient $G/\Lambda(\cdot, \pi)$ is holomorphic
+on $\Omega_\delta$, so the maximum modulus principle on each rectangle strictly inside
+$\Omega_\delta$ gives $|G(s)/\Lambda(s, \pi)| \le C' e^{C''|s|\log(2+|s|)}$ on $[a, b]$.
+For every $\varepsilon > 0$,
+$Q_\varepsilon(s) := e^{\varepsilon s^2} G(s)/\Lambda(s, \pi)$ therefore enjoys Gaussian
+vertical decay $O(e^{-\frac{\varepsilon}{2}(\operatorname{Im} s)^2})$ on every closed
+substrip $[a, b]$, whence $Q_\varepsilon \in \mathcal{H}_{\mathrm{rapid}}(\Omega_\delta)$
+and $q_\varepsilon := \Mellin^{-1}(Q_\varepsilon) \in \mathcal{F}_{\Omega_\delta}(\R_{>0})$.
+Approximating $q_\varepsilon$ in $\mathcal{F}_{\Omega_\delta}(\R_{>0})$ by cutoffs
+$h_k \in C_c^\infty(\R_{>0})$ and using central $\R_{>0}$-equivariance of $\Sigma_\pi$
+(so $\overline{\Mellin(\im(\Sigma_\pi))}$ is closed under multiplication by $\Mellin(h_k)$)
+gives $e^{\varepsilon s^2} G = Q_\varepsilon \Lambda(\cdot, \pi) \in \overline{\Mellin(\im(\Sigma_\pi))}$;
+letting $\varepsilon \searrow 0$ gives $e^{\varepsilon s^2} G \to G$ in
+$\mathcal{H}_{\mathrm{rapid}}(\Omega_\delta)$, proving
+$\overline{\Mellin(\im(\Sigma_\pi))} = I_{\Lambda(\cdot, \pi)}$.
+Taylor-jet evaluation then yields \eqref{eq:gln-mellin-quotient}, and for each zero
+$\rho$ the functions $G_k(s) := \Lambda(s, \pi)/(s - \rho)^k \in \mathcal{H}_{\mathrm{rapid}}(\Omega_\delta)$
+($1 \le k \le m_\rho(\pi)$) vanish to order $\ge m_{\rho'}(\pi)$ at all $\rho' \ne \rho$
+and span $\ker((\Theta - \rho)^{m_\rho(\pi)}) \cong \C[s]/(s - \rho)^{m_\rho(\pi)}$.
+
+For~(iii), the Godement--Jacquet functional equation
+$Z(\widehat{F}, \check{f}_\pi, 1 - s) = Z(F, f_\pi, s)$ \cite{GodementJacquet1972}
+shows that $g(t) \mapsto t^{-1} g(t^{-1})$ (whose Mellin transform maps
+$G(s) \mapsto G(1 - s)$, preserving $\Omega_\delta$) carries $\im(\Sigma_\pi)$ onto
+$\im(\Sigma_{\tilde{\pi}})$, descending to the $\C$-linear isomorphism $I_\pi$. Because
+$\pi$ is unitary, $\overline{\Lambda(\bar{s}, \pi)} = \Lambda(s, \tilde{\pi})$, whence
+$\overline{\Lambda(1 - \bar{s}, \pi)} = \Lambda(1 - s, \tilde{\pi}) = \varepsilon(s, \pi)^{-1}\Lambda(s, \pi)$
+with $\varepsilon(s, \pi)$ nowhere vanishing; thus $G(s) \mapsto \overline{G(1 - \bar{s})}$
+preserves $I_{\Lambda(\cdot, \pi)}$, so $J$ descends to
+$H^1_{\mathrm{scal}}(\Bun_n^{\mathrm{Eucl}}, \pi)$ with $\Theta \circ J = J \circ (1 - \Theta)$.
+Finally, by Jacquet--Shalika \cite{JacquetShalika1977} and the functional equation, every
+zero $\rho$ of $\Lambda(s, \pi)$ lies unconditionally in the open interior substrip
+$0 < \operatorname{Re}(\rho) < 1$ (whose closure $0 \le \operatorname{Re}(s) \le 1$ sits
+strictly inside $\Omega_\delta$) with vertical density
+$N_\pi(T) = O(T\log T)$, while $\Mellin(h)(\sigma + i\tau) = O_N((1 + |\tau|)^{-N})$
+uniformly on $0 \le \sigma \le 1$ for every $h \in C_c^\infty(\R_{>0})$; since
+$\pi_{\mathrm{scal}}(h)$ acts on $\ker((\Theta - \rho)^{m_\rho(\pi)})$ by multiplication
+by $\Mellin(h)(s)$ with trace $m_\rho(\pi)\,\Mellin(h)(\rho)$, the spectral trace
+$\sum_{\Lambda(\rho, \pi) = 0} m_\rho(\pi)\,\Mellin(h)(\rho)$ converges absolutely and
+unconditionally, matching the automorphic Weil explicit formula \cite{Weil1952,Meyer2005}.
+\end{proof}
+
+\section{Archimedean Local Langlands Reconstruction and Rank-\texorpdfstring{$1$}{1} Global Abelian Reciprocity}
+\label{sec:langlands-reciprocity}
+
+While a full non-abelian global moduli stack $\operatorname{Sht}^n_{\Xcal_K}$ carrying a
+commuting $\Gal(\overline{K}/K)$-action lies beyond our present tools, the liquid tilt
+rings $\widetilde{\Mcal}_{r, \C}(B_1^{K_v})$, the symmetric space $\Herm_n^+(K_v)$ of
+Theorem~\ref{thm:arch-beauville-laszlo}(ii), and the condensed curve
+$\Xcal_K^{\mathrm{cond}}$ already yield two complete Langlands constructions: exact
+spectral reconstruction of arbitrary archimedean $\GL_n(K_v)$ Langlands parameters on the
+spectral space of $\widetilde{\Mcal}_{r, \C}(B_1^{K_v})$, and global rank-$1$ abelian
+reciprocity (class field theory) from ray-rigidified condensed cohomology on
+$\Xcal_K^{\mathrm{cond}}$.
+
+\subsection{Complete analytic spectrum of \texorpdfstring{$\widetilde{\Mcal}_{r, \C}(B_1^{K_v})$}{M\_r(B\_1)} and the Weil-group dictionary}
+\label{subsec:arch-spec-weil}
+
+Recall the archimedean Weil groups $W_{\C} := \C^\times$ and
+$W_{\R} := \C^\times \sqcup j\C^\times$ ($j^2 = -1$, $jzj^{-1} = \bar{z}$, with
+abelianization $W_{\R}^{\mathrm{ab}} \cong \R^\times$ sending $z \mapsto |z|^2$ and
+$j \mapsto -1$) \cite{Knapp1994}. For $K_v \in \{\R, \C\}$ and $0 < r \le 1$, let
+$\Ycal_{K_v}^{\mathrm{spec}}$ denote the set of nonzero continuous $\C$-algebra
+homomorphisms $\theta \colon \widetilde{\Mcal}_{r, \C}(B_1^{K_v}) \to \C$ whose
+restriction $x \mapsto \theta(\delta_x)$ is continuous on $B_1^{K_v} \setminus \{0\}$ and
+satisfies $\lim_{x \to 0} \theta(\delta_x) = 0$. For $(s, m) \in \Ycal_\infty \times \Z$
+(resp.\ $(s, \epsilon) \in \Ycal_\infty \times (\Z/2\Z)$), define the multiplicative
+characters on $B_1^{\C} \setminus \{0\}$ (resp.\ $B_1^{\R} \setminus \{0\}$) by
+\begin{equation}
+\label{eq:arch-weil-chars}
+  \chi_{s, m}(z) \;:=\; |z|^{2s}\!\left(\frac{z}{|z|}\right)^{\!m}
+  \quad (z \in B_1^{\C} \setminus \{0\}),
+  \qquad
+  \chi_{s, \epsilon}(x) \;:=\; |x|^s \operatorname{sgn}(x)^\epsilon
+  \quad (x \in B_1^{\R} \setminus \{0\}),
+\end{equation}
+extended by $0$ at $0$, and denote the induced continuous $\C$-algebra homomorphisms
+$\theta_{s, m} \colon \widetilde{\Mcal}_{r, \C}(B_1^{\C}) \to \C$ and
+$\theta_{s, \epsilon} \colon \widetilde{\Mcal}_{r, \C}(B_1^{\R}) \to \C$ (note that
+$\theta_s$ of Theorem~\ref{thm:liquid-untilting}(ii) coincides with $\theta_{s, 1}$ for
+$K_v = \R$ and with $\theta_{s/2, 1}$ for $K_v = \C$ because of the normalized factor
+$|z|^{2s}$ in \eqref{eq:arch-weil-chars}).
+Complex conjugation $c \in \Gal(\C/\R)$ acts on $\widetilde{\Mcal}_{r, \C}(B_1^{\C})$ as
+an isometric $\C$-algebra involution $c(\delta_z) := \delta_{\bar{z}}$ commuting with
+every $\Phi_\alpha$. Let $\widehat{\Ycal}_{\C}^{\mathrm{spec}} := \Z \times \C$ and
+$\widehat{\Ycal}_{\R}^{\mathrm{spec}} := (\Z/2\Z) \times \C$ be the analytic continuations
+of $\Ycal_{\C}^{\mathrm{spec}}$ and $\Ycal_{\R}^{\mathrm{spec}}$ from $\Ycal_\infty$ to
+$\C$ (Figure~\ref{fig:langlands-reciprocity}, left), and write $\Div^+_n(X)$ for the set
+of effective degree-$n$ divisors (formal nonnegative integer linear combinations
+$\sum_{j=1}^n [x_j]$) on a set $X$.
+
+\begin{theorem}[Spectral space of the archimedean liquid tilt ring and Weil parameters]
+\label{thm:arch-spec-weil}
+Let $0 < r \le 1$.
+\begin{enumerate}
+\item The assignments $(m, s) \mapsto \theta_{s, m}$ and $(\epsilon, s) \mapsto \theta_{s, \epsilon}$
+induce canonical bijections
+\begin{equation}
+\label{eq:spec-sheets}
+  \Ycal_{\C}^{\mathrm{spec}} \;\cong\; \Z \times \Ycal_\infty,
+  \qquad
+  \Ycal_{\R}^{\mathrm{spec}} \;\cong\; (\Z/2\Z) \times \Ycal_\infty,
+\end{equation}
+under which Frobenius pullback acts sheetwise by
+$\theta_{s, m} \circ \Phi_\alpha = \theta_{\alpha s, m}$ and
+$\theta_{s, \epsilon} \circ \Phi_\alpha = \theta_{\alpha s, \epsilon}$
+($\alpha \in \R_{>0}$), while $c \in \Gal(\C/\R)$ acts on $\Ycal_{\C}^{\mathrm{spec}}$ by
+$c^*(\theta_{s, m}) = \theta_{s, -m}$.
+\item Holomorphic continuation from $\Ycal_\infty$ to $\C$ identifies
+$\widehat{\Ycal}_{\C}^{\mathrm{spec}} = \Hom_{\mathrm{cont}}(W_{\C}, \C^\times)$ and
+$\widehat{\Ycal}_{\R}^{\mathrm{spec}} = \Hom_{\mathrm{cont}}(W_{\R}^{\mathrm{ab}}, \C^\times)$.
+\item For every $n \ge 1$, isomorphism classes of semisimple $n$-dimensional Weil
+parameters $\varphi \colon W_{\C} \to \GL_n(\C)$ correspond bijectively to effective
+divisors $D_\varphi \in \Div^+_n(\widehat{\Ycal}_{\C}^{\mathrm{spec}})$. Isomorphism
+classes of semisimple $n$-dimensional Weil parameters $\varphi \colon W_{\R} \to \GL_n(\C)$
+correspond bijectively to $c$-invariant divisors
+$D_{\varphi|_{W_{\C}}} \in \Div^+_n(\widehat{\Ycal}_{\C}^{\mathrm{spec}})^c$
+equipped with a partition $d(\mu) = a_\mu + b_\mu$ ($a_\mu, b_\mu \in \Z_{\ge 0}$) of the
+multiplicity $d(\mu)$ at each point $(0, \mu)$ on the $c$-fixed sheet $\{0\} \times \C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $\theta \in \Ycal_{K_v}^{\mathrm{spec}}$ and set $\chi(x) := \theta(\delta_x)$
+on $B_1^{K_v} \setminus \{0\}$. Continuity of $\theta$ at $0$ for the metric
+$d_r(\mu, 0) = \|\mu\|_r^r$ yields $\eta > 0$ such that $\|\mu\|_r \le \eta^{1/r}$ implies
+$|\theta(\mu)| \le 1$; by $1$-homogeneity $\|\lambda\mu\|_r = |\lambda|\|\mu\|_r$, we get
+$C := \sup_{\|\mu\|_r \le 1} |\theta(\mu)| \le \eta^{-1/r} < \infty$. Because
+$\|\delta_{x^k}\|_r = 1$ for every $k \ge 1$,
+$|\chi(x)|^k = |\theta(\delta_{x^k})| \le C$, whence $|\chi(x)| \le C^{1/k} \to 1$, so
+$|\chi(x)| \le 1$. Moreover, $\chi(x) \ne 0$ for every $x \ne 0$: if $\chi(x_0) = 0$ with
+$|x_0| = 1$, then $x_0^{-1} \in B_1^{K_v}$ gives $\chi(1) = \chi(x_0)\chi(x_0^{-1}) = 0$
+and hence $\chi \equiv 0$; if instead $0 < |x_0| < 1$, then for every $0 < |y| < 1$
+choosing $k \ge 1$ with $|y|^k \le |x_0|$ yields
+$\chi(y)^k = \chi(y^k) = \chi(x_0)\chi(y^k/x_0) = 0$, and continuity of $\chi$ on
+$B_1^{K_v} \setminus \{0\}$ forces $\chi(u) = \lim_{t \nearrow 1} \chi(t u) = 0$ for every
+$|u| = 1$ as well. By $d_r$-density of finite Dirac sums in $\widetilde{\Mcal}_{r,\C}(B_1^{K_v})$,
+$\chi \equiv 0$ implies $\theta \equiv 0$, contradicting $\theta \ne 0$. Restricting
+$\chi$ to $(0, 1] \cong \R_{\ge 0}$ ($x = e^{-u}$) gives a continuous homomorphism
+$\R_{\ge 0} \to \C^\times$, which extends uniquely to $\R \to \C^\times$ and therefore
+equals $u \mapsto e^{-su}$ (resp.\ $u \mapsto e^{-2su}$ for $K_v = \C$) for a unique
+$s \in \C$; the condition $\lim_{u \to \infty} \chi(e^{-u}) = 0$ is equivalent to
+$\operatorname{Re}(s) > 0$, i.e.\ $s \in \Ycal_\infty$. Restricting $\chi$ to the compact
+unit group $S^1$ ($K_v = \C$) or $\{\pm 1\}$ ($K_v = \R$) yields a unique integer
+$m \in \Z$ or sign $\epsilon \in \Z/2\Z$. By $d_r$-density of finite Dirac sums, $\theta$
+is uniquely determined by $\chi$ and hence equals $\theta_{s, m}$ (resp.\ $\theta_{s, \epsilon}$),
+proving \eqref{eq:spec-sheets}. Conversely, every $\chi_{s, m}$ and $\chi_{s, \epsilon}$
+obeys $|\chi| \le 1$ and vanishes at $0$, hence extends continuously to
+$\widetilde{\Mcal}_{r, \C}(B_1^{K_v})$. Since $|\phi_\alpha(z)| = |z|^\alpha$ and
+$\phi_\alpha(z)/|\phi_\alpha(z)| = z/|z|$, we obtain
+$\chi_{s, m}(\phi_\alpha(z)) = \chi_{\alpha s, m}(z)$ and
+$\chi_{s, m}(\bar{z}) = |z|^{2s}(\bar{z}/|z|)^m = \chi_{s, -m}(z)$ (and identically for
+$\chi_{s, \epsilon}$).
+
+Part~(ii) is immediate from the classification of continuous characters of $\C^\times$
+and $\R^\times$. For~(iii), every continuous semisimple $n$-dimensional representation of
+abelian $W_{\C} = \C^\times$ splits uniquely as $\bigoplus_{j=1}^n \chi_{\mu_j, m_j}$,
+giving $D_\varphi := \sum_{j=1}^n [(m_j, \mu_j)] \in \Div^+_n(\widehat{\Ycal}_{\C}^{\mathrm{spec}})$.
+For $W_{\R}$, every irreducible representation is either a $1$-dimensional character
+$\chi_{\mu, \epsilon}$ ($\epsilon \in \{0, 1\}$, restricting to $\chi_{\mu, 0}$ on
+$W_{\C}$) or a $2$-dimensional induction
+$\sigma_{\mu, m} := \Ind_{W_{\C}}^{W_{\R}}(\chi_{\mu, m})$ ($m \in \Z_{>0}$, restricting
+to $\chi_{\mu, +m} \oplus \chi_{\mu, -m}$ on $W_{\C}$) \cite[\S 3]{Knapp1994}.
+Thus the free $c$-orbits $\{(+m, \mu), (-m, \mu)\}$ in $D_{\varphi|_{W_{\C}}}$ uniquely
+record all $2$-dimensional summands $\sigma_{\mu, m}$, while the partition
+$d(\mu) = a_\mu + b_\mu$ on the $c$-fixed sheet $\{0\} \times \C$ records the
+multiplicities $a_\mu$ of $\chi_{\mu, 0}$ and $b_\mu$ of $\chi_{\mu, 1}$.
+\end{proof}
+
+\subsection{Archimedean Fargues--Scholze reconstruction for \texorpdfstring{$\GL_n(\C)$}{GL\_n(C)} and \texorpdfstring{$\GL_n(\R)$}{GL\_n(R)}}
+\label{subsec:arch-fargues-scholze}
+
+In the $p$-adic Fargues--Scholze programme \cite{FarguesScholze2021}, local Langlands
+parameters are extracted from smooth representations via the geometry of the
+Fargues--Fontaine curve. At an archimedean place $K_v \in \{\R, \C\}$, every admissible
+finite-length $(\mathfrak{g}, U_n(K_v))$-module admits a canonical Casselman--Wallach
+smooth Fr\'echet globalization $\pi_v^\infty$ \cite{Casselman1989,Wallach1992}, which is
+a nuclear Fr\'echet space and hence defines a nuclear liquid $\GL_n(K_v)$-representation
+in $\Liq_r(\C)$ ($0 < r < 1$) \cite{ClausenScholze2020}.
+
+On the spherical side, write
+$\mathcal{H}_{\mathrm{sph}}(\GL_n(K_v)) := C_c^\infty\bigl(U_n(K_v) \backslash \GL_n(K_v) / U_n(K_v)\bigr)$
+for the compactly supported bi-$U_n(K_v)$-invariant spherical Hecke algebra acting by
+archimedean correspondences on the symmetric space
+$\Herm_n^+(K_v) = \mathcal{E}_n^{\mathrm{exp}}(\Ycal_\infty; K_v)/\mathcal{U}_n(\Ycal_\infty; K_v)$
+of Theorem~\ref{thm:arch-beauville-laszlo}(ii). Let $\PW(\C^n)^{S_n}$ be the Paley--Wiener
+algebra of $S_n$-invariant entire functions $G$ on $\C^n$ for which there exists $R > 0$
+with $\sup_{\lambda \in \C^n} (1 + \|\lambda\|)^N e^{-R\|\operatorname{Re}(\lambda)\|}|G(\lambda)| < \infty$
+for all $N \ge 0$ (equipped with its inductive-limit LF-topology over $R > 0$), and let
+$\mathcal{F}_{\mathrm{sph}} \colon \mathcal{H}_{\mathrm{sph}}(\GL_n(K_v)) \to \PW(\C^n)^{S_n}$
+be the Harish-Chandra spherical transform \cite{Gangolli1971}.
+
+For arbitrary (possibly non-spherical) irreducible admissible $\pi_v$ of $\GL_n(K_v)$,
+archimedean $L$-packets are singletons, so $\pi_v$ is uniquely determined by its
+archimedean Langlands parameter $\varphi_{\pi_v} \colon W_{K_v} \to \GL_n(\C)$
+\cite{Langlands1989,Knapp1994}. Let $L_v(s, \pi_v) = L_v(s, \varphi_{\pi_v})$ be the
+local Godement--Jacquet $L$-factor generating the fractional ideal
+$\{Z_v(F_v, f_{\pi,v}, s) : F_v \in \Sch(M_n(K_v)),\, f_{\pi,v} \in \mathcal{C}(\pi_v)\}$
+\cite{GodementJacquet1972,Jacquet1979}, and write $\pi_v \otimes \eta := \pi_v \otimes (\eta \circ \det)$
+for determinant twists by a character $\eta$ of $K_v^\times$. Recall
+$\Gamma_{\C}(s) := 2(2\pi)^{-s}\Gamma(s)$ and $\Gamma_{\R}(s) := \pi^{-s/2}\Gamma(s/2)$.
+To extract the exact divisor $D_{\varphi_{\pi_v}}$ from these local $L$-factors without
+resolving overlapping poles by hand, note that the functional identity
+$\Gamma_{\C}(w + 1)/\Gamma_{\C}(w) = w / (2\pi)$ collapses the infinite pole lattice of
+$L_{\C}(s, \pi_v \otimes \chi_{0, k})$ into a monic degree-$n$ polynomial $P_k(s)$ whose
+roots trace a V-shaped ridge $z = \mu_j + \frac{1}{2}|m_j + k|$ in $(k, z)$. Applying a
+second-difference stencil along the slope-$\pm\frac{1}{2}$ arms annihilates both linear
+wings and isolates a dipole $\delta_{z,\mu_j} - \delta_{z,\mu_j+1}$ at each apex
+$k = -m_j$, which telescopes upon summing. Accordingly, for any function
+$f \colon \Z \times \C \to \Z$, define the \emph{discrete V-ridge wave operator}
+\begin{equation}
+\label{eq:discrete-wave-op}
+  (\Box_{\mathrm{V}} f)(k, z)
+  \;:=\;
+  f(k, z) + f(k, z - 1) - f\!\bigl(k - 1,\, z - \tfrac{1}{2}\bigr)
+  - f\!\bigl(k + 1,\, z - \tfrac{1}{2}\bigr).
+\end{equation}
+When $K_v = \C$, set
+$P_k(s) := (2\pi)^n L_{\C}(s + 1, \pi_v \otimes \chi_{0, k}) / L_{\C}(s, \pi_v \otimes \chi_{0, k})$
+for each $k \in \Z$ and let $f_{\pi_v}(k, z) := \ord_{s = -z} P_k(s) \in \Z_{\ge 0}$.
+When $K_v = \R$, let $\BC_{\C/\R}(\pi_v)$ be the local $\C/\R$ base change of $\pi_v$
+(characterized intrinsically on tempered inducing data and standard modules by the
+Shintani twisted character identity and extended to arbitrary irreducible admissible
+$\pi_v$ as the unique Langlands quotient of the base-changed standard module, with
+Langlands parameter $\varphi_{\pi_v}|_{W_{\C}}$) \cite{ArthurClozel1989}. Since
+$2$-dimensional summands $\sigma_{\mu, m}$ are invariant under $\otimes\operatorname{sgn}$,
+they cancel from $R_{\pi_v}(s) := L_{\R}(s, \pi_v) / L_{\R}(s, \pi_v \otimes \operatorname{sgn})$,
+and the shift-by-$2$ ratio $Q_{\pi_v}(s) := R_{\pi_v}(s + 2) / R_{\pi_v}(s)$ uses
+$\Gamma_{\R}(w + 2)/\Gamma_{\R}(w) = w/(2\pi)$ to extract the sign imbalance
+$\Delta(\mu) := a_\mu - b_\mu$ as a rational function.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  thinink/.style={black!65, line width=0.5pt, line cap=round},
+  font=\scriptsize
+]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.90\textwidth]{fig5_langlands_reciprocity.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.24, 1.03)
+      {Spectral sheets $\widehat{\Ycal}_{\C}^{\mathrm{spec}}$ and $\Box_{\mathrm{V}}$ inversion};
+    \node[font=\footnotesize\bfseries] at (0.78, 1.03)
+      {Ray-rigidified Picard tower and $\Gal(K^{\mathrm{ab}}/K)$};
+
+    \node[anchor=east, font=\tiny] at (0.032, 0.785) {$m = +2$};
+    \node[anchor=east, font=\tiny] at (0.032, 0.645) {$m = +1$};
+    \node[anchor=east, font=\tiny] at (0.032, 0.505) {$m = 0$};
+    \node[anchor=east, font=\tiny] at (0.032, 0.365) {$m = -1$};
+    \node[anchor=east, font=\tiny] at (0.032, 0.225) {$m = -2$};
+
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.375, 0.925)
+      {$\Box_{\mathrm{V}}$ apex $(m, \mu)$};
+    \draw[thinink, -{Straight Barb[length=3pt, width=3.2pt]}]
+      (0.345, 0.90) -- (0.303, 0.782);
+    \node[anchor=west, fill=white, inner sep=1pt, font=\tiny] at (0.445, 0.535)
+      {$c \colon (m, s) \leftrightarrow (-m, s)$};
+    \node[below, font=\tiny] at (0.222, 0.03)
+      {$\Phi_\alpha^* \colon (m, s) \mapsto (m, \alpha s)$};
+
+    \node[anchor=east, fill=white, inner sep=1pt, font=\tiny] at (0.676, 0.865)
+      {$\pi_0(\Pichat) = \Cl(K)$};
+    \node[anchor=east, fill=white, inner sep=1pt, font=\tiny] at (0.638, 0.655)
+      {$\pi_0(\Pichat_{\mathfrak{m}_1}) = \Cl_{\mathfrak{m}_1}(K)$};
+    \node[anchor=east, fill=white, inner sep=1pt, font=\tiny] at (0.598, 0.435)
+      {$\pi_0(\Pichat_{\mathfrak{m}_2}) = \Cl_{\mathfrak{m}_2}(K)$};
+    \node[anchor=east, font=\tiny] at (0.652, 0.178) {$-1$};
+    \node[anchor=west, font=\tiny] at (0.916, 0.178) {$+1$};
+    \node[below, font=\tiny] at (0.785, 0.03)
+      {$\varprojlim_{\mathfrak{m}} \pi_0(H^1(\Xcal_K^{\mathrm{cond}}, \mathbb{G}_{m, \mathfrak{m}})) \xrightarrow{\;\sim\;} \Gal(K^{\mathrm{ab}}/K)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the $\Z$-sheeted analytic spectral space $\widehat{\Ycal}_{\C}^{\mathrm{spec}}$
+of $\widetilde{\Mcal}_{r, \C}(B_1^{\C})$, carrying Frobenius scaling $\Phi_\alpha^*$,
+$\Gal(\C/\R)$-conjugation $c$, and the V-shaped pole ridges whose exact apices $(m, \mu)$
+are extracted by the discrete wave operator $\Box_{\mathrm{V}}$
+(Theorems~\ref{thm:arch-spec-weil} and~\ref{thm:arch-ll-reconstruction}). Right (preview
+of Subsection~\ref{subsec:rank1-cft}): the descending tower of ray-rigidified condensed
+Picard components $\pi_0(H^1(\Xcal_K^{\mathrm{cond}}, \mathbb{G}_{m, \mathfrak{m}})) = \Cl_{\mathfrak{m}}(K)$
+converging to $\Gal(K^{\mathrm{ab}}/K)$ together with real orientation signs $\pm 1$
+(Theorem~\ref{thm:rank1-cft}).}
+\label{fig:langlands-reciprocity}
+\end{figure}
+
+\begin{theorem}[Liquid Casselman--Wallach modules and exact archimedean parameter reconstruction]
+\label{thm:arch-ll-reconstruction}
+Let $K_v \in \{\R, \C\}$, $n \ge 1$, and $0 < r < 1$.
+\begin{enumerate}
+\item \emph{Nuclear liquid globalization and spherical Satake:} Every admissible
+finite-length representation $\pi_v$ of $\GL_n(K_v)$ defines a nuclear liquid
+$\GL_n(K_v)$-module $(\pi_v^\infty)^{\mathrm{cond}} \in \Liq_r(\C)$. The Harish-Chandra spherical transform induces a topological algebra
+isomorphism
+\[
+  \mathcal{F}_{\mathrm{sph}} \colon
+  \mathcal{H}_{\mathrm{sph}}(\GL_n(K_v)) \xrightarrow{\;\sim\;} \PW(\C^n)^{S_n},
+\]
+identifying unramified spherical characters on $\Herm_n^+(K_v)$ (Theorem~\ref{thm:arch-beauville-laszlo}(ii))
+with effective degree-$n$ divisors on the unramified sheet $\{0\} \times \C \subset \widehat{\Ycal}_{K_v}^{\mathrm{spec}}$
+(with trivial sign $\epsilon = 0$ when $K_v = \R$).
+\item \emph{Exact $\GL_n(\C)$ reconstruction via $\Box_{\mathrm{V}}$:} For every
+irreducible admissible representation $\pi_v$ of $\GL_n(\C)$, each $P_k(s)$ ($k \in \Z$)
+is a monic polynomial of degree $n$, and the discrete wave operator \eqref{eq:discrete-wave-op}
+reconstructs the complete Langlands divisor $D_{\varphi_{\pi_v}} \in \Div^+_n(\widehat{\Ycal}_{\C}^{\mathrm{spec}})$
+by the exact finite sum
+\begin{equation}
+\label{eq:box-v-inversion}
+  \operatorname{mult}_{(m, \mu)}\bigl(D_{\varphi_{\pi_v}}\bigr)
+  \;=\;
+  \sum_{j = 0}^{\infty} (\Box_{\mathrm{V}} f_{\pi_v})(-m,\, \mu - j)
+  \qquad \bigl((m, \mu) \in \Z \times \C\bigr).
+\end{equation}
+\item \emph{Exact $\GL_n(\R)$ reconstruction via base change and $\operatorname{sgn}$-twist ratio:}
+For every irreducible admissible representation $\pi_v$ of $\GL_n(\R)$, applying~(ii) to
+$\BC_{\C/\R}(\pi_v)$ recovers all $2$-dimensional summands $\sigma_{\mu, m}$ ($m > 0$)
+and the total multiplicity $d(\mu) = a_\mu + b_\mu$ of each $1$-dimensional exponent
+$\mu \in \C$. Moreover, $Q_{\pi_v}(s)$ is a rational
+function of $s$ whose divisor uniquely recovers the sign imbalance $\Delta(\mu) = a_\mu - b_\mu$
+(and hence both $a_\mu$ and $b_\mu$) by the exact finite sum
+\begin{equation}
+\label{eq:real-sign-inversion}
+  a_\mu - b_\mu
+  \;=\;
+  \sum_{j = 0}^{\infty} \ord_{s = -\mu + j}\!\left(\frac{R_{\pi_v}(s + 2)}{R_{\pi_v}(s)}\right)
+  \qquad (\mu \in \C).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), the Casselman--Wallach theorem \cite{Casselman1989,Wallach1992} supplies a
+canonical nuclear Fr\'echet globalization $\pi_v^\infty$, whose condensation is nuclear in
+$\Liq_r(\C)$ \cite{ClausenScholze2020}. Because $O(n)$ meets both connected components of $\GL_n(\R)$, the double-coset spaces
+factor as
+$O(n)\backslash \GL_n(\R)/O(n) \cong \R_{>0} \times (\operatorname{SO}(n)\backslash \operatorname{SL}_n(\R)/\operatorname{SO}(n))$
+and
+$U(n)\backslash \GL_n(\C)/U(n) \cong \R_{>0} \times (\operatorname{SU}(n)\backslash \operatorname{SL}_n(\C)/\operatorname{SU}(n))$;
+combining Gangolli's spherical Paley--Wiener theorem on the connected semisimple group
+$\operatorname{SL}_n(K_v)$ \cite{Gangolli1971} with the Euclidean Paley--Wiener theorem on
+the central factor $\R_{>0} \cong (\R, +)$ yields
+$\mathcal{F}_{\mathrm{sph}} \colon \mathcal{H}_{\mathrm{sph}}(\GL_n(K_v)) \xrightarrow{\sim} \PW(\C^n)^{S_n}$,
+identifying unramified spherical parameters $\lambda = (\lambda_1, \dots, \lambda_n) \in \C^n / S_n$
+with $\sum_{j=1}^n [(0, \lambda_j)] \in \Div^+_n(\{0\} \times \C)$.
+
+For~(ii), write $\varphi_{\pi_v} = \bigoplus_{j=1}^n \chi_{\mu_j, m_j}$ so that
+$L_{\C}(s, \pi_v \otimes \chi_{0, k}) = \prod_{j=1}^n \Gamma_{\C}(s + \mu_j + \frac{1}{2}|m_j + k|)$
+\cite{Knapp1994}. Using $\Gamma_{\C}(w + 1)/\Gamma_{\C}(w) = w / (2\pi)$, we obtain the
+monic degree-$n$ polynomial
+$P_k(s) = \prod_{j=1}^n (s + \mu_j + \frac{1}{2}|m_j + k|)$, whence
+$f_{\pi_v}(k, z) = \sum_{j=1}^n \mathbf{1}_{\mu_j, m_j}(k, z)$ where
+$\mathbf{1}_{\mu, m}(k, z) := 1$ if $z = \mu + \frac{1}{2}|m + k|$ and $0$ otherwise.
+Evaluating $\Box_{\mathrm{V}}$ on a single V-ridge $\mathbf{1}_{\mu, m}$ with
+$u := m + k$:
+\begin{itemize}
+\item if $u > 0$, then $|u - 1| = u - 1$ and $|u + 1| = u + 1$, so the two subtracted
+terms match $z = \mu + \frac{u}{2}$ and $z - 1 = \mu + \frac{u}{2}$ identically, giving
+$(\Box_{\mathrm{V}} \mathbf{1}_{\mu, m})(k, z) = 0$;
+\item if $u < 0$, then $|u - 1| = 1 - u$ and $|u + 1| = -u - 1$, again cancelling the two
+positive terms identically, giving $(\Box_{\mathrm{V}} \mathbf{1}_{\mu, m})(k, z) = 0$;
+\item if $u = 0$ (i.e.\ $k = -m$), then $|0| = 0$ and $|\pm 1| = 1$, giving
+$(\Box_{\mathrm{V}} \mathbf{1}_{\mu, m})(-m, z) = \delta_{z, \mu} + \delta_{z, \mu + 1} - 2\delta_{z, \mu + 1} = \delta_{z, \mu} - \delta_{z, \mu + 1}$.
+\end{itemize}
+By linearity over the $n$ summands, setting $c_m(z) := \operatorname{mult}_{(m, z)}(D_{\varphi_{\pi_v}})$
+yields $(\Box_{\mathrm{V}} f_{\pi_v})(-m, z) = c_m(z) - c_m(z - 1)$. Since $c_m$ has
+finite support, $c_m(\mu - N - 1) = 0$ for all sufficiently large $N$, so the finite
+telescoping sum $\sum_{j=0}^N (c_m(\mu - j) - c_m(\mu - j - 1))$ equals $c_m(\mu)$,
+proving \eqref{eq:box-v-inversion}.
+
+For~(iii), $\varphi_{\pi_v}|_{W_{\C}}$ determines all $2$-dimensional summands
+$\sigma_{\mu, m}$ ($m > 0$) and all total multiplicities $d(\mu) = a_\mu + b_\mu$ by
+Theorem~\ref{thm:arch-spec-weil}(iii) and part~(ii). Because
+$L_{\R}(s, \sigma_{\mu, m} \otimes \operatorname{sgn}) = L_{\R}(s, \sigma_{\mu, m})$
+\cite{Knapp1994}, every $2$-dimensional summand cancels in the ratio $R_{\pi_v}(s)$,
+leaving
+$R_{\pi_v}(s) = \prod_\nu \bigl(\Gamma_{\R}(s + \nu)/\Gamma_{\R}(s + \nu + 1)\bigr)^{\Delta(\nu)}$
+with $\Delta(\nu) := a_\nu - b_\nu$. Applying $\Gamma_{\R}(w + 2)/\Gamma_{\R}(w) = w / (2\pi)$
+cancels all factors of $2\pi$ and produces the rational function
+\begin{equation*}
+  Q_{\pi_v}(s) \;=\; \frac{R_{\pi_v}(s + 2)}{R_{\pi_v}(s)}
+  \;=\; \prod_{\nu} \left(\frac{s + \nu}{s + \nu + 1}\right)^{\Delta(\nu)},
+\end{equation*}
+whose order at $s = -\mu$ is $\ord_{s = -\mu} Q_{\pi_v}(s) = \Delta(\mu) - \Delta(\mu - 1)$.
+Replacing $\mu$ by $\mu - j$ gives
+$\ord_{s = -\mu + j} Q_{\pi_v}(s) = \Delta(\mu - j) - \Delta(\mu - j - 1)$; because
+$\Delta$ has finite support, summing over $j \ge 0$ telescopes to $\Delta(\mu) = a_\mu - b_\mu$,
+proving \eqref{eq:real-sign-inversion}.
+\end{proof}
+
+\subsection{Rank-\texorpdfstring{$1$}{1} global abelian Langlands via ray-rigidified condensed cohomology}
+\label{subsec:rank1-cft}
+
+We now turn to global reciprocity in rank $1$ over an arbitrary number field $K$
+(Figure~\ref{fig:langlands-reciprocity}, right). Let
+$M_K^{\R}$ and $M_K^{\C}$ denote the sets of real and complex places of $K$. A
+\emph{modulus} $\mathfrak{m} = \mathfrak{m}_0 \cdot \mathfrak{m}_\infty$ consists of a
+nonzero integral ideal $\mathfrak{m}_0 \subset \Ocal_K$ and a subset
+$\mathfrak{m}_\infty \subseteq M_K^{\R}$. Define the level-$\mathfrak{m}$ open compact
+subgroup $U_{\mathfrak{m}} = U_{\mathfrak{m}, f} \times U_{\mathfrak{m}, \infty} \subset \Ocal_{\A_K}^\times$
+(with finite-adelic factor $U_{\mathfrak{m}, f}$) by
+\begin{equation*}
+  U_{\mathfrak{m}}
+  \;:=\;
+  \prod_{\mathfrak{p} \mid \mathfrak{m}_0} \bigl(1 + \mathfrak{p}^{v_{\mathfrak{p}}(\mathfrak{m}_0)}\Ocal_{K, \mathfrak{p}}\bigr)
+  \;\times\;
+  \prod_{\mathfrak{p} \nmid \mathfrak{m}_0} \Ocal_{K, \mathfrak{p}}^\times
+  \;\times\;
+  \prod_{v \in \mathfrak{m}_\infty} \{+1\}
+  \;\times\;
+  \prod_{v \in M_K^{\R} \setminus \mathfrak{m}_\infty} \{\pm 1\}
+  \;\times\;
+  \prod_{v \in M_K^{\C}} S^1.
+\end{equation*}
+On the two-chart adelic cover of
+$\Xcal_K^{\mathrm{cond}} = \Spec(hK) \sqcup_{\Spec(h\A_K)} \Spec(\Ocal_{\A_K})$, let
+$\mathbb{G}_{m, \mathfrak{m}}$ denote the level-$\mathfrak{m}$ multiplicative diagram
+assigning $K^\times$ to $\Spec(hK)$, $\A_K^\times$ to $\Spec(h\A_K)$, and $U_{\mathfrak{m}}$
+to $\Spec(\Ocal_{\A_K})$; its first condensed Mayer--Vietoris cohomology (for the map
+$(a, u) \mapsto a u^{-1}$) is the \emph{ray-rigidified Arakelov Picard group}
+\begin{equation}
+\label{eq:ray-pic-def}
+  H^1\bigl(\Xcal_K^{\mathrm{cond}},\, \mathbb{G}_{m, \mathfrak{m}}\bigr)
+  \;:=\;
+  \operatorname{coker}\bigl(K^\times \oplus U_{\mathfrak{m}} \to \A_K^\times\bigr)
+  \;\cong\;
+  \Pichat_{\mathfrak{m}}\bigl(\overline{\Spec\Ocal_K}\bigr)
+  \;:=\;
+  K^\times \backslash \A_K^\times / U_{\mathfrak{m}}
+  \;\in\; \Cond(\mathrm{Ab}),
+\end{equation}
+where $\overline{U_{\mathfrak{m}}}$ denotes the image of $U_{\mathfrak{m}}$ in
+$C_K = K^\times \backslash \A_K^\times$; properness of
+$C_K \twoheadrightarrow C_K / \overline{U_{\mathfrak{m}}}$ (with compact fibers)
+identifies the condensed cokernel with the condensation of the locally compact quotient
+$K^\times \backslash \A_K^\times / U_{\mathfrak{m}}$, parametrizing condensed Arakelov
+line bundles trivialized modulo $\mathfrak{m}_0$ and oriented at each real place
+$v \in \mathfrak{m}_\infty$. Split
+$\Pichat_{\mathfrak{m}} = \R_{>0} \times \Pichat_{\mathfrak{m}}^0$ (where
+$\Pichat_{\mathfrak{m}}^0 := C_K^1 / \overline{U_{\mathfrak{m}}}$ is a compact Lie group,
+$C_K := K^\times \backslash \A_K^\times$, $C_K^1 := \{x \in C_K : |x|_{\A_K} = 1\}$, and
+$t_{\mathrm{cent}} \in \A_K^\times$ denotes the $n = 1$ uniform archimedean scaling
+$t^{1/[K:\Q]}$ at all $v \mid \infty$), and let $\Cl_{\mathfrak{m}}(K)$ denote the ray
+class group of modulus $\mathfrak{m}$. Throughout, we use the arithmetic normalization of
+global Artin reciprocity $\mathrm{rec}_K \colon \pi_0(C_K) \xrightarrow{\sim} \Gal(K^{\mathrm{ab}}/K)$
+\cite{ArtinTate1968}, sending an unramified uniformizer $\varpi_{\mathfrak{p}}$ (with
+norm-$1$ decomposition $\varpi_{\mathfrak{p}} = (N\mathfrak{p})^{-1}_{\mathrm{cent}}\varpi_{\mathfrak{p}}^1$,
+$\varpi_{\mathfrak{p}}^1 \in C_K^1$) to the arithmetic Frobenius $\mathrm{Frob}_{\mathfrak{p}}$
+and $-1_v$ to complex conjugation $c_v$ at $v \in M_K^{\R}$.
+
+For $K = \Q$, identifying $\Q/\Z \cong \mu_\infty(\C)$ via $\gamma \mapsto e^{2\pi i\gamma}$
+parametrizes all roots of unity, under which $m$-th power Frobenius acts by
+$\gamma \mapsto m\gamma$ and $\Gal(\Q^{\mathrm{ab}}/\Q) \cong \widehat{\Z}^\times$ acts
+by $u \cdot \gamma$ (the Bost--Connes cyclotomic action \cite{BostConnes1995}). Form the \emph{cyclotomic Borger monoid}
+$M_{\Q}^{\mathrm{cyc}} := (\N^\times \times (\Q/\Z))_+ \wedge B_1^{\R}$ with
+coordinatewise multiplication
+$(n_1, \gamma_1, x_1) \cdot (n_2, \gamma_2, x_2) = (n_1 n_2, \gamma_1 + \gamma_2, x_1 x_2)$
+and level-$N$ submonoid $M_{\Q, N}^{\mathrm{cyc}}$ where $\gamma \in \frac{1}{N}\Z/\Z$.
+On $\widetilde{\Mcal}_{r, \C}(M_{\Q}^{\mathrm{cyc}})$, define by continuous $\C$-linear
+extension the Borger Frobenius endomorphisms $\Psi_m$ ($m \in \N_{>0}$), the
+archimedean scaling automorphisms $\Phi_\alpha$ ($\alpha \in \R_{>0}$), and the
+$\widehat{\Z}^\times$-automorphisms $\sigma_u$ ($u \in \widehat{\Z}^\times$) as
+endomorphisms of $\widetilde{\Mcal}_{r, \C}(M_{\Q}^{\mathrm{cyc}})$ by
+\[
+  \Psi_m(\delta_{(n, \gamma, x)}) := \delta_{(n^m, m\gamma, \phi_m(x))},
+  \qquad
+  \Phi_\alpha(\delta_{(n, \gamma, x)}) := \delta_{(n, \gamma, \phi_\alpha(x))},
+  \qquad
+  \sigma_u(\delta_{(n, \gamma, x)}) := \delta_{(n, u\gamma, x)}.
+\]
+
+For an arbitrary number field $K$, a modulus $\mathfrak{m}$, and a nontrivial finite-order
+character $\chi \colon \pi_0(\Pichat_{\mathfrak{m}}) \to S^1$, pull $\chi$ back to $C_K$
+via $C_K \twoheadrightarrow \Pichat_{\mathfrak{m}} \twoheadrightarrow \pi_0(\Pichat_{\mathfrak{m}})$,
+with corresponding $1$-dimensional Galois representation
+$\rho_\chi := \chi \circ \mathrm{rec}_K^{-1} \colon \Gal(K^{\mathrm{ab}}/K) \to S^1$ and
+completed Hecke--Artin $L$-function $\Lambda(s, \chi) = \Lambda(s, \rho_\chi)$.
+
+Letting $(L_a g)(x) := g(a^{-1} x)$ denote the left regular translation action of
+$a \in \A_K^\times$, define the $\chi$-isotypic Fr\'echet space
+$\mathcal{F}_{\Omega_\delta}(\Pichat_{\mathfrak{m}})[\chi]$ to consist of smooth functions
+$g \in C^\infty(\Pichat_{\mathfrak{m}})$ satisfying $g(z^{-1}x) = \chi(z)g(x)$ for all
+$z \in \Pichat_{\mathfrak{m}}^0$ whose restriction $t \mapsto g(t_{\mathrm{cent}})$ belongs
+to $\mathcal{F}_{\Omega_\delta}(\R_{>0})$ (identifying
+$\mathcal{F}_{\Omega_\delta}(\Pichat_{\mathfrak{m}})[\chi] \cong \mathcal{F}_{\Omega_\delta}(\R_{>0})$).
+Define the $\chi$-isotypic Tate summation map
+$\Sigma_\chi \colon \Sch(\A_K) \to \mathcal{F}_{\Omega_\delta}(\Pichat_{\mathfrak{m}})[\chi]$ by
+\begin{equation}
+\label{eq:tate-chi-sum}
+  (\Sigma_\chi f)(x)
+  \;:=\;
+  \int_{C_K^1} \biggl(\sum_{q \in K^\times} f(q\,x\,x_1)\biggr)\,\chi(x_1)\,d^\times x_1
+  \qquad (x \in \Pichat_{\mathfrak{m}}),
+\end{equation}
+which is well-defined on $\Pichat_{\mathfrak{m}}$ because $\chi|_{U_{\mathfrak{m}}} \equiv 1$,
+and set
+$H^1_{\mathrm{scal}}(\Pichat_{\mathfrak{m}})[\chi] := \mathcal{F}_{\Omega_\delta}(\Pichat_{\mathfrak{m}})[\chi] / \overline{\im(\Sigma_\chi)}$.
+
+\begin{theorem}[Rank-$1$ global abelian Langlands on $\Xcal_K^{\mathrm{cond}}$ and $M_{\Q}^{\mathrm{cyc}}$]
+\label{thm:rank1-cft}
+Let $K$ be a number field, $0 < r < 1$, and $\delta > 0$.
+\begin{enumerate}
+\item \emph{Ray class groups and global Artin reciprocity:} For every modulus
+$\mathfrak{m} = \mathfrak{m}_0 \cdot \mathfrak{m}_\infty$, the group of connected
+components of $H^1(\Xcal_K^{\mathrm{cond}}, \mathbb{G}_{m, \mathfrak{m}})$ equals the ray
+class group $\Cl_{\mathfrak{m}}(K)$. Passing to the inverse limit over all moduli
+$\mathfrak{m}$ in $\Cond(\mathrm{Ab})$ yields canonical isomorphisms of profinite groups
+\begin{equation}
+\label{eq:cft-limit}
+  \varprojlim_{\mathfrak{m}} \pi_0\!\Bigl(H^1\bigl(\Xcal_K^{\mathrm{cond}},\, \mathbb{G}_{m, \mathfrak{m}}\bigr)\Bigr)
+  \;\xrightarrow{\;\sim\;}\;
+  \pi_0(C_K)
+  \;\xrightarrow[\mathrm{rec}_K]{\;\sim\;}\;
+  \Gal(K^{\mathrm{ab}}/K).
+\end{equation}
+\item \emph{Cyclotomic Borger--Artin intertwining over $\Q$:} On
+$\widetilde{\Mcal}_{r, \C}(M_{\Q}^{\mathrm{cyc}})$, each $\Psi_m$ ($m \in \N_{>0}$) is a
+contractive continuous $\C$-algebra endomorphism, each $\sigma_u$
+($u \in \widehat{\Z}^\times \cong \varprojlim_N \pi_0(H^1(\Xcal_{\Q}^{\mathrm{cond}}, \mathbb{G}_{m, N\infty}))$)
+is an isometric $\C$-algebra automorphism commuting with every $\Psi_m$ and $\Phi_\alpha$,
+and for every prime $p \nmid N$ the restriction of $\Psi_p$ to the cyclotomic subalgebra
+spanned by $\{\delta_{(1, \gamma, 1)} : \gamma \in \frac{1}{N}\Z/\Z\}$ inside
+$\widetilde{\Mcal}_{r, \C}(M_{\Q, N}^{\mathrm{cyc}})$ coincides with the Artin
+automorphism $\sigma_{[p]_N}$, while $\sigma_{-1}$ acts by complex conjugation
+$\gamma \mapsto -\gamma$.
+\item \emph{Hecke--Artin scaling cohomology for nontrivial $\chi$:} For every nontrivial
+finite-order character $\chi \colon \pi_0(\Pichat_{\mathfrak{m}}) \to S^1$,
+$H^1_{\mathrm{scal}}(\Pichat_{\mathfrak{m}})[\chi]$ is a nuclear condensed $\C$-vector
+space in $\Liq_r(\C)$ whose $\Theta$-spectrum is the zero set of the Artin $L$-function
+$\Lambda(s, \rho_\chi) = \Lambda(s, \chi)$. For every unramified prime
+$\mathfrak{p} \nmid \mathfrak{m}_0$ with uniformizer
+$\varpi_{\mathfrak{p}} = (N\mathfrak{p})^{-1}_{\mathrm{cent}} \varpi_{\mathfrak{p}}^1$,
+left translation $L_{\varpi_{\mathfrak{p}}}$ descends to
+$H^1_{\mathrm{scal}}(\Pichat_{\mathfrak{m}})[\chi]$ and acts by
+$\rho_\chi(\mathrm{Frob}_{\mathfrak{p}})\,(N\mathfrak{p})^{-\Theta}$, while at every
+real place $v \in \mathfrak{m}_\infty$, sign reversal $L_{-1_v}$ acts by $\rho_\chi(c_v)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $\A_{K, \infty}^{\times, +} := \prod_{v \in M_K^{\R}} \R_{>0} \times \prod_{v \in M_K^{\C}} \C^\times$
+be the identity component of $\A_{K, \infty}^\times$. Its image in
+$\Pichat_{\mathfrak{m}} = K^\times \backslash \A_K^\times / U_{\mathfrak{m}}$ is
+connected, and because
+$\A_{K, \infty}^{\times, +} \cdot U_{\mathfrak{m}} = U_{\mathfrak{m}, f} \times \prod_{v \in \mathfrak{m}_\infty} \R_{>0} \times \prod_{v \in M_K^{\R} \setminus \mathfrak{m}_\infty} \R^\times \times \prod_{v \in M_K^{\C}} \C^\times$
+is open in $\A_K^\times$, that image is both connected and open, hence equals the exact
+identity component $\Pichat_{\mathfrak{m}}^\circ$. Consequently
+$\pi_0(\Pichat_{\mathfrak{m}}) = \A_K^\times / (K^\times \cdot \A_{K, \infty}^{\times, +} \cdot U_{\mathfrak{m}}) = \Cl_{\mathfrak{m}}(K)$.
+Every open finite-index subgroup of $C_K = \R_{>0} \times C_K^1$ contains the connected
+image $(K^\times \cdot \A_{K, \infty}^{\times, +})/K^\times$ in $C_K$ and an open
+neighborhood of $1$ in $\A_{K, f}^\times$, hence contains
+$(K^\times \cdot \A_{K, \infty}^{\times, +} \cdot U_{\mathfrak{m}})/K^\times$ for some
+modulus $\mathfrak{m}$. Because $\R_{>0}$ is connected and $C_K^1$ is compact Hausdorff,
+$C_K^\circ = \R_{>0} \times (C_K^1)^\circ$ is the intersection of all open finite-index
+subgroups of $C_K$ (holding identically even when $C_K^\circ$ contains a nontrivial
+solenoid for fields with infinite unit group), yielding
+$\varprojlim_{\mathfrak{m}} \pi_0(\Pichat_{\mathfrak{m}}) \xrightarrow{\sim} C_K / C_K^\circ = \pi_0(C_K)$;
+global Artin reciprocity \cite{ArtinTate1968} supplies
+$\mathrm{rec}_K \colon \pi_0(C_K) \xrightarrow{\sim} \Gal(K^{\mathrm{ab}}/K)$.
+
+For~(ii), $(n, \gamma, x) \mapsto (n^m, m\gamma, \phi_m(x))$ is a monoid endomorphism of
+$M_{\Q}^{\mathrm{cyc}}$; although $\gamma \mapsto m\gamma$ is $m$-to-$1$ on $\Q/\Z$, the
+$r$-triangle inequality $|a + b|^r \le |a|^r + |b|^r$ ($0 < r \le 1$) gives
+$\|\Psi_m(\mu)\|_r^r \le \|\mu\|_r^r$, making $\Psi_m$ a contractive continuous
+$\C$-algebra endomorphism. Each $u \in \widehat{\Z}^\times$ acts bijectively on $\Q/\Z$,
+so $\sigma_u$ is an isometric $\C$-algebra automorphism; commutativity
+$u(m\gamma) = m(u\gamma)$ and action on disjoint factors give
+$\sigma_u \circ \Psi_m = \Psi_m \circ \sigma_u$ and
+$\sigma_u \circ \Phi_\alpha = \Phi_\alpha \circ \sigma_u$. On the subalgebra spanned by
+$\{\delta_{(1, \gamma, 1)} : \gamma \in \frac{1}{N}\Z/\Z\}$, multiplication by $p$
+($p \nmid N$) coincides identically with the unit $[p]_N \in (\Z/N\Z)^\times$.
+
+For~(iii), because $\chi|_{C_K^1}$ is nontrivial, $\int_{C_K^1} \chi(x_1)\,d^\times x_1 = 0$,
+so Poisson summation on $\A_K$ annihilates the boundary terms at $0$ and yields
+$(\Sigma_\chi f)(t_{\mathrm{cent}}) = t^{-1}(\Sigma_{\overline{\chi}}\widehat{f})((t^{-1})_{\mathrm{cent}})$
+for every $f \in \Sch(\A_K)$. Unfolding the Mellin transform gives Tate's entire zeta
+integral $\Mellin(\Sigma_\chi f)(s) = Z(f, \chi, s)$ \cite{Tate1950}, whose rapid
+vertical decay implies $\Sigma_\chi f \in \mathcal{F}_{\Omega_\delta}(\Pichat_{\mathfrak{m}})[\chi]$
+and whose finite linear combinations generate $\Lambda(s, \chi) = \Lambda(s, \rho_\chi)$
+identically. Repeating the order-$1$ Gaussian-damping argument of
+Theorem~\ref{thm:gln-scaling-coh}(ii) identifies
+$\overline{\Mellin(\im(\Sigma_\chi))} = I_{\Lambda(\cdot, \chi)}$, proving that
+$H^1_{\mathrm{scal}}(\Pichat_{\mathfrak{m}})[\chi]$ is nuclear in $\Liq_r(\C)$ with
+$\Theta$-spectrum the zero set of $\Lambda(s, \rho_\chi)$. Finally, $L_a$ preserves
+$\im(\Sigma_\chi)$ via $L_a(\Sigma_\chi f) = \Sigma_\chi(L_a^{\A_K} f)$ (where
+$(L_a^{\A_K} f)(y) := f(a^{-1}y)$) and therefore descends continuously to
+$H^1_{\mathrm{scal}}(\Pichat_{\mathfrak{m}})[\chi]$. For any $g$ in the $\chi$-isotypic
+space and any $\varpi_{\mathfrak{p}} = (N\mathfrak{p})^{-1}_{\mathrm{cent}}\varpi_{\mathfrak{p}}^1$
+($\mathfrak{p} \nmid \mathfrak{m}_0$), left translation obeys
+$(L_{\varpi_{\mathfrak{p}}} g)(t_{\mathrm{cent}}) = \chi(\varpi_{\mathfrak{p}}^1)\,g(((N\mathfrak{p}) t)_{\mathrm{cent}})$,
+whose Mellin transform is
+$\chi(\varpi_{\mathfrak{p}}^1)(N\mathfrak{p})^{-s}\Mellin(g)(s) = \chi(\varpi_{\mathfrak{p}})(N\mathfrak{p})^{-s}\Mellin(g)(s) = \rho_\chi(\mathrm{Frob}_{\mathfrak{p}})(N\mathfrak{p})^{-s}\Mellin(g)(s)$;
+similarly, $-1_v \in C_K^1$ ($v \in \mathfrak{m}_\infty$) acts by
+$L_{-1_v} = \chi(-1_v) = \rho_\chi(c_v)$.
+\end{proof}
+
+\section{Cyclic Homology, Local Determinants, and the Twistor Geometrization Bridge}
+\label{sec:twistor-geometrization}
+
+We conclude by connecting our archimedean liquid tilt construction to two further
+geometric structures: (i) the homological origin of local Euler and Gamma factors from the
+quotient annulus $A_q$ and $S(K_v)$-isotypic Taylor jets at $0 \in B_1^{K_v}$ (explaining
+geometrically why the $|m|/2$ V-ridge of Section~\ref{subsec:arch-fargues-scholze} arises
+and why bare periodic cyclic homology of the tilt monoid collapses), and (ii) the
+Cayley--twistor embedding of $\Ycal_\infty$ into the twistor projective line
+$\widetilde{\mathbb{P}}^1_{\R}$ \cite{Simpson1997,BenZviChenHelmNadler2023,FarguesFontaine2018},
+yielding the explicit $\GL_2(\R) \leftrightarrow \mathbb{H}^\times$ minuscule Hecke
+correspondence in $\Liq_r(\C)$ and a complete categorical equivalence for $\GL_1(K_v)$.
+
+\subsection{Periodic cyclic collapse on the tilt monoid and unified local determinants}
+\label{subsec:hp-nogo-jet-det}
+
+Consider the discrete multiplicative monoid
+$B_1^{K_v} \setminus \{0\} \cong \R_{\ge 0} \times S(K_v)$ (under $x = u_{\mathrm{unit}} e^{-u}$),
+its monoid algebra $\C[B_1^{K_v}\setminus\{0\}] = \C[\R_{\ge 0}] \otimes_{\C} \C[S(K_v)]$,
+and for each total sum $u \ge 0$ the connected component $B^{\mathrm{cyc}}(\R_{\ge 0}^{\mathrm{disc}})_u$
+of the cyclic bar complex of $\R_{\ge 0}^{\mathrm{disc}}$ \cite{Loday1998}.
+For any $q > 1$, let $\Ocal_{\mathrm{alg}}(A_q) := \C[w_q, w_q^{-1}]$ denote the Laurent
+polynomial ring on the quotient annulus $A_q = \Ycal_\infty / q^{\Z}$ generated by
+$w_q(s) := \exp\bigl(\frac{2\pi i}{\log q}\log s\bigr)$ (Proposition~\ref{prop:laplace-annulus}(ii)),
+equipped with the infinitesimal Frobenius generator
+$\Theta_\Phi := \left.\frac{d}{d\alpha}\right|_{\alpha=1}\Phi_\alpha^* = s\frac{d}{ds}$
+(matching the $2$-periodic $\TP_{2*}(\F_q) \otimes_{W(\F_q)} \C$ spectrum of
+\cite{Hesselholt2018}).
+At the $\phi_\alpha$-fixed origin $0 \in B_1^{K_v}$, the infinitesimal generator of
+normalized radial contraction $\|x\|_v \mapsto e^{-u}\|x\|_v$ is
+$\Theta_{K_v} = -\frac{1}{n_v} E_{K_v}$ (giving $-\frac{1}{2}(z\partial_z + \bar{z}\partial_{\bar{z}})$
+for $K_v = \C$ and $-x\frac{d}{dx}$ for $K_v = \R$); define the $S(K_v)$-isotypic
+polynomial Taylor jet spaces:
+\begin{itemize}
+\item for $K_v = \C$ and $m \in \Z$,
+$\mathcal{J}_0(B_1^{\C})^{(m)} := \C[z, \bar{z}]^{(m)} := \operatorname{span}_{\C}\{z^a \bar{z}^b : a, b \in \Z_{\ge 0},\; a - b = m\}$
+with generator $\Theta_{\C} := -\frac{1}{2}(z\partial_z + \bar{z}\partial_{\bar{z}})$;
+\item for $K_v = \R$ and $\epsilon \in \{0, 1\}$,
+$\mathcal{J}_0(B_1^{\R})^{(\epsilon)} := \C[x]^{(\epsilon)} := x^\epsilon \C[x^2]$ with
+$\Theta_{\R} := -x\frac{d}{dx}$;
+\item for $K_v = \R$ and $m \in \Z_{>0}$, the $c$-invariant harmonic jet space on the
+quadratic cover $B_1^{\C}$ (matching the free $c$-orbits of Theorem~\ref{thm:arch-spec-weil}(iii)),
+$\mathcal{H}_{\R}^{(m)} := (\C[z, \bar{z}]^{(+m)} \oplus \C[z, \bar{z}]^{(-m)})^c$
+(spanned by $\{(z^m + \bar{z}^m)|z|^{2b} : b \in \Z_{\ge 0}\}$) with generator $\Theta_{\C}$.
+\end{itemize}
+For any semisimple $n$-dimensional parameter $\varphi \colon W_{K_v} \to \GL_n(\C)$
+decomposed as in Theorem~\ref{thm:arch-spec-weil}(iii) with $n_1$ one-dimensional
+$W_{\R}$-summands $\chi_{\mu_j, \epsilon_j}$ and $n_2$ complex or two-dimensional
+$W_{\R}$-summands ($\chi_{\mu_j, m_j}$ or $\sigma_{\mu_j, m_j}$, so $n_1 = 0, n_2 = n$
+for $K_v = \C$ and $n_1 + 2n_2 = n$ for $K_v = \R$), let
+$(\mathcal{J}_0(B_1^{K_v}; \varphi),\, \Theta_\varphi)$ denote the corresponding direct
+sum of $\mu_j$-shifted jet modules (with operator $\Theta_{\R} - \mu_j$ on each
+$\mathcal{J}_0(B_1^{\R})^{(\epsilon_j)}$ and $\Theta_{\C} - \mu_j$ on each
+$\mathcal{J}_0(B_1^{\C})^{(m_j)}$ and $\mathcal{H}_{\R}^{(m_j)}$). For a diagonalizable
+operator $T$ with spectral zeta function $\zeta_T(w) := \sum_\lambda \lambda^{-w}$
+admitting analytic continuation across $w = 0$, write
+$\det_\infty(T) := \exp(-\zeta_T'(0))$ for Deninger's zeta-regularized determinant
+\cite{Deninger1992} (using the $(2\pi)^{-1}$ scaling matching Lerch's $\frac{1}{2}\log(2\pi)$
+constant in $\zeta_H'(0, a)$).
+
+\begin{theorem}[Periodic cyclic collapse on $B_1^{K_v}\setminus\{0\}$ and unified local determinants]
+\label{thm:hp-nogo-jet-det}
+Let $K_v \in \{\R, \C\}$ and $q > 1$.
+\begin{enumerate}
+\item \emph{Periodic cyclic collapse onto $S(K_v)$:} In the Hochschild homology
+decomposition
+$\HH_*(\C[B_1^{K_v}\setminus\{0\}]) \cong \bigoplus_{u \ge 0} H_*(B^{\mathrm{cyc}}(\R_{\ge 0}^{\mathrm{disc}})_u; \C) \otimes \HH_*(\C[S(K_v)])$,
+the Connes $B$-complex $(H_*(B^{\mathrm{cyc}}(\R_{\ge 0}^{\mathrm{disc}})_u; \C) \otimes \HH_*(\C[S(K_v)]),\, B)$
+is exact for every interior radius $u > 0$. Consequently, periodic cyclic homology of the
+entire tilt monoid algebra collapses unconditionally onto the unit sphere $u = 0$:
+\begin{equation}
+\label{eq:hp-collapse}
+  \HP_*\bigl(\C[B_1^{K_v} \setminus \{0\}]\bigr)
+  \;\cong\;
+  \HP_*\bigl(\C[S(K_v)]\bigr),
+\end{equation}
+on which every archimedean Frobenius $\phi_\alpha$ ($\alpha \in \R_{>0}$) acts trivially.
+\item \emph{Two-sided finite-prime Euler factor on $A_q$:} On $\Ocal_{\mathrm{alg}}(A_q) = \C[w_q, w_q^{-1}]$,
+Frobenius pullback satisfies $\Phi_\alpha^*(w_q^n) = \alpha^{\frac{2\pi i n}{\log q}} w_q^n$
+($n \in \Z$), so $\Theta_\Phi$ has exact two-sided spectrum $\{\frac{2\pi i n}{\log q} : n \in \Z\}$,
+and for every $\operatorname{Re}(s) > 0$,
+\begin{equation}
+\label{eq:annulus-euler-det}
+  \det\nolimits_\infty\!\left(\frac{s - \Theta_\Phi}{2\pi} \;\middle|\; \Ocal_{\mathrm{alg}}(A_q)\right)^{\!-1}
+  \;=\; \bigl(1 - q^{-s}\bigr)^{-1}.
+\end{equation}
+\item \emph{One-sided archimedean $L$-factors and geometric origin of the $|m|/2$ V-ridge:}
+Every monomial $z^a \bar{z}^b \in \mathcal{J}_0(B_1^{\C})^{(m)}$ ($a, b \in \Z_{\ge 0}$,
+$a - b = m$) obeys $a + b = |m| + 2\min(a, b)$, so $\Theta_{\C}$ has exact one-sided
+spectrum $\{-(b + \frac{|m|}{2}) : b \in \Z_{\ge 0}\}$ (realizing the V-shaped $|m|/2$
+shift of Theorem~\ref{thm:arch-ll-reconstruction}(ii) as half the minimum total jet
+degree). For every semisimple $n$-dimensional parameter $\varphi \colon W_{K_v} \to \GL_n(\C)$
+and all $s \in \C$ avoiding the poles of $L_v(s, \varphi)$,
+\begin{equation}
+\label{eq:arch-jet-det}
+  \det\nolimits_\infty\!\left(\frac{s - \Theta_\varphi}{2\pi}
+    \;\middle|\; \mathcal{J}_0(B_1^{K_v}; \varphi)\right)^{\!-1}
+  \;=\;
+  2^{-\frac{n_1}{2} - n_2}\,L_v(s, \varphi).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), because $u_0 + \cdots + u_k = 0$ in $\R_{\ge 0}$ forces $u_0 = \cdots = u_k = 0$,
+the mixed complex $(C_*(\C[B_1^{K_v}\setminus\{0\}]), b, B)$ splits as
+$\mathcal{C}_{u=0} \oplus \mathcal{C}_{>0}$, where $\mathcal{C}_{u=0} = C_*(\C[S(K_v)])$
+and $\mathcal{C}_{>0} := \bigoplus_{u > 0} C_*(\C[B_1^{K_v}\setminus\{0\}])_u$
+\cite{Loday1998}. Since $\HP_*$ commutes with finite direct sums,
+$\HP_*(\C[B_1^{K_v}\setminus\{0\}]) \cong \HP_*(\C[S(K_v)]) \oplus \HP_*(\mathcal{C}_{>0})$.
+By the Eilenberg--Zilber theorem for mixed complexes \cite[Lemma~4.3.9]{Loday1998} and
+\cite[Theorem~7.2.1]{Hokoridani2026Unified}, for every $u > 0$ we have
+$H_*(B^{\mathrm{cyc}}(\R_{\ge 0}^{\mathrm{disc}})_u; \C) \cong \Lambda^*_{\C}(\R \otimes_{\Q} \C)$
+with $B_1 = u \wedge (-)$ and total Connes differential $B_1 \otimes 1 + 1 \otimes B_2$
+on the tensor product; choosing any $\Q$-linear functional $\ell \colon \R \to \Q$
+with $\ell(u) = 1$, interior multiplication $\iota_\ell$ satisfies
+$B_1 \iota_\ell + \iota_\ell B_1 = \mathrm{id}$, and $H := \iota_\ell \otimes 1$ obeys
+$(B_1 \otimes 1 + 1 \otimes B_2)H + H(B_1 \otimes 1 + 1 \otimes B_2) = \mathrm{id}$ (by
+the Koszul sign $(-1)^{(-1)(+1)} = -1$). Because homology commutes with direct sums, the
+$E^2$-page $E^2(\mathcal{C}_{>0}) = \bigoplus_{u > 0} H_*(\HH_*(\cdot)_u, B)$ vanishes
+identically. We deduce $\HP_n(\mathcal{C}_{>0}) = 0$ directly without any vertical
+boundedness hypothesis: in
+$\operatorname{Tot}^{\prod}_n(\mathcal{C}_{>0}) = \prod_{k \equiv n,\, k \ge 0} (\mathcal{C}_{>0})_k$
+(with total differential $(Dx)_m = b x_{m+1} + B x_{m-1}$, $x_{-1} := 0$), let
+$x = (x_k)$ be a $D$-cycle ($b x_{m+1} + B x_{m-1} = 0$) and let $k_0 \in \{0, 1\}$ satisfy
+$k_0 \equiv n \pmod 2$. At $k = k_0$, we have $b x_{k_0} = 0$ and
+$B x_{k_0} = -b x_{k_0+2}$, so $E^2 = 0$ yields $y_{k_0-1} \in (\mathcal{C}_{>0})_{k_0-1}$
+($y_{-1} := 0$, $b y_0 = 0$) and a tentative $y_{k_0+1}^{(0)}$ with
+$b y_{k_0+1}^{(0)} + B y_{k_0-1} = x_{k_0}$. Inductively, given finalized $y_m$ for
+$m \le k - 3$ and tentative $y_{k-1}^{(0)}$ solving all degrees $\le k - 2$, set
+\[
+  x'_k \;:=\; x_k - B y_{k-1}^{(0)},
+  \qquad
+  b x'_k \;=\; B\bigl(b y_{k-1}^{(0)} - x_{k-2}\bigr) \;=\; -B^2 y_{k-3} \;=\; 0,
+\]
+using $bB + Bb = 0$ and $B^2 = 0$, while $B x'_k = B x_k = -b x_{k+2} \in \im(b)$.
+Vanishing of $E^2$ therefore produces a $b$-cycle $w_{k-1}$ ($b w_{k-1} = 0$) and
+$y_{k+1}^{(0)}$ with $x'_k = B w_{k-1} + b y_{k+1}^{(0)}$; finalizing
+$y_{k-1} := y_{k-1}^{(0)} + w_{k-1}$ preserves degree $k - 2$, solves degree $k$, and
+never alters $y_{\le k-3}$, constructing $y \in \operatorname{Tot}^{\prod}_{n+1}(\mathcal{C}_{>0})$
+with $Dy = x$. This proves \eqref{eq:hp-collapse}, and $\phi_\alpha|_{S(K_v)} = \mathrm{id}$
+gives the triviality of the Frobenius action.
+
+For~(ii), direct evaluation gives
+$w_q(\alpha s)^n = \exp\bigl(\frac{2\pi i n}{\log q}(\log\alpha + \log s)\bigr) = \alpha^{\frac{2\pi i n}{\log q}} w_q(s)^n$,
+whence $\Theta_\Phi(w_q^n) = \frac{2\pi i n}{\log q} w_q^n$. Setting
+$\tau_q := \frac{s\log q}{2\pi}$ ($\operatorname{Re}(\tau_q) > 0$), the spectral zeta
+function $\zeta_{\mathrm{ann}}(w; s) := \sum_{n \in \Z} \bigl(\frac{s}{2\pi} - \frac{i n}{\log q}\bigr)^{-w}$
+(principal branch $|\arg| < \frac{\pi}{2}$) splits into $n \ge 0$ and $n \le 0$ minus the
+double-counted $n = 0$ term as
+\begin{equation*}
+  \zeta_{\mathrm{ann}}(w; s)
+  \;=\;
+  (\log q)^w \Bigl[ -\tau_q^{-w} + e^{i\frac{\pi}{2} w}\zeta_H(w, i\tau_q)
+    + e^{-i\frac{\pi}{2} w}\zeta_H(w, -i\tau_q) \Bigr],
+\end{equation*}
+where $\zeta_H(w, a) := \sum_{k=0}^\infty (k + a)^{-w}$ is the Hurwitz zeta function.
+By Lerch's identities $\zeta_H(0, a) = \frac{1}{2} - a$ and
+$\zeta_H'(0, a) = \log\Gamma(a) - \frac{1}{2}\log(2\pi)$, the bracket vanishes at $w = 0$
+(so that the $\log\log q$ term vanishes), and differentiating at $w = 0$ together with
+$\Gamma(i\tau_q)\Gamma(-i\tau_q) = \frac{\pi}{\tau_q\sinh(\pi\tau_q)}$ gives
+\begin{equation*}
+  \zeta_{\mathrm{ann}}'(0; s)
+  \;=\;
+  \log\tau_q + \pi\tau_q + \log\!\left(\frac{\pi}{\tau_q\sinh(\pi\tau_q)}\right) - \log(2\pi)
+  \;=\;
+  -\log\!\bigl(1 - e^{-2\pi\tau_q}\bigr)
+  \;=\;
+  -\log\!\bigl(1 - q^{-s}\bigr),
+\end{equation*}
+proving \eqref{eq:annulus-euler-det}.
+
+For~(iii), if $a \le b$ then $m = a - b \le 0$, $\min(a, b) = a$, and
+$|m| + 2a = (b - a) + 2a = a + b$; the case $b < a$ is symmetric. Hence $b' := \min(a, b)$
+runs bijectively over $\Z_{\ge 0}$ on $\mathcal{J}_0(B_1^{\C})^{(m)}$ with
+$\Theta_{\C}$-eigenvalues $-(b' + \frac{|m|}{2})$. For $\operatorname{Re}(s) \gg 0$ and
+$a_0 := s + \mu + \frac{|m|}{2}$, the spectral zeta function
+$\sum_{b'=0}^\infty \bigl(\frac{a_0 + b'}{2\pi}\bigr)^{-w} = (2\pi)^w \zeta_H(w, a_0)$
+has derivative at $w = 0$ equal to
+$\log(2\pi)(\frac{1}{2} - a_0) + \log\Gamma(a_0) - \frac{1}{2}\log(2\pi) = \log\bigl((2\pi)^{-a_0}\Gamma(a_0)\bigr) = \log(\frac{1}{2}\Gamma_{\C}(a_0))$.
+The identical calculation on $\mathcal{H}_{\R}^{(m)}$ gives
+$\frac{1}{2}\Gamma_{\C}(s + \mu + \frac{m}{2}) = \frac{1}{2}L_{\R}(s, \sigma_{\mu, m})$,
+while on $\mathcal{J}_0(B_1^{\R})^{(\epsilon)}$ the eigenvalues $-(2b + \epsilon)$ yield
+$\pi^w \zeta_H(w, \frac{s+\mu+\epsilon}{2})$ with derivative
+$\log(\frac{1}{\sqrt{2}}\Gamma_{\R}(s + \mu + \epsilon)) = \log(\frac{1}{\sqrt{2}}L_{\R}(s, \chi_{\mu, \epsilon}))$.
+Multiplying over the direct-sum decomposition of $\varphi$ and continuing meromorphically
+to all $s \in \C$ avoiding the poles of $L_v(s, \varphi)$ yields \eqref{eq:arch-jet-det}.
+\end{proof}
+
+\subsection{Cayley--twistor gluing of \texorpdfstring{$\Ycal_\infty$}{Y\_infty} into \texorpdfstring{$\widetilde{\mathbb{P}}^1_{\R}$}{P\^1\_R} and \texorpdfstring{$\Bun_n(\widetilde{\mathbb{P}}^1_{\R})$}{Bun\_n}}
+\label{subsec:cayley-twistor}
+
+In Simpson's non-abelian Hodge theory \cite{Simpson1997}, the
+Ben-Zvi--Chen--Helm--Nadler proposal \cite{BenZviChenHelmNadler2023}, and the real
+counterpart of Fargues--Scholze's geometrization programme \cite{FarguesScholze2021}, the
+archimedean analogue of the Fargues--Fontaine curve is the \emph{twistor projective line}
+$\widetilde{\mathbb{P}}^1_{\R} := (\mathbb{P}^1_{\C}, \tau)$, where $\tau(z) := -1/\bar{z}$
+is the fixed-point-free anti-holomorphic involution on $\mathbb{P}^1_{\C}$. To embed
+$\Ycal_\infty$ into $\widetilde{\mathbb{P}}^1_{\R}$ with the canonical untilt leg $s = 1$
+at $z = 0$ and the Phragm\'en--Lindel\"of boundary $\operatorname{Re}(s) = 0$ on the
+equator $\{|z| = 1\}$, define the \emph{Cayley isomorphism}
+$C \colon \mathbb{P}^1_{\C} \xrightarrow{\sim} \mathbb{P}^1_{\C}$ by
+$z = C(s) := \frac{s - 1}{s + 1}$ (inverse $C^{-1}(z) = \frac{1 + z}{1 - z}$), and write
+$\tau_s := C^{-1} \circ \tau \circ C$ (Figure~\ref{fig:twistor-hecke}, left). A rank-$n$
+holomorphic vector bundle on $\widetilde{\mathbb{P}}^1_{\R}$ is a pair
+$(\mathcal{E}, \tilde{\tau})$ consisting of a holomorphic rank-$n$ bundle $\mathcal{E}$ on
+$\mathbb{P}^1_{\C}$ and an anti-holomorphic lift $\tilde{\tau} \colon \mathcal{E} \to \mathcal{E}$
+covering $\tau$ with $\tilde{\tau}^2 = +\mathrm{id}$; reflecting the degree-$2$ cover
+$\mathbb{P}^1_{\C} \to \widetilde{\mathbb{P}}^1_{\R}$ (since $\Ocal_{\mathbb{P}^1}(1)$
+carries a quaternionic rather than real structure), its degree and slope on
+$\widetilde{\mathbb{P}}^1_{\R}$ are normalized by
+$\deg_{\widetilde{\mathbb{P}}^1_{\R}}(\mathcal{E}) := \frac{1}{2}\deg_{\mathbb{P}^1_{\C}}(\mathcal{E})$
+and $\mu(\mathcal{E}) := \deg_{\widetilde{\mathbb{P}}^1_{\R}}(\mathcal{E})/\operatorname{rk}(\mathcal{E})$.
+Let $\mathbb{H} := \bigl\{\bigl(\begin{smallmatrix} a & -\bar{b} \\ b & \bar{a} \end{smallmatrix}\bigr) : a, b \in \C\bigr\} \subset M_2(\C)$
+denote Hamilton's quaternion division algebra, and write
+$J_{\mathbb{H}} := \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  thinink/.style={black!65, line width=0.5pt, line cap=round},
+  font=\scriptsize
+]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.90\textwidth]{fig6_twistor_hecke.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.24, 1.05)
+      {Cayley--twistor gluing of $\Ycal_\infty$ into $\widetilde{\mathbb{P}}^1_{\R}$};
+    \node[font=\footnotesize\bfseries] at (0.76, 1.05)
+      {Archimedean Hecke correspondence on $\Bun_2(\widetilde{\mathbb{P}}^1_{\R})$};
+
+    \node[font=\tiny] at (0.222, 0.955) {$s = 1$};
+    \node[font=\tiny] at (0.222, 0.045) {$s = -1$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.222, 0.695)
+      {$\Ycal_\infty = \{\operatorname{Re}(s) > 0\}$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.222, 0.455)
+      {$\operatorname{Re}(s) = 0$};
+    \node[fill=white, inner sep=1pt, font=\tiny] at (0.222, 0.285)
+      {$\tau_s(\Ycal_\infty) = \{\operatorname{Re}(s) < 0\}$};
+    \node[anchor=west, font=\tiny] at (0.445, 0.545) {$\tau_s(s) = -1/\bar{s}$};
+    \node[anchor=west, font=\tiny] at (0.445, 0.455) {$\tau_s\circ\Phi_\alpha = \Phi_{\alpha^{-1}}\circ\tau_s$};
+
+    \node[font=\tiny] at (0.761, 0.915)
+      {$[\ast/\C^\times]$ (semistable $(1,0)$-mod.)};
+    \node[anchor=east, font=\tiny] at (0.680, 0.625) {$p_1$};
+    \node[anchor=west, font=\tiny] at (0.842, 0.625) {$p_2$};
+    \node[font=\tiny] at (0.792, 0.320) {$D_{m+1}^\infty \leftrightarrow V_m$};
+    \node[font=\tiny] at (0.628, 0.075) {$\mathfrak{h}^+ \sqcup \mathfrak{h}^- \to [\ast/\GL_2(\R)]$};
+    \node[font=\tiny] at (0.915, 0.075) {$\mathbb{P}^1(\C) \to [\ast/\mathbb{H}^\times]$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the Cayley map $z = (s-1)/(s+1)$ glues our archimedean half-plane
+$\Ycal_\infty = \{\operatorname{Re}(s) > 0\}$ to its opposite hemisphere $\tau_s(\Ycal_\infty)$
+along the Phragm\'en--Lindel\"of boundary $\operatorname{Re}(s) = 0$, forming the twistor
+projective line $\widetilde{\mathbb{P}}^1_{\R}$ with $\tau_s \circ \Phi_\alpha = \Phi_{\alpha^{-1}} \circ \tau_s$
+(Theorem~\ref{thm:cayley-twistor-bun}). Right (preview of Subsection~\ref{subsec:gl2-twistor-hecke}):
+the minuscule $(1, 0)$-Hecke modification at $\{s = 1, s = -1\}$ links the slope-$0$
+stratum $[\ast/\GL_2(\R)]$ (fiber $\mathfrak{h}^+ \sqcup \mathfrak{h}^-$) and
+slope-$\frac{1}{2}$ stratum $[\ast/\mathbb{H}^\times]$ (fiber $\mathbb{P}^1(\C)$),
+realizing real Jacquet--Langlands $V_m \leftrightarrow D_{m+1}^\infty$ in $\Liq_r(\C)$
+(Theorem~\ref{thm:gl2-twistor-hecke}).}
+\label{fig:twistor-hecke}
+\end{figure}
+
+\begin{theorem}[Cayley--twistor gluing of $\Ycal_\infty$ and classification of $\Bun_n(\widetilde{\mathbb{P}}^1_{\R})$]
+\label{thm:cayley-twistor-bun}
+\leavevmode
+\begin{enumerate}
+\item The Cayley map $C$ maps $\Ycal_\infty = \{\operatorname{Re}(s) > 0\}$
+biholomorphically onto the open hemisphere $\{|z| < 1\} \subset \widetilde{\mathbb{P}}^1_{\R}$
+and maps the Phragm\'en--Lindel\"of boundary $\operatorname{Re}(s) = 0$ (together with
+$s = \infty$) onto the equator $\{|z| = 1\}$. In the $s$-coordinate, the twistor
+involution is $\tau_s(s) = -1/\bar{s}$ (with $\tau_s(0) = \infty$, $\tau_s(1) = -1$, and
+no fixed points), gluing $\Ycal_\infty$ to $-\Ycal_\infty$ and inverting our archimedean
+Frobenius:
+\begin{equation}
+\label{eq:twistor-frob-invert}
+  \tau_s \circ \Phi_\alpha \;=\; \Phi_{\alpha^{-1}} \circ \tau_s
+  \qquad (\alpha \in \R_{>0}).
+\end{equation}
+\item Every rank-$n$ holomorphic vector bundle on $\widetilde{\mathbb{P}}^1_{\R}$ splits
+uniquely up to permutation into a direct sum of real line bundles
+$\Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(k)$ ($k \in \Z$, underlying $\Ocal_{\mathbb{P}^1}(2k)$,
+slope $k$, $\End = \R$) and indecomposable rank-$2$ quaternionic bundles
+$\Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(k + \frac{1}{2})$ ($k \in \Z$, underlying
+$\Ocal_{\mathbb{P}^1}(2k+1)^{\oplus 2}$ with $\tilde{\tau}$-matrix
+$J_{\mathbb{H}}$, slope $k + \frac{1}{2}$,
+$\End \cong \mathbb{H}$). In particular, the basic semistable automorphism groups are
+$\Aut(\Ocal_{\widetilde{\mathbb{P}}^1_{\R}}^{\oplus n}) = \GL_n(\R)$ (slope $0$) and
+$\Aut(\Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(\frac{1}{2})^{\oplus n/2}) = \GL_{n/2}(\mathbb{H})$
+(slope $\frac{1}{2}$, for even $n$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $|C(s)|^2 = \frac{|s|^2 - 2\operatorname{Re}(s) + 1}{|s|^2 + 2\operatorname{Re}(s) + 1}$,
+so $|C(s)| < 1 \iff \operatorname{Re}(s) > 0$ and $|C(s)| = 1 \iff \operatorname{Re}(s) = 0$.
+Direct substitution yields
+$C^{-1}(-1/\overline{C(s)}) = \frac{1 - (\bar{s}+1)/(\bar{s}-1)}{1 + (\bar{s}+1)/(\bar{s}-1)} = -\frac{1}{\bar{s}}$,
+which has no fixed points since $s\bar{s} = |s|^2 \ge 0 > -1$, and obeys
+$\tau_s(\alpha s) = -1/(\alpha\bar{s}) = \alpha^{-1}\tau_s(s)$.
+
+For~(ii), on $\mathbb{P}^1_{\C} = \operatorname{Proj}\C[X_0, X_1]$ ($z = X_1/X_0$), the
+involution $\tau([X_0 : X_1]) = [-\overline{X_1} : \overline{X_0}]$ induces the
+anti-linear lift $\tilde{\tau}(X_0) = -X_1$, $\tilde{\tau}(X_1) = X_0$ on
+$H^0(\mathbb{P}^1_{\C}, \Ocal(1))$ satisfying $\tilde{\tau}^2 = -\mathrm{id}$, hence
+$\tilde{\tau}_d^2 = (-1)^d\mathrm{id}$ on $\Ocal_{\mathbb{P}^1}(d)$. Because $\tilde{\tau}$
+preserves degrees and subbundles, it preserves the canonical Harder--Narasimhan
+filtration $0 = \mathcal{E}_0 \subset \mathcal{E}_1 \subset \cdots \subset \mathcal{E}_\ell = \mathcal{E}$
+whose graded pieces satisfy
+$\operatorname{gr}_i \mathcal{E} \cong \Ocal_{\mathbb{P}^1}(d_i) \otimes_{\C} W_{d_i}$
+($d_1 > \cdots > d_\ell$, by Grothendieck--Birkhoff). Since
+$\Ext^1_{\mathbb{P}^1}(\Ocal(d_j), \Ocal(d_i)) = H^1(\mathbb{P}^1, \Ocal(d_i - d_j)) = 0$
+for $d_i > d_j$, each filtration step admits a holomorphic splitting $\sigma$; averaging
+over $\{1, \tilde{\tau}\}$ via
+$\sigma_{\mathrm{eq}} := \frac{1}{2}(\sigma + \tilde{\tau}_{\mathcal{E}} \circ \sigma \circ \tilde{\tau}_{\operatorname{gr}}^{-1})$
+produces a $\tilde{\tau}$-equivariant splitting
+$\mathcal{E} \cong \bigoplus_d \Ocal_{\mathbb{P}^1}(d) \otimes_{\C} W_d$. On even degrees
+$d = 2k$, $\tilde{\tau}$ induces a real structure ($\sigma^2 = +\mathrm{id}$) on $W_{2k}$,
+splitting it into $1$-dimensional real lines $\Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(k)$
+(slope $k$); on odd degrees $d = 2k + 1$, $\tilde{\tau}$ induces a quaternionic structure
+($\sigma^2 = -\mathrm{id}$) on $W_{2k+1}$, forcing $\dim_{\C} W_{2k+1}$ to be even and
+splitting it into copies of the indecomposable rank-$2$ bundle
+$\Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(k + \frac{1}{2})$ (slope $k + \frac{1}{2}$) with
+$\tilde{\tau}$-matrix $J_{\mathbb{H}}$.
+A matrix $A \in M_2(\C)$ commutes with $v \mapsto J_{\mathbb{H}}\bar{v}$ if and only if
+$A J_{\mathbb{H}} = J_{\mathbb{H}} \bar{A}$, i.e.\ $A_{11} = \overline{A_{00}}$ and
+$A_{01} = -\overline{A_{10}}$, identifying
+$\End(\Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(k+\frac{1}{2})) \cong \mathbb{H}$
+and yielding the stated automorphism groups \cite{Simpson1997,FarguesFontaine2018}.
+\end{proof}
+
+\subsection{The minuscule \texorpdfstring{$\GL_2(\R) \leftrightarrow \mathbb{H}^\times$}{GL\_2(R) <-> H\^x} Hecke correspondence in \texorpdfstring{$\Liq_r(\C)$}{Liq\_r(C)}}
+\label{subsec:gl2-twistor-hecke}
+
+Consider the $\tau_s$-orbit $\{s = 1, s = -1\} \subset \widetilde{\mathbb{P}}^1_{\R}$
+(corresponding under $C$ to $\{z = 0, z = \infty\}$). Starting from the trivial slope-$0$
+bundle $\mathcal{E}_0 = \Ocal_{\widetilde{\mathbb{P}}^1_{\R}}^{\oplus 2}$ (with real
+structure $\sigma_0(f(z) v) = \overline{f(\tau(z))}\,\bar{v}$), a \emph{minuscule
+$(1, 0)$-modification} at $\{0, \infty\}$ chooses a $1$-dimensional subspace
+$L \subset \mathcal{E}_0|_0 = \C^2$ (hence $[L] \in \mathbb{P}^1(\C)$) and forms the
+$\tau$-equivariant bundle $\mathcal{E}_L$ of meromorphic sections of $\mathcal{E}_0$
+having at most a simple pole at $0$ along $L$ and at $\infty$ along $\overline{L}$
+(Figure~\ref{fig:twistor-hecke}, right).
+Write $\mathfrak{h}^+ \sqcup \mathfrak{h}^- := \mathbb{P}^1(\C) \setminus \mathbb{P}^1(\R)$
+for the open upper and lower half-planes, $V_m := \operatorname{Sym}^{m-1}(\C^2)$
+($m \ge 1$) for the $m$-dimensional irreducible representation of $\mathbb{H}^\times$
+(with $\mathbb{H}^\times \hookrightarrow \GL_2(\C)$ acting on $\C^2$, central character
+$\lambda \mapsto \lambda^{m-1}$), and $D_{m+1}^\infty$ for the nuclear Casselman--Wallach
+globalization in $\Liq_r(\C)$ of the discrete series representation of $\GL_2(\R)$ of
+minimal $O(2)$-weight $m + 1$ and central character $\lambda \mapsto \lambda^{m-1}$
+(Langlands parameter $\sigma_{(m-1)/2, m}$ \cite{Knapp1994}).
+
+To compare $V_m$ and $D_{m+1}^\infty$ across the Hecke fibers, equip
+$\Ocal_{\mathbb{P}^1}(m-1)$ with the $\GL_2(\R)$-action
+$(g \cdot_{m-1} f)(z) = (-cz + a)^{m-1} f(\frac{dz-b}{-cz+a})$ (central character
+$\lambda^{m-1}$) and write
+$\Ocal_{\mathbb{P}^1}(-(m+1)) \otimes \det^{\otimes m} \cong (\Ocal_{\mathbb{P}^1}(m-1)^\vee \otimes \det^{\otimes(m-1)}) \otimes \Omega^1_{\mathbb{P}^1}$
+for the determinant-twisted $\Omega^1$-dual bundle carrying the matching central character
+$\lambda^{2m}\lambda^{-(m+1)} = \lambda^{m-1}$. Denote by
+$\Ocal^\infty(\mathfrak{h}^\pm, m-1)$ and
+$\Ocal^\infty(\mathfrak{h}^\pm, -(m+1)) \otimes \det^{\otimes m}$ their nuclear Fr\'echet
+spaces of holomorphic sections on $\mathfrak{h}^+ \sqcup \mathfrak{h}^-$ extending
+smoothly to the boundary $\mathbb{P}^1(\R)$ \cite{Schmid1976,Wallach1992}; Bol's
+$\GL_2(\R)$-equivariant differential operator $\partial_z^m$ links them by the exact
+sequence
+\[
+  0 \longrightarrow V_m \oplus (V_m \otimes \operatorname{sgn})
+  \longrightarrow \Ocal^\infty(\mathfrak{h}^\pm, m-1)
+  \xrightarrow{\;\partial_z^m\;}
+  \Ocal^\infty(\mathfrak{h}^\pm, -(m+1)) \otimes \det\nolimits^{\otimes m}
+  \longrightarrow 0.
+\]
+
+\begin{theorem}[Archimedean minuscule Hecke correspondence and real Jacquet--Langlands]
+\label{thm:gl2-twistor-hecke}
+Let $0 < r < 1$ and $m \ge 1$.
+\begin{enumerate}
+\item \emph{Harder--Narasimhan locus of minuscule modifications:} The modified bundle
+$\mathcal{E}_L$ splits as $\Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(1) \oplus \Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(0)$
+when $[L] \in \mathbb{P}^1(\R)$, and is isomorphic to the basic slope-$\frac{1}{2}$
+quaternionic bundle $\Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(\frac{1}{2})$ precisely when
+$[L] \in \mathfrak{h}^+ \sqcup \mathfrak{h}^-$.
+\item \emph{Double fibration of the semistable Hecke stack:} Fixing the basepoint
+$L_0 = \C(1, i) \in \mathfrak{h}^+$ (whose stabilizer in $\GL_2(\R)$ is $\C^\times = \R_{>0}\operatorname{SO}(2)$),
+the semistable minuscule Hecke correspondence between the two basic strata
+$\Bun_2^0(\widetilde{\mathbb{P}}^1_{\R}) = [\ast/\GL_2(\R)]$ and
+$\Bun_2^{1/2}(\widetilde{\mathbb{P}}^1_{\R}) = [\ast/\mathbb{H}^\times]$ takes the form
+\begin{equation}
+\label{eq:gl2-hecke-corresp}
+  [\ast / \GL_2(\R)]
+  \;\xleftarrow{\;p_1\;}\;
+  [\ast / \C^\times]
+  \;\xrightarrow{\;p_2\;}\;
+  [\ast / \mathbb{H}^\times],
+\end{equation}
+with $p_1$-fiber $\GL_2(\R)/\C^\times \cong \mathfrak{h}^+ \sqcup \mathfrak{h}^-$ and
+$p_2$-fiber $\mathbb{H}^\times / \C^\times \cong \mathbb{P}^1(\C)$.
+\item \emph{Real Jacquet--Langlands in $\Liq_r(\C)$:} Along \eqref{eq:gl2-hecke-corresp},
+Borel--Weil realizes $V_m \cong H^0(\mathbb{P}^1(\C), \Ocal(m-1))$ on the $p_2$-fiber
+(central character $\lambda \mapsto \lambda^{m-1}$), while passing along the $p_1$-fiber
+$\mathfrak{h}^+ \sqcup \mathfrak{h}^-$ to smooth-to-the-boundary holomorphic sections of
+$\Ocal(-(m+1)) \otimes \det^{\otimes m}$ (realized equivalently as the image of Bol's
+operator $\partial_z^m \colon \Ocal^\infty(\mathfrak{h}^\pm, m-1) \twoheadrightarrow \Ocal^\infty(\mathfrak{h}^\pm, -(m+1)) \otimes \det^{\otimes m}$)
+produces the nuclear Fr\'echet Casselman--Wallach discrete series
+$D_{m+1}^\infty \in \Liq_r(\C)$ of matching central character $\lambda \mapsto \lambda^{m-1}$
+(Langlands parameter $\sigma_{(m-1)/2, m}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), if $[L] \in \mathbb{P}^1(\R)$ then $\overline{L} = L$, so choosing a real basis
+$e_1 \in L$, $e_2 \in \R^2 \setminus L$ yields
+$\mathcal{E}_L = \Ocal([0]+[\infty]) e_1 \oplus \Ocal e_2 \cong \Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(1) \oplus \Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(0)$.
+If instead $[L] \in \mathfrak{h}^+ \sqcup \mathfrak{h}^-$, then $L \cap \overline{L} = \{0\}$;
+picking $v \in L \setminus \{0\}$ gives $\C^2 = \C v \oplus \C\bar{v}$ and
+$\mathcal{E}_L = \Ocal([0]) v \oplus \Ocal([\infty]) \bar{v} \cong \Ocal_{\mathbb{P}^1}(1)^{\oplus 2}$.
+In homogeneous coordinates $z = X_1/X_0$ with frame $u_1 := X_1^{-1} v$ and
+$u_2 := X_0^{-1} \bar{v}$ (so $X_0 u_1 = z^{-1} v$, $X_1 u_1 = v$, $X_0 u_2 = \bar{v}$,
+$X_1 u_2 = z\bar{v}$), the real structure $\sigma_0$ satisfies
+$\sigma_0(X_1 u_1) = \bar{v} = X_0 u_2 = \tilde{\tau}(X_1) u_2$ and
+$\sigma_0(X_0 u_2) = v = X_1 u_1 = \tilde{\tau}(X_0)(-u_1)$ (and identically on $X_0 u_1$
+and $X_1 u_2$, since $\overline{\tau(z)^{-1}} = -z$ and $\overline{\tau(z)} = -z^{-1}$).
+Thus $\sigma_0$ acts on the frame $(u_1, u_2)$ by the quaternionic matrix
+$J_{\mathbb{H}}$, proving $\mathcal{E}_L \cong \Ocal_{\widetilde{\mathbb{P}}^1_{\R}}(\frac{1}{2})$.
+
+For~(ii), $\GL_2(\R)$ acts transitively on $\mathfrak{h}^+ \sqcup \mathfrak{h}^-$ with
+stabilizer $\C^\times = \R_{>0}\operatorname{SO}(2)$ at $L_0 = \C(1, i)$. Every
+$g = \bigl(\begin{smallmatrix} a & b \\ -b & a \end{smallmatrix}\bigr) \in \C^\times$
+acts on $v = (1, i)^t$ by $a + ib$ and on $\bar{v}$ by $a - ib$, hence on the frame
+$(u_1, u_2)$ of part~(i) by $\operatorname{diag}(a + ib,\, a - ib) \in \mathbb{H}^\times$;
+this yields the diagonal embedding $\C^\times \hookrightarrow \GL_2(\R) \times \mathbb{H}^\times$,
+identifying the automorphism group of the modification triple $(\mathcal{E}_0, \mathcal{E}_{L_0}, \varphi)$
+with $\C^\times$. The framed modification space $\GL_2(\R) \times_{\C^\times} \mathbb{H}^\times$
+therefore has $\mathbb{H}^\times$-quotient $\GL_2(\R)/\C^\times \cong \mathfrak{h}^+ \sqcup \mathfrak{h}^-$
+and $\GL_2(\R)$-quotient $\C^\times \backslash \mathbb{H}^\times \cong \operatorname{SU}(2)/U(1) \cong \mathbb{P}^1(\C)$,
+giving \eqref{eq:gl2-hecke-corresp}.
+
+For~(iii), $V_m = \operatorname{Sym}^{m-1}(\C^2) = H^0(\mathbb{P}^1(\C), \Ocal(m-1))$
+identifies $V_m$ with the highest-weight line bundle $\Ocal(m-1)$ on the $p_2$-fiber.
+On the $p_1$-fiber $\mathfrak{h}^+ \sqcup \mathfrak{h}^-$, holomorphic sections of
+$\Ocal(-(m+1)) \otimes \det^{\otimes m}$ carry the left $\GL_2(\R)$-action
+$(g \cdot_{-(m+1)} h)(z) := (\det g)^m (-cz + a)^{-(m+1)} h(\frac{dz-b}{-cz+a})$ (with
+$\det g < 0$ swapping $\mathfrak{h}^+ \leftrightarrow \mathfrak{h}^-$ and central
+character $\lambda I_2 \mapsto \lambda^{2m}\lambda^{-(m+1)} = \lambda^{m-1}$ matching
+$V_m$). In the Cayley disk coordinate $w = \frac{z-i}{z+i}$, the $\operatorname{SO}(2)$-weights
+are $\pm(m+1), \pm(m+3), \dots$, and the subspace $\Ocal^\infty(\mathfrak{h}^\pm, -(m+1)) \otimes \det^{\otimes m}$
+of holomorphic sections extending smoothly to the boundary $\mathbb{P}^1(\R) = S^1$
+(rapidly decaying $\operatorname{SO}(2)$-Taylor coefficients) is a nuclear Fr\'echet space
+isomorphic to the canonical Casselman--Wallach globalization $D_{m+1}^\infty \in \Liq_r(\C)$
+\cite{Schmid1976,Wallach1992}. In the same left-action coordinates, differentiating $m$
+times obeys Bol's identity
+\begin{equation*}
+  \partial_z^m\!\left((-cz+a)^{m-1} f\!\left(\frac{dz-b}{-cz+a}\right)\right)
+  \;=\;
+  (\det g)^m (-cz+a)^{-(m+1)} f^{(m)}\!\left(\frac{dz-b}{-cz+a}\right),
+\end{equation*}
+making $\partial_z^m$ strictly $\GL_2(\R)$-equivariant with kernel
+$V_m \oplus (V_m \otimes \operatorname{sgn})$ on $\mathfrak{h}^+ \sqcup \mathfrak{h}^-$.
+In the Cayley disk coordinate $w$, $\partial_z^m$ multiplies the $k$-th weight vector
+($k \ge m$) by $(2i)^m k!/(k - m)!$, preserving rapid decay of Taylor coefficients and
+hence surjecting $\Ocal^\infty(\mathfrak{h}^\pm, m-1)$ onto $D_{m+1}^\infty$.
+\end{proof}
+
+\subsection{Complete categorical \texorpdfstring{$\GL_1(K_v)$}{GL\_1(K\_v)} equivalence in \texorpdfstring{$\Liq_r(\C)$}{Liq\_r(C)}}
+\label{subsec:gl1-liquid-equiv}
+
+For rank $n = 1$, our spectral space $\widehat{\Ycal}_{K_v}^{\mathrm{spec}} = \widehat{S(K_v)} \times \C = \operatorname{LocSys}_{\GL_1}(W_{K_v})$
+(the moduli space of $1$-dimensional $W_{K_v}$-local systems of Theorem~\ref{thm:arch-spec-weil}(ii))
+supports a complete categorical local equivalence in $\Liq_r(\C)$. Define the
+\emph{spectral Mellin--Fourier transform}
+$\widehat{\Mellin}_v \colon C_c^\infty(K_v^\times) \to \PW(\widehat{\Ycal}_{K_v}^{\mathrm{spec}})$ by
+\begin{equation}
+\label{eq:gl1-mellin-fourier}
+  \widehat{\Mellin}_v(h)(\kappa, s)
+  \;:=\;
+  \int_{K_v^\times} h(x)\,\chi_{s, \kappa}(x)\,d^\times x
+  \qquad \bigl((\kappa, s) \in \widehat{\Ycal}_{K_v}^{\mathrm{spec}}\bigr),
+\end{equation}
+where $\kappa \in \Z/2\Z$ for $K_v = \R$ and $\kappa \in \Z$ for $K_v = \C$. Here
+$\PW(\widehat{\Ycal}_{K_v}^{\mathrm{spec}})$ denotes the topological algebra (with its
+inductive-limit LF-topology over $R > 0$) of families
+$F = (F_\kappa)_{\kappa \in \widehat{S(K_v)}}$ of entire functions on $\C$ for which there
+exists $R > 0$ such that
+$\sup_{(\kappa, s)} (1 + |\kappa| + |s|)^N e^{-R|\operatorname{Re}(s)|}|F_\kappa(s)| < \infty$
+for all $N \ge 0$. Write $\Rep^{\mathrm{CW}}_{\Liq_r}(\GL_1(K_v))$ for the abelian
+category of finite-length Casselman--Wallach nuclear liquid representations of $K_v^\times$
+in $\Liq_r(\C)$, and $\Coh_{\mathrm{fin}}(\widehat{\Ycal}_{K_v}^{\mathrm{spec}})$ for the
+abelian category of finite-length coherent (skyscraper) $\Ocal$-modules on the complex
+manifold $\widehat{\Ycal}_{K_v}^{\mathrm{spec}}$.
+
+\begin{theorem}[Categorical archimedean local Langlands for $\GL_1(K_v)$ in $\Liq_r(\C)$]
+\label{thm:gl1-liquid-equiv}
+Let $K_v \in \{\R, \C\}$ and $0 < r < 1$.
+\begin{enumerate}
+\item The spectral Mellin--Fourier transform \eqref{eq:gl1-mellin-fourier} induces a
+topological $\C$-algebra isomorphism
+$\widehat{\Mellin}_v \colon (C_c^\infty(K_v^\times), *) \xrightarrow{\sim} \PW(\widehat{\Ycal}_{K_v}^{\mathrm{spec}})$.
+\item Transporting the convolution action across $\widehat{\Mellin}_v$ yields an exact
+equivalence of abelian categories
+\begin{equation}
+\label{eq:gl1-cat-equiv}
+  \Rep^{\mathrm{CW}}_{\Liq_r}\bigl(\GL_1(K_v)\bigr)
+  \;\xrightarrow{\;\sim\;}\;
+  \Coh_{\mathrm{fin}}\!\bigl(\widehat{\Ycal}_{K_v}^{\mathrm{spec}}\bigr),
+\end{equation}
+sending the length-$\ell$ indecomposable Jordan representation at character $\chi_{\mu, \kappa}$
+to the skyscraper sheaf $\Ocal_{\widehat{\Ycal}_{K_v}^{\mathrm{spec}}, (\kappa, \mu)} / (s - \mu)^\ell$,
+and inducing canonical isomorphisms on all $\Ext^k$ groups ($k \ge 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), writing $K_v^\times \cong \R \times S(K_v)$ ($x = u_{\mathrm{unit}} e^u$),
+$\widehat{\Mellin}_v$ is the tensor product of the Euclidean Fourier--Laplace transform on
+$C_c^\infty(\R)$ (whose image is the classical Paley--Wiener space) with the Fourier
+series isomorphism on $C^\infty(S(K_v))$ (identifying smooth functions on $S(K_v)$ with
+rapidly decaying sequences on $\widehat{S(K_v)}$), yielding a topological algebra
+isomorphism onto $\PW(\widehat{\Ycal}_{K_v}^{\mathrm{spec}})$.
+
+For~(ii), every finite-length Casselman--Wallach representation of abelian $K_v^\times$
+is finite-dimensional (by Schur's lemma on irreducible quotients); because $S(K_v)$ is
+compact, $S(K_v)$ acts semisimply, so every indecomposable summand has Jordan structure
+solely along the $1$-dimensional radial factor $\R_{>0}$. Using the standing normalized
+valuation $\|x\|_v = |x|_v^{n_v} = e^{n_v u}$ ($n_v = [K_v : \R] \in \{1, 2\}$, so
+$\partial_s \chi_{s, \kappa}(x) = (\log\|x\|_v)\chi_{s, \kappa}(x)$ for both $K_v = \R$
+and $K_v = \C$), a length-$\ell$ Jordan block at $(\kappa, \mu)$ has action
+$x \mapsto \chi_{\mu, \kappa}(x)\exp((\log\|x\|_v) N_\ell)$ ($N_\ell$ regular
+nilpotent of size $\ell$). Under \eqref{eq:gl1-mellin-fourier}, convolution by
+$h \in C_c^\infty(K_v^\times)$ acts on this Jordan block by
+$F_\kappa(\mu + N_\ell) = \sum_{j=0}^{\ell-1} \frac{1}{j!} F_\kappa^{(j)}(\mu) N_\ell^j$,
+matching the action of $F \in \PW(\widehat{\Ycal}_{K_v}^{\mathrm{spec}}) \subset \Ocal(\widehat{\Ycal}_{K_v}^{\mathrm{spec}})$
+on the skyscraper module $\Ocal_{(\kappa, \mu)}/(s - \mu)^\ell$. Because
+$\PW(\widehat{\Ycal}_{K_v}^{\mathrm{spec}})$ is closed under multiplication by polynomials
+in $s$, shifts $s \mapsto s - \mu_i$, and projections onto individual $\kappa$-sheets, and
+contains a function with $F_\kappa(0) = 1$, it surjects onto every finite jet quotient
+$\prod_{i=1}^k \Ocal_{(\kappa_i, \mu_i)}/(s - \mu_i)^{\ell_i}$, making the functor exact,
+essentially surjective, and fully faithful. Since both categories decompose into blocks
+indexed by $(\kappa, \mu) \in \widehat{\Ycal}_{K_v}^{\mathrm{spec}}$ equivalent to
+finite-dimensional $\C[[t]]$-modules (with $\Ext^1(\chi_{\mu,\kappa}, \chi_{\mu,\kappa}) \cong \C$
+and $\Ext^{\ge 2} = 0$), \eqref{eq:gl1-cat-equiv} preserves all $\Ext^k$ groups identically.
+\end{proof}
+
+\subsection{The sharpened Langlands horizon}
+\label{subsec:remaining-frontier}
+
+Theorems~\ref{thm:arch-beauville-laszlo}, \ref{thm:global-frob-sync},
+\ref{thm:gln-scaling-coh}, \ref{thm:arch-spec-weil}, \ref{thm:arch-ll-reconstruction},
+\ref{thm:rank1-cft}, \ref{thm:hp-nogo-jet-det}, \ref{thm:cayley-twistor-bun},
+\ref{thm:gl2-twistor-hecke}, and~\ref{thm:gl1-liquid-equiv} settle Euclidean adelic
+gluing, global $\N^\times$-Frobenius synchronization, $\pi$-isotypic $\GL_n$ scaling
+cohomology, spectral reconstruction of archimedean $\GL_n(K_v)$ parameters, global
+rank-$1$ abelian reciprocity, unified annulus/jet local determinants, the Cayley--twistor
+gluing of $\Ycal_\infty$ into $\widetilde{\mathbb{P}}^1_{\R}$ with the explicit
+$\GL_2(\R) \leftrightarrow \mathbb{H}^\times$ Hecke correspondence, and categorical local
+Langlands for $\GL_1(K_v)$. Four sharp geometric obstructions separate the present theory
+from a full non-abelian Langlands programme over number fields:
+\begin{enumerate}
+\item \emph{Non-Euclidean convex balls:} Extending Theorem~\ref{thm:arch-beauville-laszlo}
+beyond the ellipsoids $\GL_n(K_v)/\allowbreak U_n(K_v)$ to arbitrary compact symmetric
+convex $B_1^{K_v}$-module balls $B_v \subset K_v^n$ with nonempty interior; these form an
+infinite-dimensional Finsler moduli space whose $\GL_n(K_v)$-orbits are the quotients
+$\GL_n(K_v)/\operatorname{Isom}(B_v)$.
+\item \emph{Categorical Fargues--Scholze equivalence for general $G$ at $v \mid \infty$:}
+Upgrading Theorems~\ref{thm:gl2-twistor-hecke} and~\ref{thm:gl1-liquid-equiv} to a
+six-functor equivalence between derived analytic sheaves $D_{\mathrm{an}}(\Bun_G(\widetilde{\mathbb{P}}^1_{\R}))$
+and ind-coherent sheaves $\operatorname{IndCoh}(\operatorname{LocSys}_{{}^L G}(W_{\R}))$
+on Langlands parameters for the dual group ${}^L G$ (for arbitrary connected reductive
+groups $G$ and arbitrary infinitesimal characters)
+\cite{BenZviChenHelmNadler2023,FarguesScholze2021}.
+\item \emph{Global additive $K$-gluing of $\Ycal_{\mathfrak{p}}$ and $\Ycal_\infty$:}
+Since characteristic-$0$ $K$ has no ring endomorphism scaling valuations by $m > 1$,
+gluing the local Fargues--Fontaine curves $\Ycal_{\mathfrak{p}}$ and $\Ycal_\infty$ into
+one global additive curve carrying rank-$n$ $\Psi_m$-shtukas with moving legs over a
+non-collapsing self-product requires lifting $K$ into a global $\Lambda$-ring/Witt curve
+whose $s = 1$ fiber is $K$ (cf.\ Borger's $\Lambda$-geometry \cite{Borger2009} and the
+Bost--Connes endomotive \cite{BostConnes1995}).
+\item \emph{Non-abelian Galois action on $\operatorname{Sht}^n_{\Xcal_K}$:}
+Theorem~\ref{thm:gln-scaling-coh} takes a cuspidal $\pi = \pi_\infty \otimes \pi_f$
+($\pi_f := \bigotimes'_{\mathfrak{p}} \pi_{\mathfrak{p}}$) as input; realizing a geometric
+moduli stack $\operatorname{Sht}^n_{\Xcal_K}$ whose cuspidal condensed/liquid cohomology
+carries commuting Hecke and Galois (or Langlands-group) actions without fixing $\pi$ a
+priori remains the central global horizon.
+\end{enumerate}
+
+\appendix
+
+\section{Lean 4 Verification}
+\label{app:lean-shtukas}
+
+The core algebraic identities of this paper are machine-checked in Lean~4 (Mathlib~4, zero
+\texttt{sorry}s, zero custom axioms) across three modules of \texttt{AdelicPCM} (archived
+at {\footnotesize\url{https://github.com/hokoridani/gammagoblinz}}), while the
+analytic, measure-theoretic, and automorphic theorems are proved classically in the text:
+
+\smallskip
+\noindent\textbf{Module {\footnotesize\ttfamily AdelicPCM.\allowbreak ArchimedeanShtukas}:}
+\begin{itemize}
+\item Unified complex-place Frobenius $\phi_\alpha(z) = |z|^{\alpha-1}z$
+(Theorem~\ref{thm:arch-tilt}(i)): {\footnotesize\ttfamily complex\allowbreak FrobPower\_\allowbreak norm},
+{\footnotesize\ttfamily complex\allowbreak FrobPower\_\allowbreak mul}, and
+{\footnotesize\ttfamily complex\allowbreak FrobPower\_\allowbreak comp}.
+\item Single-place norm and weighted archimedean Fontaine intertwining
+(Theorems~\ref{thm:liquid-untilting}(ii), \ref{thm:global-frob-sync}(ii)):
+{\footnotesize\ttfamily archFontaineChar\_\allowbreak frob\_\allowbreak intertwine} and
+{\footnotesize\ttfamily global\_\allowbreak borger\_\allowbreak frob\_\allowbreak synchron\allowbreak ization}.
+\item Conformal quotient annulus invariance and radial modulus
+(Proposition~\ref{prop:laplace-annulus}(ii)):
+{\footnotesize\ttfamily quotient\_\allowbreak annulus\_\allowbreak frob\_\allowbreak invariant},
+{\footnotesize\ttfamily quotient\_\allowbreak annulus\_\allowbreak norm}.
+\item Scalar real-eigenvalue exponential leg scaling $\exp((\alpha s)u) = \exp(s(\alpha u))$
+($\alpha, s, u \in \R$) underlying Theorem~\ref{thm:arch-beauville-laszlo}(ii):
+{\footnotesize\ttfamily arch\_\allowbreak exp\_\allowbreak modification\_\allowbreak frob\_\allowbreak scaling}.
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Module {\footnotesize\ttfamily AdelicPCM.\allowbreak ArchimedeanLanglands}:}
+\begin{itemize}
+\item Full spectral characters $\chi_{s, m}$ on $\Ycal_{\C}^{\mathrm{spec}}$: Frobenius
+intertwining and $\Gal(\C/\R)$-sheet conjugation (Theorem~\ref{thm:arch-spec-weil}(i)):
+{\footnotesize\ttfamily complexWeilChar\_\allowbreak frob\_\allowbreak intertwine},
+{\footnotesize\ttfamily complexWeilChar\_\allowbreak conj}.
+\item Discrete V-ridge wave apex detection, finite-sum linearity, and telescoping
+inversion (Theorem~\ref{thm:arch-ll-reconstruction}(ii)--(iii)):
+{\footnotesize\ttfamily discreteWave\_\allowbreak single\_V},
+{\footnotesize\ttfamily discreteWave\_\allowbreak sum}, and
+{\footnotesize\ttfamily telescoping\_\allowbreak diff\_\allowbreak inversion}.
+\item Exact Gamma shift recurrences $\Gamma_{\C}(s+1) = \frac{s}{2\pi}\Gamma_{\C}(s)$ and
+$\Gamma_{\R}(s+2) = \frac{s}{2\pi}\Gamma_{\R}(s)$ ($s \ne 0$, Theorem~\ref{thm:arch-ll-reconstruction}(ii)--(iii)):
+{\footnotesize\ttfamily gammaC\_\allowbreak shift\_one},
+{\footnotesize\ttfamily gammaR\_\allowbreak shift\_two}.
+\item Finite-level cyclotomic Borger--Artin commutativity and Frobenius matching on
+$\Z/N\Z$ (Theorem~\ref{thm:rank1-cft}(ii)):
+{\footnotesize\ttfamily cyclotomic\_\allowbreak borger\_\allowbreak artin\_\allowbreak commute},
+{\footnotesize\ttfamily cyclotomic\_\allowbreak borger\_\allowbreak artin\_\allowbreak frobenius}.
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Module {\footnotesize\ttfamily AdelicPCM.\allowbreak TwistorHecke}:}
+\begin{itemize}
+\item Exact $S^1$-eigenjet total degree identity $a + b = |m| + 2\min(a, b)$ and
+quotient annulus Laurent Frobenius eigenvalue law (Theorem~\ref{thm:hp-nogo-jet-det}(ii)--(iii)):
+{\footnotesize\ttfamily jet\_total\_\allowbreak degree\_eq\_\allowbreak abs\_weight},
+{\footnotesize\ttfamily annulus\_\allowbreak laurent\_\allowbreak frob\_\allowbreak eigenvalue}.
+\item Cayley hemisphere characterization $|C(s)| < 1 \iff \operatorname{Re}(s) > 0$,
+twistor involution pullback $\tau_s(s) = -1/\bar{s}$, fixed-point-freeness, and
+$\tau_s \circ \Phi_\alpha = \Phi_{\alpha^{-1}} \circ \tau_s$
+(Theorem~\ref{thm:cayley-twistor-bun}(i)):
+{\footnotesize\ttfamily cayley\_\allowbreak norm\_\allowbreak lt\_one\_\allowbreak iff\_re\_pos},
+{\footnotesize\ttfamily cayley\_\allowbreak twistor\_\allowbreak involution},
+{\footnotesize\ttfamily twistor\_\allowbreak involution\_\allowbreak no\_fixed\_\allowbreak points},
+{\footnotesize\ttfamily twistor\_\allowbreak involution\_\allowbreak frob\_invert}.
+\item Quaternionic commutant characterization $A J = J \bar{A} \iff A \in \mathbb{H}$
+underlying $\End_\tau(\Ocal(\frac{1}{2})) \cong \mathbb{H}$
+(Theorem~\ref{thm:cayley-twistor-bun}(ii)):
+{\footnotesize\ttfamily quaternion\_\allowbreak commutant\_iff}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{ArthurClozel1989}
+J.~Arthur and L.~Clozel, \emph{Simple Algebras, Base Change, and the Advanced Theory of
+the Trace Formula}, Ann.\ of Math.\ Stud.\ \textbf{120}, Princeton Univ.\ Press,
+Princeton, NJ, 1989.
+
+\bibitem{ArtinTate1968}
+E.~Artin and J.~Tate, \emph{Class Field Theory}, W.~A.~Benjamin, New York, 1968.
+
+\bibitem{BeauvilleLaszlo1995}
+A.~Beauville and Y.~Laszlo, \emph{Un lemme de descente}, C.\ R.\ Acad.\ Sci.\ Paris
+S\'er.~I Math.\ \textbf{320} (1995), no.~3, 335--340.
+
+\bibitem{BenZviChenHelmNadler2023}
+D.~Ben-Zvi, H.~Chen, D.~Helm, and D.~Nadler, \emph{Between coherent and constructible
+local Langlands correspondences}, preprint,
+\href{https://arxiv.org/abs/2302.00039}{arXiv:2302.00039}, 2023.
+
+\bibitem{Borger2009}
+J.~Borger, \emph{Lambda-rings and the field with one element}, preprint,
+\href{https://arxiv.org/abs/0906.3146}{arXiv:0906.3146}, 2009.
+
+\bibitem{BostConnes1995}
+J.-B.~Bost and A.~Connes, \emph{Hecke algebras, type III factors and phase transitions
+with spontaneous symmetry breaking in number theory}, Selecta Math.\ (N.S.) \textbf{1}
+(1995), 411--457.
+
+\bibitem{Casselman1989}
+W.~Casselman, \emph{Canonical extensions of Harish-Chandra modules to representations of
+$G$}, Canad.\ J.\ Math.\ \textbf{41} (1989), 385--438.
+
+\bibitem{ClausenScholze2019}
+D.~Clausen and P.~Scholze, \emph{Lectures on Condensed Mathematics}, lecture notes,
+University of Bonn, 2019.
+
+\bibitem{ClausenScholze2020}
+D.~Clausen and P.~Scholze, \emph{Lectures on Analytic Geometry}, lecture notes,
+University of Bonn, 2020.
+
+\bibitem{Connes1999}
+A.~Connes, \emph{Trace formula in noncommutative geometry and the zeros of the Riemann
+zeta function}, Selecta Math.\ (N.S.) \textbf{5} (1999), 29--106.
+
+\bibitem{ConnesConsani2016}
+A.~Connes and C.~Consani, \emph{Absolute algebra and Segal's $\Gamma$-rings: au dessous
+de $\Spec(\Z)$}, J.\ Number Theory \textbf{162} (2016), 518--551.
+
+\bibitem{Deninger1992}
+C.~Deninger, \emph{Local $L$-factors of motives and regularized determinants}, Invent.\
+Math.\ \textbf{107} (1992), 135--150.
+
+\bibitem{Drinfeld1987}
+V.~G.~Drinfeld, \emph{Moduli varieties of $F$-sheaves}, Funktsional.\ Anal.\ i Prilozhen.\
+\textbf{21} (1987), no.~2, 23--41.
+
+\bibitem{FarguesFontaine2018}
+L.~Fargues and J.-M.~Fontaine, \emph{Courbes et fibr\'es vectoriels en th\'eorie de Hodge
+$p$-adique}, Ast\'erisque \textbf{406} (2018).
+
+\bibitem{FarguesScholze2021}
+L.~Fargues and P.~Scholze, \emph{Geometrization of the local Langlands correspondence},
+preprint, \href{https://arxiv.org/abs/2102.13459}{arXiv:2102.13459}, 2021.
+
+\bibitem{Forster1981}
+O.~Forster, \emph{Lectures on Riemann Surfaces}, Graduate Texts in Mathematics
+\textbf{81}, Springer-Verlag, New York, 1981.
+
+\bibitem{Gangolli1971}
+R.~Gangolli, \emph{On the Plancherel formula and the Paley--Wiener theorem for spherical
+functions on semisimple Lie groups}, Ann.\ of Math.\ (2) \textbf{93} (1971), 150--165.
+
+\bibitem{GodementJacquet1972}
+R.~Godement and H.~Jacquet, \emph{Zeta Functions of Simple Algebras}, Lecture Notes in
+Mathematics \textbf{260}, Springer-Verlag, Berlin, 1972.
+
+\bibitem{Hesselholt2018}
+L.~Hesselholt, \emph{Topological Hochschild homology and the Hasse--Weil zeta function},
+An Alpine Bouquet of Algebraic Topology, Contemp.\ Math., vol.~708, Amer.\ Math.\ Soc.,
+Providence, RI, 2018, pp.~157--180.
+
+\bibitem{Hokoridani2026LiquidMod}
+A.~Hokoridani, \emph{Liquid archimedean $\Gamma$-rings: residue retracts, non-Euclidean
+modules, and spherical $K$-theory}, preprint,
+\href{https://hexagonmath.org/2612.11380v1}{hexagon:2612.11380v1}, December 2026.
+
+\bibitem{Hokoridani2026Unified}
+A.~Hokoridani, \emph{Condensed Partially Additive Geometry: Compactified Arithmetic Curves
+and the Local Bridge to Weil's Explicit Formula}, preprint,
+\href{https://hokoridani.github.io/papers/condensed-arithmetic-curve-unified.pdf}{hokoridani.github.io}, December 2026.
+
+\bibitem{Jacquet1979}
+H.~Jacquet, \emph{Principal $L$-functions of the linear group}, Automorphic Forms,
+Representations and $L$-Functions, Proc.\ Sympos.\ Pure Math., vol.~33, part~2,
+Amer.\ Math.\ Soc., Providence, RI, 1979, pp.~63--86.
+
+\bibitem{JacquetShalika1977}
+H.~Jacquet and J.~A.~Shalika, \emph{A non-vanishing theorem for zeta functions of $\GL_n$},
+Invent.\ Math.\ \textbf{38} (1976), 1--16.
+
+\bibitem{Knapp1994}
+A.~W.~Knapp, \emph{Local Langlands correspondence: the Archimedean case}, Motives
+(Seattle, WA, 1991), Proc.\ Sympos.\ Pure Math., vol.~55, part~2, Amer.\ Math.\ Soc.,
+Providence, RI, 1994, pp.~393--410.
+
+\bibitem{Lafforgue2002}
+L.~Lafforgue, \emph{Chtoucas de Drinfeld et correspondance de Langlands}, Invent.\ Math.\
+\textbf{147} (2002), 1--241.
+
+\bibitem{Langlands1989}
+R.~P.~Langlands, \emph{On the classification of irreducible representations of real
+algebraic groups}, Representation Theory and Harmonic Analysis on Semisimple Lie Groups,
+Math.\ Surveys Monogr., vol.~31, Amer.\ Math.\ Soc., Providence, RI, 1989, pp.~101--170.
+
+\bibitem{Loday1998}
+J.-L.~Loday, \emph{Cyclic Homology}, 2nd ed., Grundlehren der mathematischen
+Wissenschaften \textbf{301}, Springer-Verlag, Berlin, 1998.
+
+\bibitem{Meyer2005}
+R.~Meyer, \emph{On a representation of the idele class group related to primes and zeros
+of $L$-functions}, Duke Math.\ J.\ \textbf{127} (2005), 519--595.
+
+\bibitem{Michael1956}
+E.~Michael, \emph{Continuous selections.~I}, Ann.\ of Math.\ (2) \textbf{63} (1956),
+361--382.
+
+\bibitem{Schmid1976}
+W.~Schmid, \emph{$L^2$-cohomology and the discrete series}, Ann.\ of Math.\ (2)
+\textbf{103} (1976), 375--394.
+
+\bibitem{ScholzeWeinstein2020}
+P.~Scholze and J.~Weinstein, \emph{Berkeley Lectures on $p$-adic Geometry}, Ann.\ of
+Math.\ Stud.\ \textbf{207}, Princeton Univ.\ Press, 2020.
+
+\bibitem{Simpson1997}
+C.~T.~Simpson, \emph{The Hodge filtration on nonabelian cohomology}, Algebraic Geometry
+(Santa Cruz, 1995), Proc.\ Sympos.\ Pure Math., vol.~62, part~2, Amer.\ Math.\ Soc.,
+Providence, RI, 1997, pp.~217--281.
+
+\bibitem{Tate1950}
+J.~Tate, \emph{Fourier analysis in number fields and Hecke's zeta-functions}, Ph.D.\
+thesis, Princeton University, 1950; reprinted in \emph{Algebraic Number Theory}
+(J.~W.~S.~Cassels and A.~Fr\"ohlich, eds.), Academic Press, London, 1967, pp.~305--347.
+
+\bibitem{Wallach1992}
+N.~R.~Wallach, \emph{Real Reductive Groups.~II}, Pure and Applied Mathematics,
+vol.~132-II, Academic Press, Boston, 1992.
+
+\bibitem{Weil1952}
+A.~Weil, \emph{Sur les ``formules explicites'' de la th\'eorie des nombres premiers},
+Comm.\ S\'em.\ Math.\ Univ.\ Lund (Medd.\ Lunds Univ.\ Mat.\ Sem.) Tome Suppl\'ementaire
+(1952), 252--265.
+
+\end{thebibliography}
+
+\end{document}

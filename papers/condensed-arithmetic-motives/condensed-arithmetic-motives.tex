@@ -1,0 +1,2692 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fourier}
+\DeclareMathAlphabet{\mathcal}{U}{eus}{m}{n}
+\linespread{1.05}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{float}
+\raggedbottom
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,patterns}
+\usepackage{xcolor}
+\definecolor{linkink}{HTML}{16426B}
+\definecolor{citeink}{HTML}{1B5E63}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=citeink,urlcolor=linkink]{hyperref}
+
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\textup{(\theenumi)}}
+
+% --- amsart editorial house style ---
+\makeatletter
+\def\@settitle{\begin{center}%
+  \baselineskip14\p@\relax
+  \bfseries\Large
+  \@title
+  \end{center}%
+}
+\def\@setauthors{%
+  \begingroup
+  \def\thanks{\protect\thanks@warning}%
+  \trivlist
+  \centering\footnotesize \@topsep24\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \author@andify\authors
+  \def\\{\protect\linebreak}%
+  {\large\scshape\authors}\\[5pt]
+  \ifx\@empty\contribs
+  \else
+    ,\penalty-3 \space \@setcontribs
+    \@closetoccontribs
+  \fi
+  {\color{black!28}\rule{0.28\textwidth}{0.45pt}}%
+  \endtrivlist
+  \endgroup
+}
+\def\@secnumfont{\bfseries}
+\def\section{\@startsection{section}{1}%
+  \z@{.85\linespacing\@plus\linespacing}{.45\linespacing}%
+  {\normalfont\large\bfseries}}
+\def\subsection{\@startsection{subsection}{2}%
+  \z@{.65\linespacing\@plus.5\linespacing}{.3\linespacing}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% --- Theorem apparatus (numbered section.subsection.item) ---
+\makeatletter
+\newcounter{canonitem}[subsection]
+\@addtoreset{canonitem}{section}
+\renewcommand{\thecanonitem}{\thesubsection.\arabic{canonitem}}
+\providecommand{\theHcanonitem}{}\renewcommand{\theHcanonitem}{\theHsubsection.\arabic{canonitem}}
+\makeatother
+\theoremstyle{plain}
+\newtheorem{theorem}[canonitem]{Theorem}
+\newtheorem{proposition}[canonitem]{Proposition}
+\newtheorem{lemma}[canonitem]{Lemma}
+\newtheorem{corollary}[canonitem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[canonitem]{Definition}
+\newtheorem{example}[canonitem]{Example}
+\newtheorem{remark}[canonitem]{Remark}
+\numberwithin{equation}{subsection}
+% Prevent amsart from orphaning theorem/proposition lead-in lines before an enumerate list
+\makeatletter
+\AddToHook{env/theorem/begin}{\@beginparpenalty=10000}
+\AddToHook{env/proposition/begin}{\@beginparpenalty=10000}
+\AddToHook{env/lemma/begin}{\@beginparpenalty=10000}
+\AddToHook{env/corollary/begin}{\@beginparpenalty=10000}
+\AddToHook{env/definition/begin}{\@beginparpenalty=10000}
+\AddToHook{env/example/begin}{\@beginparpenalty=10000}
+\makeatother
+
+% --- Macros ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Pj}{\mathbb{P}}
+\newcommand{\Ss}{\mathbb{S}}
+\newcommand{\fs}{\mathfrak{s}}
+\newcommand{\Symg}{\mathfrak{S}}
+\newcommand{\Epa}{\mathcal{E}_{+}}
+\newcommand{\Cpa}{\mathcal{C}_{+}}
+\newcommand{\Tdisj}{\mathcal{T}_{+}^{\mathrm{disj}}}
+\newcommand{\Tzar}{\mathcal{T}_{+}^{\mathrm{Zar}}}
+\newcommand{\ntv}{\mathrm{ntv}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\MS}{\mathcal{MS}}
+\newcommand{\SH}{\mathcal{SH}}
+\newcommand{\Finp}{\mathrm{Fin}_*}
+\newcommand{\ProFin}{\mathrm{ProFin}_\kappa}
+\newcommand{\ExDisc}{\mathrm{ExDisc}_\kappa}
+\newcommand{\Cond}{\mathrm{Cond}}
+\newcommand{\Set}{\mathrm{Set}}
+\newcommand{\Ab}{\mathrm{Ab}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\CAlg}{\mathrm{CAlg}}
+\newcommand{\CRing}{\mathrm{CRing}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\Sh}{\mathrm{Sh}}
+\newcommand{\Fun}{\mathrm{Fun}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\iHom}{\underline{\operatorname{Hom}}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Pichat}{\widehat{\operatorname{Pic}}}
+\newcommand{\deghat}{\widehat{\deg}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\THH}{\operatorname{THH}}
+\newcommand{\TP}{\operatorname{TP}}
+\newcommand{\Kfree}{K^{\mathrm{free}}}
+\newcommand{\KHerm}{K^{\mathrm{Herm}}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Idem}{\operatorname{Idem}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\bra}[1]{\langle #1\rangle}
+
+% Monochrome Penrose/Mumford TikZ styles
+\tikzset{
+  ink/.style={black!90, line cap=round, line join=round},
+  thinink/.style={black!70, line width=0.5pt, line cap=round, line join=round},
+  boldink/.style={black!92, line width=1.1pt, line cap=round, line join=round},
+  dashink/.style={black!75, line width=0.6pt, densely dashed, line cap=round},
+  arr/.style={-{Straight Barb[length=3.8pt, width=3.8pt, round]}, black!88, line width=0.7pt}
+}
+
+\title[Nonadditive Motives]{Nonadditive Motives:\\[3pt]
+{\normalfont\large The Universal Interval, Projective Bundles, and Archimedean Realizations}}
+\author{Aata Hokoridani}
+\date{January 2027}
+
+\begin{document}
+
+\begin{abstract}
+We develop a nonadditive motivic theory over $\fs$ (representing $\F_1$) in condensed
+partially additive sets uniting finite and archimedean places. Its centerpiece is a
+universal $\Gamma$-ring $\Delta^1_\Gamma$ corepresenting $x + y = 1$, extending to a
+cosimplicial simplex $\Delta^\bullet_\Gamma$: base change along $h$ yields
+$hA \otimes_{\fs} \Delta^n_\Gamma \cong h(A[t_1, \dots, t_n])$ for every ring $A$, while
+on archimedean balls $B_{1,r}^{K_v}$ ($0 < r \le 1$) its points form
+$\Delta^n_{\mathrm{top}}$ at $r = 1$ and collapse to vertices for $0 < r < 1$.
+Establishing congruences, $\ell^r$-metric projective spaces $\Pj^n$ over $B_{1,r}^{K_v}$,
+and polydisc blow-ups, we prove Projective Bundle Formulas and blow-up excision for
+$\Kfree$ and $\THH$. This yields a two-stage localization $\MS^{\ntv} \to \SH^{\ntv}$ matching
+Morel--Voevodsky $\A^1$-motives at finite primes and realizing to $\Sp$ over $\C$ and
+genuine $\Sp^{C_2}$ over $\R$. Testing the theory on $\Xcal_K^{\ntv}$, gluing three copies
+of $\Delta^1_\Gamma[\mu_2]$ yields $\Symg_3$-symmetric Smirnov maps exclusively at
+$r = 1$, while weight-$1$ cohomology and the real $C_2$-cover recover Dirichlet's class
+number volume and Brauer--Hasse--Noether reciprocity.
+\end{abstract}
+
+\subjclass[2020]{Primary 14F42, 14G40; Secondary 19D55, 18F10, 55P91}
+\keywords{Nonadditive motives, motivic homotopy theory, condensed $\Gamma$-rings,
+Arakelov compactification, universal interval, projective bundle formula, blow-up excision,
+topological Hochschild homology, Smirnov maps}
+
+\maketitle
+\vspace{-25pt}
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The motivic divide between finite and archimedean places}
+\label{subsec:divide}
+
+Three theories currently govern motivic homotopy theory across arithmetic geometry:
+Morel--Voevodsky $\A^1$-homotopy \cite{MorelVoevodsky1999}, Annala--Iwasa's
+non-$\A^1$-invariant $\Pj^1$-motivic spectra $\MS$
+\cite{AnnalaIwasa2022,AnnalaHoyoisIwasa2025}, and Scholze's $[0,1]$-invariant Berkovich
+motives \cite{Scholze2026}. Uniting them over Arakelov's compactification
+$\overline{\Spec\Ocal_K}$ \cite{Arakelov1974,Soule1992} is obstructed by the divide
+between additive finite-prime rings $\Ocal_{K,\mathfrak{p}}$ (where $\A^1$ governs
+homotopy) and archimedean unit balls $B_1^{K_v}$ ($K_v \in \{\R,\C\}$), which lack total
+addition and contract along $[0, 1]$. Working in the condensed partially additive setting
+$\Cpa = \Cond(\Epa)$ \cite{Segal1974,Durov2007,ToenVaquie2009,ConnesConsani2016,ClausenScholze2019}---for
+which we sometimes write \emph{native} (contracting \emph{non-additive}) as shorthand, using
+$(-)^{\mathrm{ntv}}$ when distinguishing native objects from additive ones---we show that one
+universal $\Gamma$-ring $\Delta^1_\Gamma$ over $\fs$ (corepresenting $x + y = 1$) specializes
+to $\A^1$ at finite primes, to $[0, 1]$ at $r = 1$, and to $\{0, 1\}$ for $0 < r < 1$
+(Figure~\ref{fig:universal-interval}).
+
+\begin{figure}[H]
+\vspace{-5pt}
+\centering
+\begin{tikzpicture}[scale=0.73, font=\scriptsize]
+  % Top universal interval Delta^1_Gamma
+  \draw[boldink] (-1.35, 2.80) -- (1.35, 2.80);
+  \fill[black!90] (-1.35, 2.80) circle (2.2pt) (1.35, 2.80) circle (2.2pt);
+  \node[above=3pt, font=\footnotesize\bfseries] at (0, 2.86)
+    {Universal interval $\Spec(\Delta^1_\Gamma) \to \Spec(\fs)$ ($x + y = 1$)};
+  \node[left=4pt, font=\tiny] at (-1.38, 2.80) {$(0,1)$};
+  \node[right=4pt, font=\tiny] at (1.38, 2.80) {$(1,0)$};
+
+  % Three branching arrows
+  \draw[arr] (-0.95, 2.52) .. controls (-2.55, 2.08) and (-3.95, 1.82) .. (-4.65, 1.32);
+  \draw[arr] (0, 2.52) -- (0, 1.36);
+  \draw[arr] (0.95, 2.52) .. controls (2.55, 2.08) and (3.95, 1.82) .. (4.65, 1.32);
+
+  \node[font=\tiny, fill=white, inner sep=1.2pt] at (-3.15, 2.04) {$\otimes_{\fs} h\Ocal_{K,\mathfrak{p}}$};
+  \node[font=\tiny, fill=white, inner sep=1.2pt] at (0.0, 1.94) {$B_1^{K_v}$-points ($r=1$)};
+  \node[font=\tiny, fill=white, inner sep=1.2pt] at (3.15, 2.04) {$B_{1,r}^{K_v}$-points ($0<r<1$)};
+
+  % Bottom-left: Algebraic affine line A^1 over finite primes
+  \begin{scope}[shift={(-4.65, 0.42)}]
+    \draw[boldink] (-1.50, 0) -- (1.50, 0);
+    \foreach \x in {-1.12, -0.54, 0.04, 0.62, 1.16} {
+      \fill[black!88] (\x, 0) circle (1.6pt);
+    }
+    \draw[thinink] (-0.54, 0) -- (-0.54, 0.35) -- (-0.74, 0.60);
+    \draw[thinink] (-0.54, 0.35) -- (-0.34, 0.58);
+    \draw[thinink] (0.62, 0) -- (0.62, 0.32) -- (0.45, 0.56);
+    \draw[thinink] (0.62, 0.32) -- (0.79, 0.54);
+    \node[below=5pt, font=\scriptsize\bfseries] at (0, -0.10)
+      {$\A^1_{\Ocal_{K,\mathfrak{p}}} = \Spec(h(\Ocal_{K,\mathfrak{p}}[T]))$};
+    \node[below=17pt, font=\tiny, black!75] at (0, -0.10) {Morel--Voevodsky $\A^1$-homotopy};
+  \end{scope}
+
+  % Bottom-center: Convex ball B_1^{K_v} with real interval [0,1]
+  \begin{scope}[shift={(0, 0.42)}]
+    \fill[black!6] (0, 0.25) circle (0.84);
+    \draw[thinink] (0, 0.25) circle (0.84);
+    \draw[thinink, black!35] (-0.84, 0.25) arc (180:360:0.84 and 0.24);
+    \draw[dashink, black!35] (0.84, 0.25) arc (0:180:0.84 and 0.24);
+    \draw[thinink, black!25] (0, 1.09) arc (90:270:0.30 and 0.84);
+    \draw[boldink, line width=1.4pt] (-0.68, 0.25) -- (0.68, 0.25);
+    \fill[black!95] (-0.68, 0.25) circle (2.2pt) (0.68, 0.25) circle (2.2pt);
+    \node[above=2pt, font=\tiny, fill=white, inner sep=0.6pt] at (-0.64, 0.33) {$0$};
+    \node[above=2pt, font=\tiny, fill=white, inner sep=0.6pt] at (0.64, 0.33) {$1$};
+    \node[below=5pt, font=\scriptsize\bfseries] at (0, -0.60) {$[0, 1] \subset B_1^{K_v}$ ($r = 1$)};
+    \node[below=17pt, font=\tiny, black!75] at (0, -0.60) {Topological $[0,1]$-homotopy};
+  \end{scope}
+
+  % Bottom-right: Pinched astroid l^r ball (0<r<1) with isolated endpoints {0,1}
+  \begin{scope}[shift={(4.65, 0.42)}]
+    \fill[black!6] plot[domain=0:360, samples=120, smooth]
+      ({0.92*cos(\x)*cos(\x)*cos(\x)}, {0.25 + 0.82*sin(\x)*sin(\x)*sin(\x)});
+    \draw[thinink] plot[domain=0:360, samples=120, smooth]
+      ({0.92*cos(\x)*cos(\x)*cos(\x)}, {0.25 + 0.82*sin(\x)*sin(\x)*sin(\x)});
+    \draw[dashink, black!45] (-0.92, 0.25) -- (0.92, 0.25);
+    \fill[black!95] (-0.92, 0.25) circle (2.3pt) (0.92, 0.25) circle (2.3pt);
+    \node[above=2pt, font=\tiny] at (-0.92, 0.31) {$0$};
+    \node[above=2pt, font=\tiny] at (0.92, 0.31) {$1$};
+    \node[below=5pt, font=\scriptsize\bfseries] at (0, -0.60) {$\{0, 1\} \subset B_{1,r}^{K_v}$ ($0 < r < 1$)};
+    \node[below=17pt, font=\tiny, black!75] at (0, -0.60) {Discrete vertices; quotient $\fs[S(K_v)]$};
+  \end{scope}
+\end{tikzpicture}
+\vspace{-4pt}
+\caption{Specializations of the universal arithmetic interval $\Delta^1_\Gamma$ over $\Spec(\fs)$:
+exact polynomial base change to $\A^1$ at finite primes, topological $[0,1]$ on the convex
+archimedean ball ($r = 1$), and discrete vertices $\{0, 1\}$ in the liquid interior ($0 < r < 1$).}
+\label{fig:universal-interval}
+\end{figure}
+
+\subsection{Main results and scope}
+\label{subsec:main-results}
+
+We establish five main groups of results, carefully delineating proved theorems from
+genuine arithmetic and foundational limitations:
+\begin{enumerate}
+\item \emph{Native schemes, congruences, and liquid blow-ups}
+(Section~\ref{sec:schemes}): Closed subobjects are governed by $\Gamma$-ring congruences
+rather than additive ideals; the maximal ball ideal $\mathfrak{m}_r = \{|x|_v < 1\}$ cuts
+out a discrete archimedean residue point
+$\Spec(\fs[S(K_v)]) \hookrightarrow \Spec((B_{1,r}^{K_v})^{\mathrm{disc}})$ for
+$0 < r < 1$ that dissolves at $r = 1$ (Proposition~\ref{prop:congruence-residue}).
+Equipping liquid polydisc and Laurent $\Gamma$-rings with the complete $\ell^r$-metric
+topology yields liquid projective spaces $\Pj^n_{B_{1,r}^{K_v}}$ satisfying monomial unit
+and $\GL_d^{\ell^r}$ rigidity, $\check{H}^1(\{U_i\}, \mathbb{G}_m) \cong \Z$, isometric
+Hardy splitting of Laurent circles, and explicit polydisc blow-ups
+$\Bl_0(\D^2_{B_{1,r}^{K_v}})$ with exceptional divisor $\Pj^1_{B_{1,r}^{K_v}}$
+(Theorems~\ref{thm:pn-geometry} and~\ref{thm:blowup-geometry}).
+\item \emph{The universal interval $\Delta^1_\Gamma$ and cosimplicial simplex
+$\Delta^\bullet_\Gamma$} (Section~\ref{sec:interval}): Evaluating $\Gamma$-rings along
+$\iota_\Delta \colon \Delta \hookrightarrow \Finp$ yields an exact monoidal interval object over
+$\Spec(\fs)$. Unlike the monoid line $\fs[T]$, $\Delta^n_\Gamma$ satisfies the exact
+base-change isomorphism $hA \otimes_{\fs} \Delta^n_\Gamma \cong h(A[t_1, \dots, t_n])$ for
+every condensed commutative ring $A$ (Theorem~\ref{thm:exact-base-change}), evaluates to
+$\Delta^n_{\mathrm{top}}$ on $B_1^{\R}$ and $B_1^{\C}$ at $r = 1$ and to $\{e_0,\dots,e_n\}$
+for $0 < r < 1$, and pairs with the condensed mapping $\Gamma$-ring $C([0,1], -)$ to
+contract $\D^m_{B_{1,r}^{K_v}}$ isometrically for all $0 < r \le 1$ while acting trivially
+on totally disconnected Hausdorff rings such as $\Ocal_{K,\mathfrak{p}}$ and $K_{\mathfrak{p}}$
+(Theorem~\ref{thm:arch-phase-contraction}).
+\item \emph{Projective Bundle Formulas and blow-up excision} (Section~\ref{sec:pbf-blowup}):
+Using Barratt--Priddy--Quillen and an exact simplex homotopy limit, we prove the
+rank-$(n+1)$ Projective Bundle Formula for $\Kfree(\Pj^n_{B_{1,r}^{K_v}})$ for all
+$n \ge 1$ and $0 < r \le 1$ (contrasted with periodic complex Hermitian $K$-theory
+$KU^{\oplus(n+1)}$ and real $2$-torsion in $KO(\R P^n)$ at $r = 1$), the $\THH$ Projective
+Bundle Formula on $\Pj^n_{\fs[G]}$ ($n \ge 1$) via multidegree cyclic-circle cancellation, and cartesian blow-up
+excision squares for both $\Kfree$ on $\Bl_0(\D^2_{B_{1,r}^{K_v}})$ and $\THH$ on
+$\Bl_0(\A^2_{\fs[G]})$ (Theorems~\ref{thm:pbf-k-thh} and~\ref{thm:blowup-excision}).
+\item \emph{Two-stage native motivic localization} (Section~\ref{sec:motives}):
+Inverting $\Pj^1$ without interval invariance defines $\MS^{\ntv}$, accommodating
+$\Kfree$ over $B_{1,r}^{K_v}$, both $\Kfree$ and $\THH$ over $\fs[G]$, and an exact
+$0 < r < 1$ residue retract
+$\MS^{\ntv}(\Spec(\fs[S(K_v)])) \rightleftarrows \MS^{\ntv}(\Spec((B_{1,r}^{K_v})^{\mathrm{disc}}))$
+(Theorem~\ref{thm:stage1-ms}). Further localizing at $\Delta^1_\Gamma$ and $[0,1]$ yields
+$\SH^{\ntv}_{\Delta^1_\Gamma,[0,1]}$, recovering Morel--Voevodsky motives on
+ordinary schemes over totally disconnected rings, while its Euclidean-analytic Betti
+realization recovers $\Sp$ over $B_1^{\C}$ and genuine $C_2$-spectra $\Sp^{C_2}$ over
+$B_1^{\R}$ (with Deligne's sign $F_\infty|_{\Q(n)} = (-1)^n$ on Tate twists;
+Theorem~\ref{thm:stage2-sh}). We record explicitly why the general motivic $t$-structure
+remains equivalent to the Beilinson--Soul\'e and standard conjectures, whereas the
+archimedean compactification gluing $\Xcal_{K,f}^{\ntv} \hookrightarrow \Xcal_K^{\ntv}$ recovers
+Dirichlet's unit theorem directly as a five-term localization sequence
+(Proposition~\ref{prop:dirichlet-loc}).
+\item \emph{Global arithmetic invariants of $\Xcal_K^{\ntv}$ and structural
+limitations} (Section~\ref{sec:global-probes}): As a concrete geometric test of
+$\Delta^1_\Gamma$ and its $r = 1$ threshold, we construct multiplicative Smirnov maps
+$f_q \colon \Xcal_{K,r}^{\ntv} \to \Pj^1_{\fs}$ (all $0 < r \le 1$) and glue three copies
+of $\Spec(\Delta^1_\Gamma[\mu_2])$ into $\Pj^1_{\mathrm{abc}}$ to obtain
+$\Symg_3$-symmetric three-point Smirnov maps
+$f_{a,b,c} \colon \Xcal_K^{\ntv} \to \Pj^1_{\mathrm{abc}}$ (totally real $K$,
+exclusively at $r = 1$) with exact Weil height, locate the complex tolerance threshold
+$\tau = 2$ at $e^{\pm i\pi/3}$, and isolate the Hurwitz ramification obstruction
+(Theorem~\ref{thm:smirnov-maps}). On $\Xcal_{K,r}^{\ntv}$ we compute weight-$0$
+and weight-$1$ motivic cohomology, recover Dirichlet's class number formula
+$\vol(\Pichat^0)/|\mu_K| = -\zeta_K^*(0)$ under the exact-sequence Haar measure, compute
+global $K_0 \cong \Z \oplus \Pichat$ with archimedean Hopf $\eta$-torsion in discrete
+$K_1$, and verify $\Br(\Xcal_{K,r}^{\ntv}) \cong (\Z/2)^{\max(r_1-1,0)}$ and
+$H^3_{\mathrm{\acute{e}t}}(\Xcal_{K,r}^{\ntv}, \mathbb{G}_m) \cong \Q/\Z$
+(Theorem~\ref{thm:global-curve-invariants}). Finally, we record the logarithmic $\THH$
+local Euler fibers on $\Ocal_K$ alongside the exact obstructions for infinite adelic
+products, higher Borel regulators on topological $K$-theory, the $1$-categorical collapse
+$h\Q \otimes_{\fs} h\Q \cong h\Q$, and the location of Connes--Meyer / Deninger cohomology
+on $\Bun_1(\Xcal_K^{\ntv})$ (Theorem~\ref{thm:global-thh-boundaries} and
+Remark~\ref{rem:deninger-bun1}).
+\end{enumerate}
+
+\subsection{Notation, conventions, and model independence}
+\label{subsec:notation}
+
+Throughout, $K$ denotes a number field with ring of integers $\Ocal_K$, class group
+$\mathrm{Cl}_K$ (order $h_K := |\mathrm{Cl}_K|$), Dirichlet regulator $R_K$, roots of
+unity $\mu_K$ (order $w_K := |\mu_K|$), Dedekind zeta function $\zeta_K(s)$ with leading
+Taylor coefficient $\zeta_K^*(0) := \lim_{s \to 0} s^{-(r_1+r_2-1)}\zeta_K(s)$, finite
+places $M_K^{\mathrm{fin}}$, archimedean places $M_K^\infty$ ($r_1$ real, $r_2$ complex),
+and $M_K := M_K^{\mathrm{fin}} \cup M_K^\infty$. We reserve $p$ strictly for rational
+primes, $\mathfrak{p} \in M_K^{\mathrm{fin}}$ for finite places (with residue field
+$k_{\mathfrak{p}} := \Ocal_K/\mathfrak{p}$, ideal norm $N\mathfrak{p} := |k_{\mathfrak{p}}|$,
+and completion $\Ocal_{K,\mathfrak{p}} \subset K_{\mathfrak{p}}$), $v \in M_K$ for
+arbitrary places, and $r \in (0, 1]$ for the liquid exponent (distinct from the counts
+$r_1, r_2$). We normalize absolute values by $|x|_{\mathfrak{p}} := (N\mathfrak{p})^{-v_{\mathfrak{p}}(x)}$
+at finite places and the standard Euclidean modulus $|z|_v := \sqrt{z\bar{z}}$ at
+archimedean places $K_v \in \{\R, \C\}$, setting $n_v := [K_v : \R] \in \{1, 2\}$ for
+$v \mid \infty$ and $n_{\mathfrak{p}} := 1$ for finite $\mathfrak{p}$, so that the
+product formula reads $\prod_{v \in M_K} |x|_v^{n_v} = 1$ for $x \in K^\times$. Write
+$\widehat{\Ocal}_K := \prod_{\mathfrak{p}} \Ocal_{K,\mathfrak{p}}$,
+$\A_{K,f} := \prod'_{\mathfrak{p}} K_{\mathfrak{p}}$, and
+$\A_K := \A_{K,f} \times \prod_{v \mid \infty} K_v$.
+
+Write $\Finp$ for pointed finite sets $\bra n = \{*, 1, \dots, n\}$ with inert Segal
+projections $\mathrm{pr}_i \colon \bra n \to \bra 1$ ($1 \le i \le n$) and fold maps
+$\nabla_n \colon \bra n \to \bra 1$. Write $\Set_*$ for pointed sets, $\Ab$ for abelian
+groups, $\CRing$ for commutative rings, $\Sp$ for the $\infty$-category of spectra (with
+sphere spectrum $\Ss$ and Eilenberg--MacLane spectrum $H\Z$), $\mu_2 := \{\pm 1\}$,
+$C_2 := \mathrm{Gal}(\C/\R)$, and $\Symg_d$ for the symmetric group on $d$ letters. A
+reduced $\Gamma$-set $X \colon \Finp \to \Set_*$ ($X\bra 0 = \{*\}$) is \emph{taut}
+(forming the reflective subcategory $\Epa \subset \Gamma\text{-}\Set_*$) if each Segal map
+$\sigma_n := (X(\mathrm{pr}_1), \dots, X(\mathrm{pr}_n)) \colon X\bra n \to X\bra 1^n$ is
+injective. Fixing an uncountable strong limit cardinal $\kappa$ and the coherent site
+$\ProFin$ of $\kappa$-small profinite sets (with extremally disconnected projective
+generators $\ExDisc$), $\Cond(\mathcal{C}) := \Sh_{\mathrm{hyp}}(\ProFin, \mathcal{C})$
+denotes hypercomplete sheaves on $\ProFin$ valued in a complete $\infty$-category
+$\mathcal{C}$; we identify discrete and $\kappa$-compactly generated weakly Hausdorff
+($\kappa$-CGWH) spaces with their condensed sheaves, write $X(*) := X(\mathrm{pt})$ for
+the underlying set evaluated at a point, and write $X^{\mathrm{disc}}$ when forgetting
+the topology to the discrete condensed object. The embedding $h \colon \Ab \to \Epa$
+($hA\bra n = A^n$, fold map addition) lifts to $h \colon \CRing \to \CAlg(\Epa)$ and to
+condensed rings, while $\fs := \Finp(\bra 1, -)$ denotes the monoidal unit of
+$\Cond(\Epa)$ (realizing $\F_1$ as ``$h\F_1$''; we write $\Spec(\F_1) := \Spec(\fs)$).
+For $K_v \in \{\R, \C\}$ and $0 < r \le 1$, the condensed liquid $r$-ball $\Gamma$-ring
+$B_{1,r}^{K_v} \in \CAlg(\Cond(\Epa))$ is given by
+$B_{1,r}^{K_v}\bra n = \{x \in K_v^n : \sum_{i=1}^n |x_i|_v^r \le 1\}$ with unit sphere
+$S(K_v) := \{u \in K_v : |u|_v = 1\}$ ($S(\R) = \mu_2$, $S(\C) = S^1$); we set
+$B_1^{K_v} := B_{1,1}^{K_v}$. Forming
+$\Ocal_{\A_K, r} := \prod_{\mathfrak{p}} h\Ocal_{K,\mathfrak{p}} \times \prod_{v \mid \infty} B_{1,r}^{K_v} \subset h\A_K$
+(with $\Ocal_{\A_K} := \Ocal_{\A_K, 1}$), the native compactified arithmetic curve
+(denoted $\Xcal_K^{\mathrm{cond}}$ in \cite{Hokoridani2026Curves}) is
+\[
+  \Xcal_{K,r}^{\ntv}
+  \;:=\;
+  \Spec(hK) \;\sqcup_{\Spec(h\A_K)}\; \Spec(\Ocal_{\A_K, r})
+  \;\longrightarrow\;
+  \Spec(\fs),
+  \qquad
+  \Xcal_K^{\ntv} := \Xcal_{K,1}^{\ntv},
+\]
+with continuous Arakelov Picard group
+$\Pichat(\Xcal_K^{\ntv}) := H^1(\Xcal_K^{\ntv}, \mathbb{G}_m) = \A_K^\times / (K^\times \cdot \Ocal_{\A_K}^\times)$,
+Arakelov degree $\deghat([a]) := -\sum_{v \in M_K} n_v \log|a_v|_v$ (matching
+$\sum n_{\mathfrak{p}} \log N\mathfrak{p} - \sum_{v \mid \infty} n_v \log|a_v|_v$ for an
+idele $a = (a_v)$), and degree-$0$ subgroup
+$\Pichat^0(\Xcal_K^{\ntv}) := \ker(\deghat)$.
+
+A remark on model independence is in order. Condensed taut $\Gamma$-rings
+$\CAlg(\Cond(\Epa))$ provide our concrete, $1$-categorical model for condensed partial
+commutative rings. Every primary result below---the partition-of-unity universal property
+of $\Delta^\bullet_\Gamma$, projective bundles, blow-up excision, and the two-stage
+localization $\MS^{\ntv} \to \SH^{\ntv}_{\Delta^1_\Gamma,[0,1]}$---is
+characterized by universal properties independent of the $\Gamma$-set presentation, while
+the derived smash product $H\Z \wedge_{\Ss} H\Z$ and completed mapping rings
+$C([0,1], -)$ explicitly indicate where animated or liquid-analytic refinements enter
+(Remark~\ref{rem:model-independence}).
+
+% ============================================================================
+\section{Native Schemes, Congruences, and Blow-Ups}
+\label{sec:schemes}
+
+Before building homotopy theory or motives, we establish a geometric category supporting
+open covers, closed immersions, projective spaces, and blow-ups across finite and
+archimedean charts alike.
+
+\subsection{Native schemes and congruences}
+\label{subsec:congruences}
+
+By Day convolution \cite{Day1970,Day1972} and the small-orthogonality characterization of
+tautness \cite{AdamekRosicky1994}, the category $\Cpa := \Cond(\Epa)$ (equipped with
+$\otimes_{\mathrm{cond}}$ and monoidal unit $\fs$) is closed symmetric monoidal and locally
+presentable; its commutative algebras $\CAlg(\Cpa) = \CAlg(\Cond(\Epa))$ are condensed taut
+$\Gamma$-rings. Following To\"en--Vaqui\'e \cite{ToenVaquie2009}, we fix a regular cardinal
+cutoff $\lambda > 2^\kappa$ exceeding the presentability ranks of all condensed adelic and
+liquid disc algebras considered below.
+
+For any condensed taut $\Gamma$-ring $R \in \CAlg(\Cond(\Epa))$ and any element
+$f \in R\bra 1(*)$, the \emph{principal localization} $R[f^{-1}] \in \CAlg(\Cond(\Epa))$
+is the universal condensed taut $\Gamma$-ring under $R$ inverting $f$, constructed on each
+level $\bra n$ as the filtered colimit of $R \xrightarrow{\cdot f} R \xrightarrow{\cdot f} \cdots$
+(which preserves tautness because finite products and monomorphisms are preserved by
+filtered colimits in the Grothendieck topos $\Cond(\Set)$). In the special case of an
+idempotent $e \in R\bra 1(*)$ ($e^2 = e$), multiplication by $e$ is a projection onto the
+retract $eR$ (defined by $(eR)\bra n(S) := e \cdot R\bra n(S)$ with multiplicative unit $e$),
+so the colimit stabilizes immediately to $R[e^{-1}] \cong eR$. Because addition is only
+partially defined, orthogonal idempotents arising from a morphism $\fs \times \fs \to R$
+(sending $(1, 0), (0, 1) \in (\fs \times \fs)\bra 1$ to $e_1, e_2 \in R\bra 1(*)$) do not
+automatically split $R$; we call $R$ \emph{idempotent-splitting} if every such morphism
+induces an isomorphism $R \xrightarrow{\sim} R[e_1^{-1}] \times R[e_2^{-1}]$.
+
+\begin{definition}[Native schemes, the topos $\Tzar$, and closed subobjects]
+\label{def:gamma-schemes}
+Define the category of affine objects
+\[
+  \Aff_{\Cpa}
+  \;:=\;
+  \bigl(\CAlg(\Cpa)_\lambda\bigr)^{\mathrm{op}},
+  \qquad
+  \Aff_{\Cpa}^{\mathrm{split}}
+  \;:=\;
+  \bigl(\CAlg(\Cpa)_\lambda^{\mathrm{split}}\bigr)^{\mathrm{op}}
+  \;\subset\;
+  \Aff_{\Cpa},
+\]
+with spectrum presheaf $\Spec(R) := \Hom_{\CAlg(\Cpa)}(R, -)$ (and write
+$\Spec^{\mathrm{Zar}}(R)$ for its $J_{\mathrm{Zar}}$-sheafification when the distinction
+matters).
+\begin{enumerate}
+\item On $\Aff_{\Cpa}^{\mathrm{split}}$, the \emph{extensive (disjoint-union) topology}
+$J_{\mathrm{disj}}$ is generated by finite product splittings
+$\{\Spec(R[e_i^{-1}]) \to \Spec(R)\}_{i=1}^m$ ($R \xrightarrow{\sim} \prod_{i=1}^m R[e_i^{-1}]$),
+defining the extensive topos $\Tdisj := \Sh(\Aff_{\Cpa}^{\mathrm{split}}, J_{\mathrm{disj}})$.
+On $\Aff_{\Cpa}$, the \emph{Zariski topology} $J_{\mathrm{Zar}}$ is the Grothendieck
+topology generated by:
+\begin{itemize}
+\item finite orthogonal idempotent splittings $\{R \to R[e_i^{-1}]\}_{i=1}^m$ arising from
+$\fs^m \to R$ ($m = 0$ giving the empty cover of $R = 0$), and
+\item pullbacks along morphisms $\varphi \colon hA \to R$ ($A \in \Cond(\CRing)_\lambda$)
+of finite principal Zariski covers $\{hA \to h(A[f_i^{-1}])\}_{i=1}^m$ with
+$\sum_{i=1}^m a_i f_i = 1$ in $A(*)$.
+\end{itemize}
+We denote the resulting Grothendieck topos by
+$\Tzar := \Sh(\Aff_{\Cpa}, J_{\mathrm{Zar}})$.
+\item A \emph{native scheme} (presented in our $\Gamma$-set model by sheaves in $\Tzar$,
+rather than objects of $\Cond(\mathrm{Scheme})$) is a sheaf $X \in \Tzar$ admitting a cover
+$\coprod_i \Spec^{\mathrm{Zar}}(R_i) \twoheadrightarrow X$ by affine native
+schemes with Zariski-covered pairwise intersections (and similarly on the
+admissible subcategory of liquid polydisc and Laurent charts of
+Subsection~\ref{subsec:pn-geometry}, where standard completed Laurent covers generate the
+analytic chart topology).
+\item A \emph{closed immersion} of affine native schemes
+$\Spec(Q) \hookrightarrow \Spec(R)$ is a morphism dual to a levelwise epimorphic quotient
+homomorphism $q \colon R \twoheadrightarrow Q$ in $\CAlg(\Cpa)$ (equivalently, a
+\emph{$\Gamma$-ring congruence} on $R$: a condensed equivalence relation $\sim_n$ on each
+$R\bra n$ compatible with all $\Finp$-structure maps and multiplication such that the
+quotient remains taut). A morphism of native schemes $Z \to X$ is a closed
+immersion if its pullback to every affine chart $\Spec(R) \to X$ is affine and dual to a
+$\Gamma$-ring congruence.
+\end{enumerate}
+\end{definition}
+
+Two partially additive subtleties explain the exact formulation of $J_{\mathrm{Zar}}$ in
+Definition~\ref{def:gamma-schemes}(i). First, one cannot allow unrestricted
+partition-of-unity principal covers on non-additive rings: in $B_1^{K_v}$ at $r = 1$,
+$(\tfrac{1}{2}, \tfrac{1}{2})$ sums to $1$ while inverting $\tfrac{1}{2}$ yields $hK_v$,
+so declaring $\{B_1^{K_v} \to hK_v\}$ a cover would collapse the archimedean disc onto
+its generic point. Because $\Hom_{\CAlg(\Cpa)}(h\Z, B_{1,r}^{K_v}) = \varnothing$ (no sum
+$1 + 1$ exists in $B_{1,r}^{K_v}$) and $B_{1,r}^{K_v}$ is connected, $J_{\mathrm{Zar}}$
+leaves every archimedean ball $\Spec(B_{1,r}^{K_v})$ and polydisc
+$\Spec(B_{1,r}^{K_v}\bra{\mathbf{u}})$ untouched. Second, in a non-additive symmetric
+monoidal category $\Cpa$, even classical Zariski covers fail conservativity on \emph{all}
+partially additive modules: for $h\Z \to h\Z[1/2], h\Z[1/3]$, the sub-$h\Z$-module
+$M \subsetneq h\Z^2$ whose level-$\bra n$ tuples are collinear or lie in $(2\Z^2)^n$ or
+$(3\Z^2)^n$ becomes isomorphic to $h\Z^2$ after inverting either $2$ or $3$ (and
+similarly $h\Z \vee h\Z \hookrightarrow h\Z \times h\Z$ as $(h\Z \times h\Z)$-modules becomes an isomorphism on both
+idempotent retracts). Generating $J_{\mathrm{Zar}}$ from idempotent splittings and
+pullbacks of additive Zariski covers preserves every classical Zariski cover while
+keeping all archimedean charts non-degenerate.
+
+Why congruences instead of ideals? In an ordinary ring $A$, an additive subgroup
+$I \subseteq A$ determines a unique congruence $a \sim b \iff a - b \in I$ because
+subtraction is everywhere defined. In a partially additive $\Gamma$-ring $R$, subtraction
+may fail to exist, so the kernel $I := q^{-1}(0) \subseteq R\bra 1$ does not determine $q$;
+moreover, an absorbing multiplicative ideal $I \subseteq R\bra 1$ ($R\bra 1 \cdot I \subseteq I$)
+defines a taut Rees quotient $R/I$ (collapsing $I$ to $0$ and identifying two elements only
+if both lie in $I$) if and only if no summable tuple outside $I$ sums into $I$ or changes
+its sum upon deleting entries in $I$. This produces an immediate phase transition on the
+archimedean liquid balls $B_{1,r}^{K_v}$ \cite{Hokoridani2026LiquidMod}, where we write
+$\mathfrak{m}_r := \{x \in K_v : |x|_v < 1\} \subset B_{1,r}^{K_v}\bra 1(*)$ for the open
+unit ball.
+
+\begin{proposition}[Archimedean maximal ideal and residue point dichotomy]
+\label{prop:congruence-residue}
+Let $K_v \in \{\R, \C\}$ and $0 < r \le 1$.
+\begin{enumerate}
+\item For $0 < r < 1$, collapsing $\mathfrak{m}_r$ to $0$ defines a canonical discrete
+$\Gamma$-ring congruence
+$\pi_r \colon (B_{1,r}^{K_v})^{\mathrm{disc}} \twoheadrightarrow \fs[S(K_v)]$, yielding a
+closed archimedean residue point
+$\Spec(\fs[S(K_v)]) \hookrightarrow \Spec((B_{1,r}^{K_v})^{\mathrm{disc}})$ split by the
+unit-sphere section $\iota_r \colon \fs[S(K_v)] \hookrightarrow (B_{1,r}^{K_v})^{\mathrm{disc}}$.
+\item For $r = 1$, no nontrivial $\Gamma$-ring congruence on $B_1^{K_v}$ sends
+$\mathfrak{m}_1$ to $0$: every morphism $q \colon B_1^{K_v} \to Q$ in $\CAlg(\Epa)$ with
+$q(\mathfrak{m}_1) = \{0\}$ collapses $Q$ to the zero $\Gamma$-ring.
+\item By contrast, for every $0 < r \le 1$ and every coordinate variable $T_j$ in the
+liquid polydisc $\Gamma$-ring $B_{1,r}^{K_v}\bra{T_1, \dots, T_n}$ defined in
+Subsection~\ref{subsec:pn-geometry}, the evaluation quotient $T_j \mapsto 0$ is a condensed
+$\Gamma$-ring congruence cutting out the closed subscheme
+\[
+  \Spec\bigl(B_{1,r}^{K_v}\bra{T_1,\dots,\widehat{T_j},\dots,T_n}\bigr)
+  \;\hookrightarrow\;
+  \Spec\bigl(B_{1,r}^{K_v}\bra{T_1,\dots,T_n}\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), let $(x_1, \dots, x_n) \in B_{1,r}^{K_v}\bra n(*)$, so
+$\sum_{i=1}^n |x_i|_v^r \le 1$. If some entry $x_{i_0}$ lies in $S(K_v)$ ($|x_{i_0}|_v = 1$),
+then all other entries vanish; if all entries lie in $\mathfrak{m}_r$, then their sum
+satisfies $|\sum x_i|_v \le \sum |x_i|_v < \sum |x_i|_v^r \le 1$ (strict whenever at least
+two entries are nonzero, because $t < t^r$ for $t \in (0, 1)$), so $\sum x_i \in \mathfrak{m}_r$.
+Hence $\pi_r$ sending $S(K_v) \mapsto S(K_v)$ and $\mathfrak{m}_r \mapsto 0$ commutes with
+every $\Finp$-map and multiplication, and $\pi_r \circ \iota_r = \mathrm{id}$.
+
+For~(ii), at $r = 1$ we have $(\tfrac{1}{2}, \tfrac{1}{2}) \in B_1^{K_v}\bra 2(*)$ with
+$\nabla_2(\tfrac{1}{2}, \tfrac{1}{2}) = 1$. If $q(\mathfrak{m}_1) = \{0\}$, then
+$q(\tfrac{1}{2}) = 0$, so by tautness of $Q$ the pair
+$(q(\tfrac{1}{2}), q(\tfrac{1}{2})) = (0, 0) \in Q\bra 2$ has sum
+$q(1) = \nabla_2(0, 0) = 0$, forcing $Q = 0$.
+
+For~(iii), sending $T_j \mapsto 0$ evaluates each series at $T_j = 0$; this is $1$-Lipschitz
+continuous in the $\ell^r$-metric topology of Subsection~\ref{subsec:pn-geometry},
+multiplicative, and decreases or preserves the $\ell^r$-sum of coefficients, hence defines
+a split epimorphism in $\CAlg(\Cond(\Epa))$.
+\end{proof}
+
+\begin{remark}[Model independence and future refinements]
+\label{rem:model-independence}
+Every object constructed below using $\CAlg(\Cond(\Epa))$ admits an intrinsic description
+independent of $\Finp$: a taut $\Gamma$-set is a partial commutative monoid, and
+$\Delta^1_\Gamma$ is the universal partial commutative ring carrying a $2$-term partition
+of unity $x + y = 1$. At the same time, two phenomena established later---the
+$1$-categorical collapse $h\Q \otimes_{\fs} h\Q \cong h\Q$
+(Theorem~\ref{thm:global-thh-boundaries}(iii)) and the appearance of completed mapping
+rings $C([0,1], -)$ (Theorem~\ref{thm:arch-phase-contraction}(ii))---indicate that
+$1$-categorical condensed $\Gamma$-rings form the computable $1$-categorical truncation of
+a deeper animated or liquid-analytic enrichment uniting Durov's norm-bounded monads
+\cite{Durov2007} with Clausen--Scholze's analytic rings \cite{ClausenScholze2020}.
+\end{remark}
+
+To anchor $\Tzar$ and $\Tdisj$ inside classical additive algebraic geometry \cite{SGA4},
+set $\Aff_{\Z} := (\CRing_\lambda)^{\mathrm{op}}$ and
+$\Aff_{\Z}^{\mathrm{cond}} := (\Cond(\CRing)_\lambda)^{\mathrm{op}}$, and denote the
+associated extensive and big Zariski topoi by
+$\mathcal{T}_{\Z}^{\mathrm{disj}} := \Sh(\Aff_{\Z}, J_{\mathrm{disj}})$,
+$\mathcal{T}_{\Z}^{\mathrm{Zar}} := \Sh(\Aff_{\Z}, J_{\mathrm{Zar}})$,
+$\mathcal{T}_{\Z}^{\mathrm{cond},\mathrm{disj}} := \Sh(\Aff_{\Z}^{\mathrm{cond}}, J_{\mathrm{disj}})$,
+and $\mathcal{T}_{\Z}^{\mathrm{cond},\mathrm{Zar}} := \Sh(\Aff_{\Z}^{\mathrm{cond}}, J_{\mathrm{Zar}})$.
+Write $j \colon \Aff_{\Z} \hookrightarrow \Aff_{\Z}^{\mathrm{cond}}$,
+$i \colon \Aff_{\Z}^{\mathrm{cond}} \hookrightarrow \Aff_{\Cpa}^{\mathrm{split}} \subset \Aff_{\Cpa}$,
+and $u \colon \Aff_{\Cpa}^{\mathrm{split}} \hookrightarrow \Aff_{\Cpa}$ for the canonical
+full site inclusions, and set $k := i \circ j$ (with induced composite functors
+$k_! := i_! j_!$ and $k^* := j^* i^*$ on sheaves). (The universal interval $\Delta^n_\Gamma$
+and $\Symg_3$-symmetric projective line $\Pj^1_{\mathrm{abc}}$ evaluated in part~(iii)
+below are constructed explicitly in Sections~\ref{sec:interval} and~\ref{subsec:smirnov}.)
+
+\begin{proposition}[Comparison with additive algebraic geometry and Grothendieck's big Zariski topos]
+\label{prop:topos-comparison}
+Let $\kappa$ and $\lambda > 2^\kappa$ be our fixed cardinal cutoffs.
+\begin{enumerate}
+\item \textup{(Tensor-product exactness of $h$).} For every diagram $A \leftarrow C \to B$
+in $\Cond(\CRing)$ (in particular, in $\CRing$), the canonical morphism
+$hA \otimes_{hC} hB \to h(A \otimes_C B)$ is an isomorphism in $\CAlg(\Cpa)$.
+\item \textup{(The $2 \times 3$ comparison diagram of Grothendieck topoi).} Every
+condensed commutative ring is idempotent-splitting, and the inclusions $j, i$ are
+continuous and cocontinuous for both $J_{\mathrm{disj}}$ and $J_{\mathrm{Zar}}$, while
+$u \colon (\Aff_{\Cpa}^{\mathrm{split}}, J_{\mathrm{disj}}) \hookrightarrow (\Aff_{\Cpa}, J_{\mathrm{Zar}})$
+is continuous. They induce the commutative diagram of Grothendieck topoi
+\[
+\begin{tikzpicture}[
+  baseline=(current bounding box.center),
+  arr/.style={-{Straight Barb[length=3.5pt,width=3.5pt,round]}, black!85, line width=0.6pt},
+  hookarr/.style={{Hooks[right]}-{Straight Barb[length=3.5pt,width=3.5pt,round]}, black!85, line width=0.6pt},
+  uphook/.style={{Hooks[left]}-{Straight Barb[length=3.5pt,width=3.5pt,round]}, black!85, line width=0.6pt},
+  lbl/.style={font=\scriptsize, black!88},
+  hdr/.style={font=\scriptsize\itshape, black!60}
+]
+  % Column headers
+  \node[hdr] at (0, 3.35) {discrete additive};
+  \node[hdr] at (4.5, 3.35) {condensed additive};
+  \node[hdr] at (9.0, 3.35) {condensed partially additive};
+
+  % Row headers
+  \node[hdr, align=right, anchor=east] at (-1.05, 2.55) {extensive\\[-1.5pt]($J_{\mathrm{disj}}$)};
+  \node[hdr, align=right, anchor=east] at (-1.05, 0) {Zariski\\[-1.5pt]($J_{\mathrm{Zar}}$)};
+
+  % Top row nodes
+  \node (Tzd)  at (0, 2.55) {$\mathcal{T}_{\Z}^{\mathrm{disj}}$};
+  \node (Tzcd) at (4.5, 2.55) {$\mathcal{T}_{\Z}^{\mathrm{cond},\mathrm{disj}}$};
+  \node (Tpd)  at (9.0, 2.55) {$\Tdisj$};
+
+  % Bottom row nodes
+  \node (Tzz)  at (0, 0) {$\mathcal{T}_{\Z}^{\mathrm{Zar}}$};
+  \node (Tzcz) at (4.5, 0) {$\mathcal{T}_{\Z}^{\mathrm{cond},\mathrm{Zar}}$};
+  \node (Tpz)  at (9.0, 0) {$\Tzar$};
+
+  % Subtle bottom captions
+  \node[hdr] at (0, -0.58) {(big Zariski topos)};
+  \node[hdr] at (9.0, -0.58) {(native schemes)};
+
+  % Top row horizontal triple adjunctions
+  \draw[hookarr, transform canvas={yshift=7.5pt}, shorten <=5pt, shorten >=5pt]
+    (Tzd.east) -- node[lbl, above=0.5pt] {$j_!$} (Tzcd.west);
+  \draw[arr, shorten <=5pt, shorten >=5pt]
+    (Tzcd.west) -- node[lbl, fill=white, inner sep=1pt] {$j^*$} (Tzd.east);
+  \draw[hookarr, transform canvas={yshift=-7.5pt}, shorten <=5pt, shorten >=5pt]
+    (Tzd.east) -- node[lbl, below=0.5pt] {$j_*$} (Tzcd.west);
+
+  \draw[hookarr, transform canvas={yshift=7.5pt}, shorten <=5pt, shorten >=5pt]
+    (Tzcd.east) -- node[lbl, above=0.5pt] {$i_!$} (Tpd.west);
+  \draw[arr, shorten <=5pt, shorten >=5pt]
+    (Tpd.west) -- node[lbl, fill=white, inner sep=1pt] {$i^*$} (Tzcd.east);
+  \draw[hookarr, transform canvas={yshift=-7.5pt}, shorten <=5pt, shorten >=5pt]
+    (Tzcd.east) -- node[lbl, below=0.5pt] {$i_*$} (Tpd.west);
+
+  % Bottom row horizontal triple adjunctions
+  \draw[hookarr, transform canvas={yshift=7.5pt}, shorten <=5pt, shorten >=5pt]
+    (Tzz.east) -- node[lbl, above=0.5pt] {$j_!$} (Tzcz.west);
+  \draw[arr, shorten <=5pt, shorten >=5pt]
+    (Tzcz.west) -- node[lbl, fill=white, inner sep=1pt] {$j^*$} (Tzz.east);
+  \draw[hookarr, transform canvas={yshift=-7.5pt}, shorten <=5pt, shorten >=5pt]
+    (Tzz.east) -- node[lbl, below=0.5pt] {$j_*$} (Tzcz.west);
+
+  \draw[hookarr, transform canvas={yshift=7.5pt}, shorten <=5pt, shorten >=5pt]
+    (Tzcz.east) -- node[lbl, above=0.5pt] {$i_!$} (Tpz.west);
+  \draw[arr, shorten <=5pt, shorten >=5pt]
+    (Tpz.west) -- node[lbl, fill=white, inner sep=1pt] {$i^*$} (Tzcz.east);
+  \draw[hookarr, transform canvas={yshift=-7.5pt}, shorten <=5pt, shorten >=5pt]
+    (Tzcz.east) -- node[lbl, below=0.5pt] {$i_*$} (Tpz.west);
+
+  % Vertical adjunctions
+  \draw[arr, transform canvas={xshift=-7pt}, shorten <=4pt, shorten >=4pt]
+    (Tzd.south) -- node[lbl, left=1.5pt] {$a_{\mathrm{Zar}}$} (Tzz.north);
+  \draw[uphook, transform canvas={xshift=7pt}, shorten <=4pt, shorten >=4pt]
+    (Tzz.north) -- node[lbl, right=1.5pt] {$\iota_{\mathrm{Zar}}$} (Tzd.south);
+  \node[font=\tiny, black!70] at (0, 1.275) {$\dashv$};
+
+  \draw[arr, transform canvas={xshift=-7pt}, shorten <=4pt, shorten >=4pt]
+    (Tzcd.south) -- node[lbl, left=1.5pt] {$a_{\mathrm{Zar}}$} (Tzcz.north);
+  \draw[uphook, transform canvas={xshift=7pt}, shorten <=4pt, shorten >=4pt]
+    (Tzcz.north) -- node[lbl, right=1.5pt] {$\iota_{\mathrm{Zar}}$} (Tzcd.south);
+  \node[font=\tiny, black!70] at (4.5, 1.275) {$\dashv$};
+
+  \draw[arr, transform canvas={xshift=-7pt}, shorten <=4pt, shorten >=4pt]
+    (Tpd.south) -- node[lbl, left=1.5pt] {$u_!$} (Tpz.north);
+  \draw[arr, transform canvas={xshift=7pt}, shorten <=4pt, shorten >=4pt]
+    (Tpz.north) -- node[lbl, right=1.5pt] {$u^*$} (Tpd.south);
+  \node[font=\tiny, black!70] at (9.0, 1.275) {$\dashv$};
+\end{tikzpicture}
+\]
+in which every horizontal arrow is an essential geometric embedding
+($j_! \dashv j^* \dashv j_*$ and $i_! \dashv i^* \dashv i_*$, with $j_!, j_*, i_!, i_*$
+fully faithful, writing $i$ also for $u \circ i$ on the bottom row), the left and middle
+vertical arrows are subtopos inclusions ($a_{\mathrm{Zar}} \dashv \iota_{\mathrm{Zar}}$),
+the right vertical adjunction $u_! \dashv u^*$ is induced by the continuous inclusion $u$,
+the right adjoints commute strictly
+($i^* u^* = \iota_{\mathrm{Zar}} i^*$, $j^* \iota_{\mathrm{Zar}} = \iota_{\mathrm{Zar}} j^*$,
+hence $u_! i_! \cong i_! a_{\mathrm{Zar}}$ and $a_{\mathrm{Zar}} j_! \cong j_! a_{\mathrm{Zar}}$),
+and the composite $k_! \colon \mathcal{T}_{\Z}^{\mathrm{Zar}} \hookrightarrow \Tzar$
+restricts to a fully faithful embedding of classical schemes $\mathrm{Sch}_\lambda \hookrightarrow \Tzar$
+preserving all colimits (Zariski gluings) and all fiber products.
+\item \textup{(Restriction to additive probes).} Under $k^* \colon \Tzar \to \mathcal{T}_{\Z}^{\mathrm{Zar}}$
+and $i^* \colon \Tzar \to \mathcal{T}_{\Z}^{\mathrm{cond},\mathrm{Zar}}$:
+\begin{align*}
+  k^*\bigl(\Spec^{\mathrm{Zar}}(\Delta^n_\Gamma)\bigr) &\;\cong\; \A^n_{\Z},
+  & i^*\bigl(\Spec^{\mathrm{Zar}}(\Delta^n_\Gamma)\bigr) &\;\cong\; \A^n_{\Z^{\mathrm{cond}}}
+  \qquad (n \ge 0), \\
+  k^*\bigl(\Pj^1_{\mathrm{abc}} \times_{\Spec^{\mathrm{Zar}}(\fs[\mu_2])} \Spec^{\mathrm{Zar}}(h\Z)\bigr)
+  &\;\cong\; \Pj^1_{\Z},
+  & i^*\bigl(\Xcal_K^{\ntv}\bigr)
+  &\;\cong\; \Spec(K) \;\sqcup_{\Spec(\A_{K,f})}\; \Spec(\widehat{\Ocal}_K),
+\end{align*}
+where the sign character $\fs[\mu_2] \to h\Z$ sends the generator $\zeta \mapsto -1$.
+Thus $i^*$ un-compactifies $\Xcal_K^{\ntv}$ to the finite-prime adelic curve
+(with global sections $\Ocal_K$), whereas $k^*$ further collapses
+$k^*\Spec^{\mathrm{Zar}}(B_1^{K_v}) = \varnothing = k^*\Spec^{\mathrm{Zar}}(h\A_{K,f})$.
+\item \textup{(Strictness of the additive slice).} Even after slicing over
+$\Spec^{\mathrm{Zar}}(h\Z)$, the fully faithful embedding
+$i_! \colon \mathcal{T}_{\Z}^{\mathrm{cond},\mathrm{Zar}} \hookrightarrow \Tzar / \Spec^{\mathrm{Zar}}(h\Z)$
+is not essentially surjective, witnessed by $h\Z \otimes_{\fs} \fs[M]$ for any nontrivial commutative monoid $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), first take discrete commutative rings $A \leftarrow C \to B$ in $\CRing$ and any
+$R \in \CAlg(\Epa)$ receiving compatible morphisms $\varphi \colon hA \to R$ and
+$\psi \colon hB \to R$ agreeing on $hC$. For any finite collection of pure tensors
+$a_1 \otimes b_1, \dots, a_m \otimes b_m \in A \otimes_C B$, we have
+$(a_1, \dots, a_m) \in (hA)\bra m$ and $(b_1, \dots, b_m) \in (hB)\bra m$; multiplying
+their images in $R$ yields the $m^2$-tuple $(\varphi(a_r)\psi(b_s))_{r,s} \in R\bra{m^2}$,
+whose inert projection onto the diagonal $\bra{m^2} \to \bra m$ is
+$(\varphi(a_1)\psi(b_1), \dots, \varphi(a_m)\psi(b_m)) \in R\bra m$. Hence every finite
+sum $\sum_r \varphi(a_r)\psi(b_r)$ exists uniquely in $R\bra 1$; the subset
+$S_R \subseteq R\bra 1$ of all such finite sums is closed under finite sums, negation
+(via $\varphi(-a)\psi(b)$), and multiplication inside $R$, forming an ordinary commutative
+ring with $h(S_R) \hookrightarrow R$. The classical universal property of $A \otimes_C B$
+gives a unique ring homomorphism $A \otimes_C B \to S_R$, and composing
+$h(A \otimes_C B) \to h(S_R) \hookrightarrow R$ yields the unique $\Gamma$-ring morphism
+extending $\varphi$ and $\psi$. For general condensed commutative rings
+$A \leftarrow C \to B$ in $\Cond(\CRing)$, recall that
+$\Cond(\CRing) \simeq \Fun^\times(\ExDisc^{\mathrm{op}}, \CRing)$ and
+$\CAlg(\Cpa) \simeq \Fun^\times(\ExDisc^{\mathrm{op}}, \CAlg(\Epa))$; since tensor
+products of rings commute with finite products, $S \mapsto A(S) \otimes_{C(S)} B(S)$ is
+already a condensed ring on $\ExDisc$, so the discrete isomorphism evaluated at each
+$S \in \ExDisc$ assembles naturally into $hA \otimes_{hC} hB \xrightarrow{\sim} h(A \otimes_C B)$.
+
+For~(ii), if $A \in \Cond(\CRing)$ receives $\fs \times \fs \to hA$ sending
+$(1, 0), (0, 1) \mapsto e_1, e_2 \in A(*)$, then for every $S \in \ProFin$ the ring
+$A(S)$ splits canonically as $e_1 A(S) \times e_2 A(S)$, so $hA$ is idempotent-splitting.
+For $J_{\mathrm{disj}}$, every finite product splitting of $hA$ in $\Aff_{\Cpa}^{\mathrm{split}}$
+is given by orthogonal idempotents in $A(*)$ whose retracts $e_m hA = h(e_m A)$ already
+lie in $\Aff_{\Z}^{\mathrm{cond}}$ (and in $\Aff_{\Z}$ when $A$ is discrete); hence $j$
+and $i$ are both continuous and cocontinuous. For $J_{\mathrm{Zar}}$, every generating
+cover of $\Spec(hA)$ in $\Aff_{\Cpa}$ is either an idempotent splitting or a pullback
+along $hB \to hA$ of a finite principal Zariski cover $\{B \to B[g_m^{-1}]\}$ with
+$\sum b_m g_m = 1$ in $B(*)$, which pushes forward to the classical principal Zariski
+cover $\{A \to A[\varphi(g_m)^{-1}]\}$ in $\Aff_{\Z}^{\mathrm{cond}}$ (and in $\Aff_{\Z}$
+when $A$ is discrete, as $A^{\mathrm{disc}}(*) = A$). Because $h$ preserves filtered
+colimits ($(hA)[f^{-1}] \cong h(A[f^{-1}])$) and fiber products by~(i), an immediate
+induction on the transitivity closure shows that every $J_{\mathrm{Zar}}$-covering sieve
+of $\Spec(hA)$ restricts to a classical Zariski covering sieve of $\Spec(A)$. Thus both
+$j$ and $i$ are continuous and cocontinuous for $J_{\mathrm{Zar}}$ as well, so
+\cite[Expos\'e~III, Proposition~2.6; Expos\'e~IV, \S 4.9]{SGA4} yields the essential
+geometric embeddings $j_! \dashv j^* \dashv j_*$ and $i_! \dashv i^* \dashv i_*$ with
+$j_!, j_*, i_!, i_*$ fully faithful. Likewise, every $J_{\mathrm{disj}}$-cover in
+$\Aff_{\Cpa}^{\mathrm{split}}$ is a generating $J_{\mathrm{Zar}}$-cover in $\Aff_{\Cpa}$,
+so $u$ is continuous and its restriction functor $u^*$ commutes strictly with $i^*$
+($i^* u^* = \iota_{\mathrm{Zar}} i^*$), forcing $u_! i_! \cong i_! a_{\mathrm{Zar}}$ by
+uniqueness of left adjoints. Finally, viewing $k = i \circ j$ as a continuous site functor
+into the slice site $(\Aff_{\Cpa} / \Spec(h\Z), J_{\mathrm{Zar}})$, it preserves the
+terminal object $\Spec(\Z) \mapsto \Spec(h\Z)$ and all fiber products by~(i); hence the
+induced sheafified extension $\tilde{k}_! \colon \mathcal{T}_{\Z}^{\mathrm{Zar}} \hookrightarrow \Tzar / \Spec^{\mathrm{Zar}}(h\Z)$
+preserves all finite limits \cite[Expos\'e~IV]{SGA4}. Composing with the forgetful
+functor $\Tzar / \Spec^{\mathrm{Zar}}(h\Z) \to \Tzar$ (which preserves all colimits and
+all pullbacks) shows that $k_!$ is fully faithful and preserves all colimits and fiber
+products, hence so does its restriction to $\mathrm{Sch}_\lambda \subset \mathcal{T}_{\Z}^{\mathrm{Zar}}$.
+
+For~(iii), since $i^*$ and $j^*$ are left adjoints they preserve all colimits and
+sheafifications. For any $A \in \Cond(\CRing)$, evaluating on $hA$ gives
+$i^*\Spec^{\mathrm{Zar}}(\Delta^n_\Gamma)(A) = \Hom_{\CAlg(\Cpa)}(\Delta^n_\Gamma, hA) = \{(x_0, \dots, x_n) \in A(*)^{n+1} : \sum x_r = 1\} \cong A(*)^n = \A^n_{\Z^{\mathrm{cond}}}(A)$,
+and restricting along $j^*$ yields $k^*\Spec^{\mathrm{Zar}}(\Delta^n_\Gamma) \cong \A^n_{\Z}$.
+Similarly, base-changing the $\Symg_3$-symmetric diagram of Subsection~\ref{subsec:smirnov}
+along the sign character $\fs[\mu_2] \to h\Z$ ($\zeta \mapsto -1$) sends each chart $U_r$
+to $\A^1_{\Z}$ and each overlap $U_{rs}$ to $\mathbb{G}_{m,\Z}$ with gluing $u_0 v_1 = 1$,
+$u_1 = -v_0 v_1$, recovering the standard three-chart Zariski cover of the line
+$z_0 + z_1 + z_2 = 0$ in $\Pj^2_{\Z}$, i.e.\ $\Pj^1_{\Z}$. For $\Xcal_K^{\ntv}$,
+let $\varphi \colon B_1^{K_v} \to hA$ be any morphism into a condensed commutative ring
+$A$. For every integer $N \ge 1$, the $N$-tuple $(\tfrac{1}{N}, \dots, \tfrac{1}{N})$ lies
+in $(B_1^{K_v})\bra N(*)$ with fold sum $1$, so $N \cdot \varphi(\tfrac{1}{N}) = 1$ in
+$A(*)$; for any $S \in \ProFin$ and $f \in \mathrm{Cont}(S, K_v)$, compactness of $S$
+gives $N \ge 1$ with $\tfrac{1}{N} f \in (B_1^{K_v})\bra 1(S)$, and setting
+$\tilde{\varphi}(f) := N \cdot \varphi(\tfrac{1}{N} f)$ defines the unique extension
+$hK_v \to hA$ of $\varphi$. Thus $i^*\Spec^{\mathrm{Zar}}(hK_v) \xrightarrow{\sim} i^*\Spec^{\mathrm{Zar}}(B_1^{K_v})$.
+Since $M_K^\infty$ is finite, orthogonal idempotent splitting in $\Tzar$ decomposes
+$\Spec^{\mathrm{Zar}}(\Ocal_{\A_K}) \cong \Spec^{\mathrm{Zar}}(h\widehat{\Ocal}_K) \sqcup \bigsqcup_{v\mid\infty} \Spec^{\mathrm{Zar}}(B_1^{K_v})$
+and $\Spec^{\mathrm{Zar}}(h\A_K) \cong \Spec^{\mathrm{Zar}}(h\A_{K,f}) \sqcup \bigsqcup_{v\mid\infty} \Spec^{\mathrm{Zar}}(hK_v)$;
+every archimedean summand therefore cancels from the pushout
+$i^*(\Xcal_K^{\ntv}) = \Spec(K) \sqcup_{\Spec(\A_K)} i^*\Spec^{\mathrm{Zar}}(\Ocal_{\A_K})$,
+leaving $\Spec(K) \sqcup_{\Spec(\A_{K,f})} \Spec(\widehat{\Ocal}_K)$ (whose global sections
+are $K \times_{\A_{K,f}} \widehat{\Ocal}_K = \Ocal_K$). Finally, for any nonzero discrete
+ring $A \in \CRing$, connectedness of $B_1^{K_v}$ forces every continuous map
+$B_1^{K_v} \to A^{\mathrm{disc}}$ to be constant (contradicting $0 \ne 1$), and
+$\A_{K,f}$ admits no proper open ideals (an open ideal contains
+$\prod_{\mathfrak{p} \notin F} \Ocal_{K,\mathfrak{p}}$ and hence the single indicator
+idempotent $\mathbf{1}_{M_K^{\mathrm{fin}} \setminus F}$, while multiplying by
+$\varpi_{\mathfrak{p}}^{-n_{\mathfrak{p}}}$ captures $\mathbf{1}_{\mathfrak{p}}$ for each
+$\mathfrak{p} \in F$, giving the finite sum
+$1 = \mathbf{1}_{M_K^{\mathrm{fin}} \setminus F} + \sum_{\mathfrak{p} \in F} \mathbf{1}_{\mathfrak{p}} \in I$),
+so $k^*\Spec^{\mathrm{Zar}}(B_1^{K_v}) = \varnothing = k^*\Spec^{\mathrm{Zar}}(h\A_{K,f})$.
+
+For~(iv), in $R := h\Z \otimes_{\fs} \fs[M] = \bigvee_{m \in M} h\Z \cdot m$ (with
+$M$ nontrivial), the structure map $h\Z \to R$ places $\Spec^{\mathrm{Zar}}(R)$ in the
+slice $\Tzar / \Spec^{\mathrm{Zar}}(h\Z)$, yet for distinct $m_1, m_2 \in M$ the pair
+$(1 \otimes m_1, 1 \otimes m_2)$ is not summable in $R\bra 2(*)$. Any map from $R$ into a
+condensed ring $hA$ factors uniquely through $h(\Z[M])$, so the counit
+$\varepsilon \colon i_! i^* \Spec^{\mathrm{Zar}}(R) \cong \Spec^{\mathrm{Zar}}(h(\Z[M])) \to \Spec^{\mathrm{Zar}}(R)$
+is induced by $R \hookrightarrow h(\Z[M])$. Moreover, any morphism $hA \to R$ from a
+condensed ring lands in the unit summand $h\Z \cdot 1_M$ (as $hA$ is totally additive and
+$1 \mapsto 1 \cdot 1_M$), and $R$ has no nontrivial idempotents; hence every
+$J_{\mathrm{Zar}}$-cover of $R$ merely inverts coprime integers $n_r \in \Z \cdot 1_M$,
+leaving $(1 \otimes m_1, 1 \otimes m_2)$ unsummable in each nonempty localization
+$R[1/n_r] = \bigvee_{m \in M} h(\Z[1/n_r]) \cdot m$. Thus $\mathrm{id}_R \in \Spec^{\mathrm{Zar}}(R)(R)$
+does not factor locally through $\varepsilon$, so $\Spec^{\mathrm{Zar}}(R)$ does not lie
+in the essential image of $i_!$.
+\end{proof}
+
+\begin{remark}[Role of the topos comparison in motivic realization]
+\label{rem:topos-motives-bridge}
+Proposition~\ref{prop:topos-comparison} makes transparent how $\Tzar$ simultaneously
+extends classical scheme theory and hosts archimedean geometry. The two horizontal
+inclusions isolate complementary directions: restricting along $i^*$ discards partial
+additivity and strips away the archimedean compactification of $\Xcal_K^{\ntv}$,
+while restricting along $j^*$ discards condensed topology and collapses the finite-adelic
+overlap $\A_{K,f}$. Conversely, the exactness of $k_! \colon \mathcal{T}_{\Z}^{\mathrm{Zar}} \hookrightarrow \Tzar$
+paired with $k^*(\Spec^{\mathrm{Zar}}(\Delta^1_\Gamma)) \cong \A^1_{\Z}$ underpins the
+Stage~2 finite-prime comparison Theorem~\ref{thm:stage2-sh}(i) (where $\Delta^1_\Gamma$-localization
+on smooth schemes over $\Spec(hA)$ recovers Morel--Voevodsky $\SH_{\A^1}(A)$), while the
+non-additive charts outside the image of $i_!$---above all $B_{1,r}^{K_v}$ and its liquid
+polydiscs---supply the archimedean Betti and genuine $C_2$-equivariant realizations of
+Theorem~\ref{thm:stage2-sh}(ii). Note also that on pathological non-additive $h\Z$-algebras
+such as the square-zero extension $T := h\Z \oplus M$ (using the partially additive module
+$M \subsetneq h\Z^2$ noted after Definition~\ref{def:gamma-schemes}), Zariski
+sheafification $a_{\mathrm{Zar}}$ enforces Zariski descent of summability without
+affecting any classical ring $hA$ or any non-$h\Z$ chart such as $B_{1,r}^{K_v}$ or
+$\Delta^1_\Gamma$.
+\end{remark}
+
+\subsection{Liquid projective spaces \texorpdfstring{$\Pj^n_{B_{1,r}^{K_v}}$}{P\^{}n} and Hardy splitting}
+\label{subsec:pn-geometry}
+
+To define projective spaces over archimedean liquid balls $B_{1,r}^{K_v}$ ($0 < r \le 1$)
+with cross-degree addition built in, we form the $\ell^r$-convergent polydisc and Laurent
+$\Gamma$-rings. For $m \ge 1$ and $0 \le k \le m$, write
+$\|f\|_r := \sum_\alpha |a_\alpha|_v^r$ for a formal series
+$f = \sum_{\alpha \in \Z^k \times \Z_{\ge 0}^{m-k}} a_\alpha \mathbf{u}^\alpha$ (an
+$r$-norm for $0 < r < 1$ and the $\ell^1$-norm for $r = 1$). Define the condensed taut
+$\Gamma$-ring
+\[
+  R_{k,m}
+  \;:=\;
+  B_{1,r}^{K_v}\bra{u_1^{\pm 1}, \dots, u_k^{\pm 1}, u_{k+1}, \dots, u_m}
+\]
+as the sub-$\Gamma$-ring of series whose level-$\bra \ell$ tuples $(f_1, \dots, f_\ell)$
+satisfy $\sum_{j=1}^\ell \|f_j\|_r \le 1$, equipped with the \emph{complete $\ell^r$-metric
+topology} $d_r(f, g) := \|f - g\|_r$. Because every complete metric space is $\kappa$-CGWH,
+this defines a valid condensed set; subadditivity $(|a| + |b|)^r \le |a|^r + |b|^r$ yields
+$\|fg\|_r \le \|f\|_r \|g\|_r$ and $\|fg - f'g'\|_r \le \|f - f'\|_r + \|g - g'\|_r$, so
+multiplication, boundary evaluations at $|w_j|_v \le 1$, and chart gluings are all
+continuous. (By contrast, the weak-* product-of-balls topology fails continuity of
+multiplication on $B_{1,r}^{K_v}\bra{T, T^{-1}}$, since $T^N \to 0$ and $T^{-N} \to 0$
+coefficientwise while $T^N \cdot T^{-N} = 1$.)
+
+For each $n \ge 1$, cover $\Pj^n_{B_{1,r}^{K_v}}$ by the $n + 1$ polydisc charts
+$U_i := \Spec(B_{1,r}^{K_v}\bra{T_0/T_i, \dots, \widehat{1}, \dots, T_n/T_i})$
+($0 \le i \le n$), glued along the overlaps
+\[
+  U_i \cap U_j
+  \;:=\;
+  \Spec\bigl(B_{1,r}^{K_v}\bra{(T_j/T_i)^{\pm 1},\, (T_\ell/T_i)_{\ell \ne i,j}}\bigr)
+\]
+via $T_\ell / T_j = (T_\ell / T_i)(T_j / T_i)^{-1}$ (acting on exponent lattices by the
+involution $(a, (b_\ell)) \mapsto (-a - \sum b_\ell, (b_\ell))$ on
+$\Z \times \Z_{\ge 0}^{n-1}$, hence an isometric isomorphism in $d_r$). Similarly, set
+\[
+  \Pj^1_{\fs}
+  \;:=\;
+  \Spec(\fs[T]) \;\sqcup_{\Spec(\fs[T^{\pm 1}])}\; \Spec(\fs[T^{-1}])
+\]
+for the multiplicative projective line over $\Spec(\fs)$, where $\fs[M]$ denotes the monoid
+$\Gamma$-ring of a commutative monoid $M$. For $R_{k,m}$-modules $M_1, \dots, M_d$ with
+$\ell^r$-norms, write $M_1 \oplus_r \dots \oplus_r M_d$ for the $\ell^r$-direct sum
+(where a tuple of vectors is summable iff the sum of their $r$-norms is $\le 1$), and
+write $\GL_d^{\ell^r}(R_{k,m})$ for the automorphism group of the free $\ell^r$-module
+$R_{k,m}^{\oplus_r d}$ (invertible $d \times d$ matrices $M = (m_{ij})$ over $R_{k,m}$
+whose columns and inverse columns satisfy $\sum_{i=1}^d \|m_{ij}\|_r \le 1$). For $n = 1$,
+let $\Omega^1$ denote the formal twisted line bundle $\Ocal(-2)$ generated by $dT$ on
+$U_0$ and $d(T^{-1}) = -T^{-2}\, dT$ on $U_1$, and write $H^1(\Pj^1_{B_{1,r}^{K_v}}, \Omega^1)$
+for the split congruence quotient of $\Omega^1(U_0 \cap U_1)$ by
+$\Omega^1(U_0) \oplus_r \Omega^1(U_1)$.
+
+\begin{theorem}[Monomial unit rigidity, Picard group, and isometric Hardy splitting]
+\label{thm:pn-geometry}
+Let $K_v \in \{\R, \C\}$, $0 < r \le 1$, and $n \ge 1$.
+\begin{enumerate}
+\item For every $m \ge 1$ and $0 \le k \le m$, the unit group and free $\ell^r$-module
+automorphism groups of $R_{k,m}$ are strictly monomial:
+\[
+  R_{k,m}^\times \;=\; S(K_v) \times u_1^{\Z} \times \cdots \times u_k^{\Z},
+  \qquad
+  \GL_d^{\ell^r}(R_{k,m}) \;=\; (R_{k,m}^\times)^d \rtimes \Symg_d.
+\]
+\item The space $\Pj^n_{B_{1,r}^{K_v}}$ has global sections
+$\Gamma(\Pj^n_{B_{1,r}^{K_v}}, \Ocal) = B_{1,r}^{K_v}$, chart Picard group
+$\check{H}^1(\{U_i\}, \mathbb{G}_m) \cong \Z$ generated by $\Ocal(1)$, and twisted
+global sections
+\[
+  \Gamma\bigl(\Pj^n_{B_{1,r}^{K_v}}, \Ocal(d)\bigr)
+  \;\cong\;
+  \bigl(B_{1,r}^{K_v}\bigr)^{\oplus_r \binom{n+d}{d}}
+\]
+for $d \ge 0$ (and $0$ for $d < 0$). Its relative $B_{1,r}^{K_v}$-valued points over
+$\Spec(B_{1,r}^{K_v})$ are canonically $\Pj^n(K_v)$.
+\item For $n = 1$, the Laurent circle $\Gamma$-ring admits an exact isometric Hardy
+decomposition
+\[
+  B_{1,r}^{K_v}\bra{T, T^{-1}}
+  \;=\;
+  B_{1,r}^{K_v}\bra{T} \;\oplus_r\; T^{-1} B_{1,r}^{K_v}\bra{T^{-1}},
+\]
+inducing $H^0(\Pj^1_{B_{1,r}^{K_v}}, \Omega^1) = 0$ and
+$H^1(\Pj^1_{B_{1,r}^{K_v}}, \Omega^1) \cong B_{1,r}^{K_v} \cdot \frac{dT}{T}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $f = \sum_\alpha a_\alpha \mathbf{u}^\alpha$ and
+$g = \sum_\beta b_\beta \mathbf{u}^\beta$ satisfy $fg = 1$ with $\|f\|_r \le 1$ and
+$\|g\|_r \le 1$. For $0 < r < 1$, strict subadditivity $(s + t)^r < s^r + t^r$
+($s, t > 0$) gives
+\[
+  1 \;=\; \|fg\|_r \;\le\; \sum_{\alpha, \beta} |a_\alpha|_v^r |b_\beta|_v^r
+  \;=\; \|f\|_r \|g\|_r \;\le\; 1,
+\]
+forcing $\|f\|_r = \|g\|_r = 1$ and zero cancellation in $fg$. Consequently,
+$\supp(fg) = \supp(f) + \supp(g)$ inside $\Z^m$, so $|\supp(fg)| = 1$ forces
+$|\supp(f)| = |\supp(g)| = 1$. Thus $f = c \mathbf{u}^\alpha$ with $|c|_v = 1$, and
+invertibility forces $\alpha \in \Z^k \times \{0\}^{m-k}$. For $r = 1$, evaluate $f$ and
+$g$ on the compact torus $(S^1)^m \subset \C^m$ with normalized Haar measure (identifying
+$K_v \subseteq \C$). By Parseval's identity and the $\ell^1$--$\ell^2$ bound,
+$1 = \|fg\|_{L^2((S^1)^m)} \le \|f\|_{L^\infty}\|g\|_{L^2} \le \|f\|_1 \|g\|_2 \le \|f\|_1 \|g\|_1 \le 1$,
+forcing $\|g\|_2 = \|g\|_1 = 1$, which holds for an $\ell^1$ sequence if and only if at
+most one coefficient $b_\beta$ is nonzero (since $\sum |b_\beta|^2 = (\sum |b_\beta|)^2$
+forces $|b_\beta||b_{\beta'}| = 0$ for $\beta \ne \beta'$). The same argument gives
+monomiality of $f$. For $d \ge 2$, let $M = (m_{ij})$ and $N = M^{-1} = (n_{ij})$ lie in
+$\GL_d^{\ell^r}(R_{k,m})$ (so $\sum_i \|m_{i\ell}\|_r \le 1$ and $\sum_\ell \|n_{\ell j}\|_r \le 1$).
+For every $1 \le j \le d$,
+\[
+  1 = \|(MN)_{jj}\|_r
+  \le \sum_{\ell=1}^d \|m_{j\ell}\|_r \|n_{\ell j}\|_r
+  \le \sum_{i,\ell=1}^d \|m_{i\ell}\|_r \|n_{\ell j}\|_r
+  = \sum_{\ell=1}^d \Bigl(\sum_{i=1}^d \|m_{i\ell}\|_r\Bigr) \|n_{\ell j}\|_r
+  \le \sum_{\ell=1}^d \|n_{\ell j}\|_r \le 1.
+\]
+Hence every inequality is an equality, forcing $m_{i\ell} = 0$ for all $i \ne j$ whenever
+$n_{\ell j} \ne 0$. Since $N$ is invertible, each column $j$ of $N$ has some nonzero entry
+$n_{\ell(j), j}$, so column $\ell(j)$ of $M$ is supported purely in row $j$. By
+invertibility $\ell \colon \{1,\dots,d\} \to \{1,\dots,d\}$ is a permutation in $\Symg_d$,
+reducing each nonzero entry $m_{j,\ell(j)}$ to the $d = 1$ unit case.
+
+For~(ii), global sections of $\Ocal(d)$ are series $\sum_\alpha a_\alpha \mathbf{u}^\alpha$
+in $U_0$ whose image on each $U_i$ ($i \ge 1$) has only non-negative exponents after
+multiplying by $(T_0/T_i)^d$; this forces $\alpha_j \ge 0$ for all $j$ and
+$\sum_{j=1}^n \alpha_j \le d$, leaving precisely $\binom{n+d}{d}$ monomials with
+$\ell^r$-sum $\le 1$. By~(i), every \v{C}ech $1$-cocycle in $\check{H}^1(\{U_i\}, \mathbb{G}_m)$
+takes values in $S(K_v) \times (T_j/T_i)^{\Z}$; the constant $S(K_v)$-factors form a
+coboundary on the $n$-simplex of charts, leaving a single degree $d \in \Z$ determined by
+the exponent of $T_1/T_0$ on $U_0 \cap U_1$, so $\check{H}^1(\{U_i\}, \mathbb{G}_m) \cong \Z$.
+On relative $B_{1,r}^{K_v}$-points, $[z_0 : \dots : z_n] \in \Pj^n(K_v)$ lies in chart
+$U_i$ whenever $|z_i|_v = \max_j |z_j|_v$, and overlaps match continuously in $d_r$.
+
+For~(iii), partitioning $k \in \Z$ into $k \ge 0$ and $k < 0$ satisfies
+$\sum_{k \in \Z} |a_k|_v^r = \sum_{k \ge 0} |a_k|_v^r + \sum_{k < 0} |a_k|_v^r$, giving an
+exact isometric $\ell^r$-direct sum. On the formal $1$-form bundle $\Omega^1 = \Ocal(-2)$,
+we have $\Omega^1(U_0) = B_{1,r}^{K_v}\bra{T}\, dT$,
+$\Omega^1(U_1) = T^{-2} B_{1,r}^{K_v}\bra{T^{-1}}\, dT$, and
+$\Omega^1(U_0 \cap U_1) = \Omega^1(U_0) \oplus_r \Omega^1(U_1) \oplus_r B_{1,r}^{K_v} \cdot T^{-1}\, dT$,
+yielding $H^0 = 0$ and split quotient $H^1 \cong B_{1,r}^{K_v} \cdot T^{-1}\, dT$.
+\end{proof}
+
+\begin{remark}[Boundary regularity of $d/dT$ and overconvergent charts]
+\label{rem:overconvergent}
+On the strictly closed $\ell^r$-disc $B_{1,r}^{K_v}\bra{T}$, the de~Rham differential
+$d(\sum a_k T^k) = \sum k a_k T^{k-1}\, dT$ is unbounded because of the growth factor $k$.
+As in Monsky--Washnitzer formal cohomology \cite{MonskyWashnitzer1968} and
+Clausen--Scholze analytic geometry \cite{ClausenScholze2020}, full de~Rham cohomology and
+$\THH$ of completed analytic discs therefore work either on the polynomial sub-$\Gamma$-ring
+$B_{1,r}^{K_v}[T]_{\ell^r}$ (finite $\ell^r$-sums) or on the overconvergent dagger disc
+$\bigcup_{\delta > 1} B_{1,r}^{K_v}\bra{\delta^{-1} T}$, where $k \delta^{-k}$ is bounded.
+\end{remark}
+
+\subsection{Blow-ups of liquid polydiscs}
+\label{subsec:blowups}
+
+Elementary blow-up excision is the geometric backbone of non-$\A^1$-invariant motivic
+homotopy theory \cite{AnnalaIwasa2022}. For $K_v \in \{\R, \C\}$ and $0 < r \le 1$, write
+$\D^2_{B_{1,r}^{K_v}} := \Spec(B_{1,r}^{K_v}\bra{x, y})$ for the liquid $2$-disc,
+$Z := \Spec(B_{1,r}^{K_v}) \hookrightarrow \D^2_{B_{1,r}^{K_v}}$ for the closed origin
+($x = y = 0$), and define the blow-up
+\[
+  \Bl_0\bigl(\D^2_{B_{1,r}^{K_v}}\bigr)
+  \;:=\;
+  \Spec\bigl(B_{1,r}^{K_v}\bra{x, w_1}\bigr)
+  \;\sqcup_{\Spec(B_{1,r}^{K_v}\bra{x, w_1^{\pm 1}})}\;
+  \Spec\bigl(B_{1,r}^{K_v}\bra{y, w_2}\bigr),
+\]
+glued by $y = x w_1$ and $w_2 = w_1^{-1}$, with projection
+$\mathrm{bl} \colon \Bl_0(\D^2_{B_{1,r}^{K_v}}) \to \D^2_{B_{1,r}^{K_v}}$ sending
+$(x, y) \mapsto (x, x w_1)$ on the first chart and $(x, y) \mapsto (y w_2, y)$ on the
+second. Over $\fs[G]$ (for a commutative group $G$), write $\A^2_{\fs[G]} := \Spec(\fs[G][x, y])$
+and define $\Bl_0(\A^2_{\fs[G]})$ by the identical two-chart gluing.
+
+\begin{theorem}[Liquid polydisc blow-up]
+\label{thm:blowup-geometry}
+Let $K_v \in \{\R, \C\}$ and $0 < r \le 1$.
+\begin{enumerate}
+\item The fiber of $\mathrm{bl}$ over the closed origin $Z \hookrightarrow \D^2_{B_{1,r}^{K_v}}$
+is an exact closed subscheme $E \hookrightarrow \Bl_0(\D^2_{B_{1,r}^{K_v}})$ canonically
+isomorphic to $\Pj^1_{B_{1,r}^{K_v}}$.
+\item The analogous gluing over $\fs[G]$ gives $\Bl_0(\A^2_{\fs[G]})$ with exceptional
+divisor $\Pj^1_{\fs[G]}$. For $0 < r < 1$, the residue quotient $\pi_r$ of
+Proposition~\ref{prop:congruence-residue}(i) extends to all infinite $\ell^r$-series
+$(B_{1,r}^{K_v}\bra{x, w_1})^{\mathrm{disc}} \twoheadrightarrow \fs[S(K_v)][x, w_1]$,
+inducing a functorial retract
+$\Bl_0(\D^2_{(B_{1,r}^{K_v})^{\mathrm{disc}}}) \rightleftarrows \Bl_0(\A^2_{\fs[S(K_v)]})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), on the overlap $W_{12} := \Spec(B_{1,r}^{K_v}\bra{x, w_1^{\pm 1}})$ we have
+$y = x w_1$ and $x = y w_2$ with $w_1 w_2 = 1$; the exponent substitution
+$(a, b) \mapsto (a, a - b)$ is an involutive automorphism of $\Z_{\ge 0} \times \Z$, so
+$x^a w_1^b = y^a w_2^{a-b}$ defines an isometric isomorphism
+$B_{1,r}^{K_v}\bra{x, w_1^{\pm 1}} \xrightarrow{\sim} B_{1,r}^{K_v}\bra{y, w_2^{\pm 1}}$
+compatible with the maps from $B_{1,r}^{K_v}\bra{x, y}$. Every series
+$h \in B_{1,r}^{K_v}\bra{x, w_1}$ splits $\ell^r$-isometrically as
+$h = h_0(w_1) + x g(x, w_1)$, so pulling back along $x = y = 0$
+(Proposition~\ref{prop:congruence-residue}(iii)) annihilates $x$ on the first chart
+(leaving $B_{1,r}^{K_v}\bra{w_1}$), annihilates $y$ on the second chart (leaving
+$B_{1,r}^{K_v}\bra{w_2}$), and annihilates $x$ on the overlap (leaving
+$B_{1,r}^{K_v}\bra{w_1^{\pm 1}}$ with $w_2 = w_1^{-1}$), recovering $\Pj^1_{B_{1,r}^{K_v}}$
+canonically.
+
+For~(ii), let $0 < r < 1$ and $f = \sum_{\alpha} a_\alpha \mathbf{u}^\alpha \in R_{k,m}$
+with $\|f\|_r = \sum |a_\alpha|_v^r \le 1$. If some coefficient satisfies $|a_{\alpha_0}|_v = 1$,
+then all other coefficients vanish and $f = a_{\alpha_0} \mathbf{u}^{\alpha_0}$ is a
+single monomial in $\fs[S(K_v)][\mathbf{u}]$; if every coefficient satisfies $|a_\alpha|_v < 1$,
+then sending $f \mapsto 0$ is preserved under summable tuples and Cauchy products by
+strict subadditivity $t < t^r$ ($t \in (0, 1)$). Thus $\pi_r$ extends compatibly across
+all charts of $\Bl_0(\D^2_{(B_{1,r}^{K_v})^{\mathrm{disc}}})$ with section $\iota_r$.
+\end{proof}
+
+% ============================================================================
+\section{The Universal Arithmetic Interval \texorpdfstring{$\Delta^1_\Gamma$}{Delta\^{}1\_Gamma} and Cosimplicial Simplex \texorpdfstring{$\Delta^\bullet_\Gamma$}{Delta\_Gamma}}
+\label{sec:interval}
+
+We now construct the central object of the paper: the single commutative $\Gamma$-ring
+$\Delta^1_\Gamma$ (and its cosimplicial extension $\Delta^\bullet_\Gamma$) whose base
+change yields $\A^1$ at finite primes and $[0, 1]$ at convex archimedean balls.
+
+\subsection{Construction via \texorpdfstring{$\Delta \hookrightarrow \Finp$}{Delta -> Fin\_*} and monoidal interval structure}
+\label{subsec:interval-def}
+
+Let $\Delta$ be the simplex category of nonempty finite ordinals $[n] = \{0 < 1 < \dots < n\}$
+and order-preserving maps. Consider the canonical inclusion functor
+$\iota_\Delta \colon \Delta \hookrightarrow \Finp$ sending $[n] \mapsto \bra{n+1} = \{*, 0, 1, \dots, n\}$
+and a monotone map $\theta \colon [m] \to [n]$ to the pointed map
+$\theta_+ \colon \bra{m+1} \to \bra{n+1}$ satisfying $\theta_+(i) = \theta(i)$ and
+$\theta_+(*) = *$. Every $\theta_+$ commutes with the fold maps:
+$\nabla_{n+1} \circ \theta_+ = \nabla_{m+1}$.
+
+For each $n \ge 0$, consider the functor $F_n \colon \CAlg(\Epa) \to \Set$ given by
+\[
+  F_n(R) \;:=\; \bigl\{(x_0, \dots, x_n) \in R\bra{n+1} : \nabla_{n+1}(x_0, \dots, x_n) = 1_R\bigr\}.
+\]
+The representable $\Gamma$-set $\Gamma^{n+1} := \Finp(\bra{n+1}, -)$ is taut: for any
+pointed map $\alpha \colon \bra{n+1} \to \bra m$, the tuple of inert projections
+$(\mathrm{pr}_1 \circ \alpha, \dots, \mathrm{pr}_m \circ \alpha)$ uniquely determines
+$\alpha(i)$ for every $i \in \{0, \dots, n\}$. Since $\CAlg(\Epa)$ is locally presentable,
+the free commutative taut $\Gamma$-ring $\operatorname{Sym}_{\Epa}(\Gamma^{n+1})$
+represents $R \mapsto R\bra{n+1}$, and imposing $\nabla_{n+1}(x_0, \dots, x_n) = 1_R$ via
+a coequalizer in $\CAlg(\Epa)$ yields a representing commutative taut $\Gamma$-ring
+$\Delta^n_\Gamma \in \CAlg(\Epa)$ (viewed also as a discrete object of $\CAlg(\Cond(\Epa))$).
+
+To motivate the interval multiplication in degree $n = 1$, observe that on the real interval
+$[0, 1]$ with barycentric coordinates $X = t$ and $Y = 1 - t$, the standard contraction
+$(t_1, t_2) \mapsto t_1 t_2$ forces the complementary coordinate to be written without
+subtraction as the positive sum
+$1 - t_1 t_2 = t_1(1 - t_2) + (1 - t_1)t_2 + (1 - t_1)(1 - t_2)$, while the dual
+multiplication $t_1 + t_2 - t_1 t_2$ swaps the roles of $X$ and $Y$. Write
+$\eta \colon \fs \to \Delta^1_\Gamma$ for the unit map.
+
+\begin{proposition}[Cosimplicial simplex and exact monoidal interval structure]
+\label{prop:interval-structure}
+The assignment $[n] \mapsto \Spec(\Delta^n_\Gamma)$ forms a cosimplicial affine
+$\Gamma$-scheme $\Spec(\Delta^\bullet_\Gamma) \colon \Delta \to \Aff_{\Cpa}$
+over $\Spec(\fs)$ (equivalently, a simplicial commutative taut $\Gamma$-ring
+$\Delta^\bullet_\Gamma$). In degree $n = 1$, letting $(X, Y) \in \Delta^1_\Gamma\bra 2$
+denote the universal summable pair with $\nabla_2(X, Y) = 1$, $\Spec(\Delta^1_\Gamma)$
+carries an exact monoidal interval structure over $\Spec(\fs)$:
+\begin{enumerate}
+\item two endpoints $\mathrm{ev}_0, \mathrm{ev}_1 \colon \Delta^1_\Gamma \rightrightarrows \fs$
+sending $(X, Y) \mapsto (0, 1)$ and $(X, Y) \mapsto (1, 0)$ in $\fs\bra 2$;
+\item a reversal involution $\tau \colon \Delta^1_\Gamma \xrightarrow{\sim} \Delta^1_\Gamma$
+sending $(X, Y) \mapsto (Y, X)$;
+\item an associative, commutative contraction $m \colon \Delta^1_\Gamma \to \Delta^1_\Gamma \otimes_{\fs} \Delta^1_\Gamma$
+defined by
+\[
+  m(X, Y) \;=\; \bigl(X_1 X_2,\; X_1 Y_2 + Y_1 X_2 + Y_1 Y_2\bigr)
+  \;\in\; (\Delta^1_\Gamma \otimes_{\fs} \Delta^1_\Gamma)\bra 2,
+\]
+satisfying $(\mathrm{ev}_0 \otimes \mathrm{id}) \circ m = \eta \circ \mathrm{ev}_0$,
+$(\mathrm{ev}_1 \otimes \mathrm{id}) \circ m = \mathrm{id}$, and
+$m \circ \tau = (\tau \otimes \tau) \circ m^{\mathrm{op}}$, where
+$m^{\mathrm{op}}(X, Y) = (X_1 X_2 + X_1 Y_2 + Y_1 X_2,\; Y_1 Y_2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any $\theta \colon [m] \to [n]$ in $\Delta$, the map $R(\theta_+) \colon R\bra{m+1} \to R\bra{n+1}$
+maps $F_m(R)$ into $F_n(R)$ because $\nabla_{n+1} \circ \theta_+ = \nabla_{m+1}$. By Yoneda,
+this makes $[n] \mapsto \Spec(\Delta^n_\Gamma)$ a covariant functor $\Delta \to \Aff_{\Cpa}$
+(explicitly, face maps insert $0$ and degeneracy maps fold adjacent entries $x_i + x_{i+1}$).
+For~(i) and~(ii), $(0, 1)$ and $(1, 0)$ are precisely the two elements of $\fs\bra 2$ with
+fold sum $1$, and swapping coordinates preserves $\nabla_2 = 1$. For~(iii), let
+$(X_1, Y_1)$ and $(X_2, Y_2)$ be the universal pairs in the two factors of
+$\Delta^1_\Gamma \otimes_{\fs} \Delta^1_\Gamma$. Their smash product yields the summable
+$4$-tuple $(X_1 X_2, X_1 Y_2, Y_1 X_2, Y_1 Y_2) \in (\Delta^1_\Gamma \otimes_{\fs} \Delta^1_\Gamma)\bra 4$
+with fold sum $(X_1 + Y_1)(X_2 + Y_2) = 1 \cdot 1 = 1$. Applying the $\Finp$-map
+$\bra 4 \to \bra 2$ sending $1 \mapsto 1$ and $\{2, 3, 4\} \mapsto 2$ produces the summable
+pair $m(X, Y)$ with fold sum $1$. Evaluating at $(X_1, Y_1) = (0, 1)$ gives
+$(0, X_2 + Y_2) = (0, 1)$, matching $\eta \circ \mathrm{ev}_0$, while evaluating at $(1, 0)$
+gives $(X_2, Y_2)$; associativity and symmetry follow from those of multiplication on the
+$8$-tuple $(X_1, Y_1) \otimes (X_2, Y_2) \otimes (X_3, Y_3)$.
+\end{proof}
+
+\subsection{Exact base change to ordinary rings}
+\label{subsec:exact-base-change}
+
+A natural question is why one uses $\Delta^1_\Gamma$ rather than the simpler monoid
+$\Gamma$-ring $\fs[T]$ representing $\A^1_{\F_1}$. In $\CAlg(\Epa)$, the tensor product
+$hA \otimes_{\fs} \fs[T]$ does \emph{not} equal $h(A[T])$: because $1$ and $T$ are not
+summable in $\fs[T]$, the degree-segregated $\Gamma$-ring $R$ with
+$R\bra 1 = \bigcup_{k \ge 0} A \cdot T^k$ and $R\bra m$ consisting of $m$-tuples all lying
+in a single homogeneous degree $A \cdot T^k$ receives compatible morphisms from $hA$ and
+$\fs[T]$ without making $(1, T)$ summable. By contrast, having a single summable partition of unity $X + Y = 1$ automatically
+generates full polynomial addition over every condensed commutative ring
+$A \in \CAlg(\Cond(\Ab))$, where we endow
+$A[t_1, \dots, t_n] := \varinjlim_d A[t_1, \dots, t_n]_{\le d}$ with the inductive
+colimit structure in $\Cond(\Ab)$.
+
+\begin{theorem}[Exact polynomial base change of $\Delta^n_\Gamma$]
+\label{thm:exact-base-change}
+For every condensed commutative ring $A \in \CAlg(\Cond(\Ab))$ (in particular, every
+discrete or $\kappa$-CGWH commutative ring $A$) and every $n \ge 0$, the canonical
+comparison map in $\CAlg(\Cond(\Epa))$ is an isomorphism:
+\[
+  hA \otimes_{\fs} \Delta^n_\Gamma
+  \;\xrightarrow{\;\sim\;}\;
+  h\bigl(A[x_0, \dots, x_n]/(x_0 + \dots + x_n - 1)\bigr)
+  \;\cong\;
+  h\bigl(A[t_1, \dots, t_n]\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+We give the proof for $n = 1$ (writing $t = x_0$, $1 - t = x_1$) in $\CAlg(\Epa)$; the
+general $n \ge 1$ case is identical using multinomial homogeneous bases of degree $d$ in
+$(x_0, \dots, x_n)$, and the condensed version follows sectionwise over $P \in \ExDisc$
+because compact profinite probes into $\varinjlim_d A[t]_{\le d}$ factor through a finite
+degree bound $d$. We verify that for every $R \in \CAlg(\Epa)$, restriction along
+$hA \to h(A[t])$ and $\Delta^1_\Gamma \to h(A[t])$ ($(X, Y) \mapsto (t, 1 - t)$) induces a
+bijection
+\[
+  \Hom_{\CAlg(\Epa)}\bigl(h(A[t]), R\bigr)
+  \;\xrightarrow{\;\sim\;}\;
+  \Hom_{\CAlg(\Epa)}(hA, R) \times \Hom_{\CAlg(\Epa)}(\Delta^1_\Gamma, R).
+\]
+\emph{Injectivity:} Since $R$ is taut, any $\Gamma$-ring morphism $\Phi \colon h(A[t]) \to R$
+is uniquely determined on level $\bra 1$. For any $P(t) = \sum_{k=0}^d a_k t^k \in A[t]$,
+the tuple $(a_0, a_1 t, \dots, a_d t^d)$ lies in $h(A[t])\bra{d+1}$ with fold sum $P(t)$.
+Its image tuple $(\Phi(a_k)\Phi(t)^k)_{k=0}^d \in R\bra{d+1}$ is uniquely determined by
+$\Phi|_{hA}$ and $\Phi(t)$ via Segal injectivity $R\bra{d+1} \hookrightarrow R\bra 1^{d+1}$,
+hence $\Phi(P(t)) = \nabla_{d+1}((\Phi(a_k)\Phi(t)^k)_{k=0}^d)$ is uniquely determined.
+
+\emph{Surjectivity:} Fix $\varphi \colon hA \to R$ and $(x, y) \in R\bra 2$ with
+$\nabla_2(x, y) = 1_R$. For any integer $d \ge 0$, the unweighted family
+$\{t^k (1 - t)^{d-k}\}_{k=0}^d$ is a $\Z$-basis of $A[t]_{\le d}$: expanding
+$t^k (1-t)^{d-k} = \sum_{j=0}^{d-k} (-1)^j \binom{d-k}{j} t^{k+j}$ shows that the
+change-of-basis matrix from $\{1, t, \dots, t^d\}$ is triangular with diagonal entries $1$,
+hence invertible over $\Z$. Thus every $m$-tuple of polynomials
+$(P_1, \dots, P_m) \in A[t]_{\le d}^m$ admits unique coefficients $c_{j,k} \in A$ with
+$P_j(t) = \sum_{k=0}^d c_{j,k} t^k (1 - t)^{d-k}$.
+
+Inside $R$, the $d$-fold product $(x, y)^{\otimes d}$ lies in $R\bra{2^d}$. To extract the
+unweighted basis $\{x^k y^{d-k}\}$ (rather than the Bernstein basis with binomial weights),
+apply the $\Finp$-map $\psi \colon \bra{2^d} \to \bra{d+1}$ sending the single word
+$x^k y^{d-k}$ ($k$ copies of $x$ followed by $d - k$ copies of $y$) to $k + 1$ and all
+remaining $\binom{d}{k} - 1$ permutations to $*$, yielding
+$(x^k y^{d-k})_{k=0}^d \in R\bra{d+1}$. Since $hA$ is totally additive,
+$(c_{j,k})_{1 \le j \le m,\, 0 \le k \le d}$ lies in $hA\bra{m(d+1)}$, so its image lies
+in $R\bra{m(d+1)}$. Multiplying these two tuples in $R$ yields
+$(\varphi(c_{j,k}) x^{k'} y^{d-k'}) \in R\bra{m(d+1)^2}$; applying the $\Finp$-map
+$\bra{m(d+1)^2} \to \bra m$ sending $(j, k, k) \mapsto j$ and $(j, k, k') \mapsto *$
+($k \ne k'$) produces a well-defined $m$-tuple $\Phi_d(P_1, \dots, P_m) \in R\bra m$
+whose $j$-th entry is $\nabla_{d+1}((\varphi(c_{j,k}) x^k y^{d-k})_{k=0}^d)$.
+
+To verify independence of $d$, raising $d$ to $d + 1$ multiplies each $P_j(t)$ by
+$t + (1 - t) = 1$; in $R$, multiplying $(\varphi(c_{j,k}) x^k y^{d-k})_{k=0}^d$ by
+$(x, y) \in R\bra 2$ and folding $(x, y)$ first yields $\Phi_d(P_j) \cdot 1_R = \Phi_d(P_j)$,
+whereas grouping monomials $x^{k'} y^{d+1-k'}$ first yields $\Phi_{d+1}(P_j)$, so
+$\Phi_d = \Phi_{d+1}$ by associativity of $\nabla$. Naturality in $\Finp$-maps acts on
+the $j$-index before multiplying by $(x^{k'} y^{d-k'})$, and multiplicativity
+$\Phi(P)\Phi(Q) = \Phi(PQ)$ follows by taking $d = d_1 + d_2$ and multiplying the tuples
+for $P$ and $Q$. Setting $d = 1$ yields $\Phi(t) = x$ and $\Phi(1 - t) = y$.
+\end{proof}
+
+\subsection{Archimedean phase transition and isometric disc contraction}
+\label{subsec:arch-contraction}
+
+Evaluating $\Delta^\bullet_\Gamma$ on the liquid archimedean balls $B_{1,r}^{K_v}$ reveals
+a sharp phase transition at $r = 1$ and clarifies the role of the condensed mapping
+$\Gamma$-ring $C([0,1], R) \in \CAlg(\Cond(\Epa))$, defined levelwise by
+$C([0,1], R)\bra n := \iHom_{\Cond(\Set)}([0,1], R\bra n)$ (representing the geometric
+product $\Spec(R) \times_{\mathrm{cond}} [0, 1]$ in the condensed topos, computed via a
+profinite presentation $[0, 1] = \operatorname{coeq}(P' \rightrightarrows P)$ as the
+equalizer $\mathrm{eq}(C(P, R) \rightrightarrows C(P', R))$). Write
+$\Delta^n_{\mathrm{top}} := \{(x_0, \dots, x_n) \in \R_{\ge 0}^{n+1} : \sum_{i=0}^n x_i = 1\}$
+for the standard topological $n$-simplex, with standard vertices $e_0, \dots, e_n$, and
+write $\Spec(\Delta^n_\Gamma)(B_{1,r}^{K_v}) := \iHom_{\CAlg(\Cond(\Epa))}(\Delta^n_\Gamma, B_{1,r}^{K_v})$
+for the condensed space of $B_{1,r}^{K_v}$-valued points.
+
+\begin{theorem}[Archimedean evaluation and isometric ${[0,1]}$-contraction]
+\label{thm:arch-phase-contraction}
+Let $K_v \in \{\R, \C\}$, $0 < r \le 1$, and $n \ge 0$.
+\begin{enumerate}
+\item As a condensed space, the $B_{1,r}^{K_v}$-valued points of $\Spec(\Delta^n_\Gamma)$
+satisfy
+\[
+  \Spec(\Delta^n_\Gamma)\bigl(B_{1,r}^{K_v}\bigr)
+  \;=\;
+  \begin{cases}
+    \Delta^n_{\mathrm{top}} & \text{if } r = 1, \\[3pt]
+    \{e_0, \dots, e_n\} \;\text{(discrete vertices)} & \text{if } 0 < r < 1,
+  \end{cases}
+\]
+even when $K_v = \C$. In particular,
+$\Spec(\Delta^1_\Gamma)(B_1^{\R}) = \Spec(\Delta^1_\Gamma)(B_1^{\C}) = [0, 1]$.
+\item For every $m \ge 1$ and every $0 < r \le 1$, the radial contraction homomorphism
+\[
+  H \colon B_{1,r}^{K_v}\bra{T_1, \dots, T_m}
+  \;\longrightarrow\;
+  C\bigl([0,1],\, B_{1,r}^{K_v}\bra{T_1, \dots, T_m}\bigr),
+  \qquad
+  H(f)(t) = f(t T_1, \dots, t T_m),
+\]
+is a continuous homomorphism of condensed taut $\Gamma$-rings satisfying
+$\mathrm{ev}_0 \circ H(f) = f(0, \dots, 0)$ and $\mathrm{ev}_1 \circ H = \mathrm{id}$,
+providing an exact $[0,1]$-contraction of the closed liquid polydisc
+$\D^m_{B_{1,r}^{K_v}}$.
+\item For every totally disconnected Hausdorff commutative ring $A$ (in particular, any
+discrete ring and any non-archimedean local or finite adelic ring $\Ocal_{K,\mathfrak{p}}$,
+$K_{\mathfrak{p}}$, $\widehat{\Ocal}_K$, $\A_{K,f}$), $C([0, 1], hA) = hA$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), a tuple $(x_0, \dots, x_n) \in K_v^{n+1}$ belongs to
+$\Spec(\Delta^n_\Gamma)(B_{1,r}^{K_v})(*)$ if and only if $\sum_{i=0}^n |x_i|_v^r \le 1$
+and $\sum_{i=0}^n x_i = 1$. Since $0 < r \le 1$, subadditivity and the Euclidean triangle
+inequality give
+\[
+  1 \;=\; \Bigl|\sum_{i=0}^n x_i\Bigr|_v^r
+  \;\le\; \Bigl(\sum_{i=0}^n |x_i|_v\Bigr)^r
+  \;\le\; \sum_{i=0}^n |x_i|_v^r
+  \;\le\; 1.
+\]
+Hence every inequality is an equality. For $r = 1$, equality in
+$1 = |\sum x_i|_v = \sum |x_i|_v$ holds in both $\R$ and $\C$ if and only if every $x_i$
+lies on $\R_{\ge 0}$ and $\sum x_i = 1$, yielding $\Delta^n_{\mathrm{top}}$ (with the
+compact Hausdorff topology on every profinite test object $P \in \ProFin$). For
+$0 < r < 1$, strict subadditivity forces at most one $x_i$ to be nonzero, giving
+$(x_0, \dots, x_n) = e_i$.
+
+For~(ii), let $(f_1, \dots, f_\ell) \in B_{1,r}^{K_v}\bra{T_1, \dots, T_m}\bra \ell(*)$,
+with $f_j(\mathbf{T}) = \sum_\alpha a_{j,\alpha} \mathbf{T}^\alpha$ satisfying
+$\sum_{j,\alpha} |a_{j,\alpha}|_v^r \le 1$. For every $t \in [0, 1]$, we have
+$0 \le t^{|\alpha|r} \le 1$, whence
+\[
+  \sum_{j=1}^\ell \sum_\alpha \bigl|a_{j,\alpha} t^{|\alpha|}\bigr|_v^r
+  \;=\;
+  \sum_{j=1}^\ell \sum_\alpha |a_{j,\alpha}|_v^r\, t^{|\alpha|r}
+  \;\le\;
+  \sum_{j=1}^\ell \sum_\alpha |a_{j,\alpha}|_v^r
+  \;\le\; 1.
+\]
+Continuity in $t \in [0, 1]$ with respect to the $\ell^r$-metric topology $d_r$ follows by
+the dominated convergence theorem (dominated by $\sum |a_{j,\alpha}|_v^r \le 1$), with
+$\sup_{t \in [0,1]} d_r(H(f)(t), H(g)(t)) = d_r(f, g)$; multiplicativity and the endpoint
+values at $t = 0, 1$ are immediate.
+
+For~(iii), $[0, 1]$ is connected, so for every $P \in \ProFin$ every continuous map
+$P \times [0, 1] \to A$ into a totally disconnected Hausdorff space $A$ is constant on
+each fiber $\{p\} \times [0, 1]$, hence factors through $P \times [0, 1] \to P$.
+\end{proof}
+
+\begin{remark}[Polynomial Day convolution versus completed series]
+\label{rem:day-vs-mapping}
+On the finite $\ell^r$-polynomial sub-$\Gamma$-ring $B_{1,r}^{K_v}[T]_{\ell^r}$, the
+contraction $T \mapsto T X$ \emph{does} extend directly to a Day-convolution morphism
+$B_{1,r}^{K_v}[T]_{\ell^r} \to B_{1,r}^{K_v}[T]_{\ell^r} \otimes_{\fs} \Delta^1_\Gamma$
+with zero rescaling: given $(f_1, \dots, f_\ell)$ of degree $\le d$, multiply
+$(a_{j,k} T^k)$ by $(X, Y)^{\otimes d} \in \Delta^1_\Gamma\bra{2^d}$ and fold the words
+starting with $X^k$ to obtain $a_{j,k} T^k X^k (X + Y)^{d-k} = a_{j,k} T^k X^k$. It is
+specifically on the \emph{completed} infinite power-series ring $B_{1,r}^{K_v}\bra{T}$
+that algebraic Day convolution lacks a uniform degree bound $d$, making the condensed
+mapping ring $C([0, 1], -)$ essential while leaving totally disconnected rings untouched
+by Theorem~\ref{thm:arch-phase-contraction}(iii).
+\end{remark}
+
+% ============================================================================
+\section{Projective Bundle Formulas and Blow-Up Excision}
+\label{sec:pbf-blowup}
+
+We now establish the two foundational axioms of non-$\A^1$-invariant motivic homotopy
+theory \cite{AnnalaIwasa2022} for our native schemes: Projective Bundle
+Formulas and elementary blow-up excision for $\Kfree$ and $\THH$.
+
+\subsection{Projective Bundle Formulas for \texorpdfstring{$\Kfree$}{K\^{}free} and \texorpdfstring{$\THH$}{THH}}
+\label{subsec:pbf}
+
+For any $R \in \CAlg(\Cond(\Epa))$ (using free $\ell^r$-modules for $R_{k,m}$), write
+$\Kfree(R)$ for the algebraic $K$-theory spectrum of the symmetric monoidal category of
+finitely generated free $R$-modules via group completion
+\cite{Segal1974,Grayson1976,Hokoridani2026LiquidMod}; on a scheme $X$ covered by Zariski
+or chart opens $\{U_i\}$, write $\Kfree(X)$ and $\THH(X)$ for the Zariski homotopy limit
+spectra across the cover. For a commutative monoid $M$, write $\Ss[M] := \Sigma^\infty_+(M)$
+and set $\THH(\fs[M]) := \THH(\Ss[M]) \simeq \Sigma^\infty_+ B^{\mathrm{cyc}}(M)$, where
+$B^{\mathrm{cyc}}(M) \simeq \coprod_{m \in M} B^{\mathrm{cyc}}(M)_m$ is the cyclic bar
+construction (with $B^{\mathrm{cyc}}(\Z)_m \simeq S^1_m$ for all $m \in \Z$, and
+$B^{\mathrm{cyc}}(\N)_0 = *$, $B^{\mathrm{cyc}}(\N)_m \simeq S^1_m$ for $m \ge 1$;
+cf.\ \cite{HesselholtMadsen1997,NikolausScholze2018}). For $r = 1$ Hermitian modules over
+$B_1^{K_v}$ (with unitary or orthogonal automorphism groups $U(d), O(d)$), let
+$\KHerm(B_1^{\C}) \simeq ku$ and $\KHerm(B_1^{\R}) \simeq ko$ denote connective Hermitian
+$K$-theory, and write $KU$ and $KO$ for periodic complex and real topological $K$-theory.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.90, font=\scriptsize]
+  % Left panel: [0,1]-contraction of two closed discs leaving P^1 = S^2 / S^1
+  \begin{scope}[shift={(-3.55, 0)}]
+    \node[font=\footnotesize\bfseries] at (0, 2.55) {Isometric $[0,1]$-contraction of $\Pj^1_{B_{1,r}^{K_v}}$};
+    \fill[black!7] (0, 1.45) ellipse (1.25 and 0.42);
+    \draw[ink] (0, 1.45) ellipse (1.25 and 0.42);
+    \fill[black!90] (0, 1.45) circle (1.8pt);
+    \draw[arr] (0.95, 1.45) -- (0.20, 1.45);
+    \draw[arr] (-0.95, 1.45) -- (-0.20, 1.45);
+    \node[right=4pt, font=\tiny] at (1.25, 1.45) {$U_0 = \D^1_{B_{1,r}^{K_v}} \simeq *$};
+
+    \draw[boldink] (0, 0.35) ellipse (1.25 and 0.34);
+    \fill[black!90] (-1.25, 0.35) circle (1.8pt) (1.25, 0.35) circle (1.8pt);
+    \node[right=4pt, font=\tiny] at (1.25, 0.35) {$U_0 \cap U_1$ (pts $S(K_v)$)};
+
+    \fill[black!7] (0, -0.75) ellipse (1.25 and 0.42);
+    \draw[ink] (0, -0.75) ellipse (1.25 and 0.42);
+    \fill[black!90] (0, -0.75) circle (1.8pt);
+    \draw[arr] (0.95, -0.75) -- (0.20, -0.75);
+    \draw[arr] (-0.95, -0.75) -- (-0.20, -0.75);
+    \node[right=4pt, font=\tiny] at (1.25, -0.75) {$U_1 = \D^1_{B_{1,r}^{K_v}} \simeq *$};
+
+    \draw[dashink, black!45] (-1.25, 1.45) -- (-1.25, -0.75);
+    \draw[dashink, black!45] (1.25, 1.45) -- (1.25, -0.75);
+
+    \node[below=2pt, font=\tiny, black!80] at (0, -1.32)
+      {Betti realization: $\Pj^1(\C) = S^2$, $\Pj^1(\R) = S^1 = (S^\rho)^{C_2}$};
+  \end{scope}
+
+  % Right panel: Blow-up Bl_0(D^2) -> D^2 with exceptional fiber E = P^1
+  \begin{scope}[shift={(3.25, 0)}]
+    \node[font=\footnotesize\bfseries] at (0, 2.55) {Polydisc blow-up $\Bl_0(\D^2_{B_{1,r}^{K_v}}) \to \D^2_{B_{1,r}^{K_v}}$};
+    \foreach \t in {-1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0} {
+      \pgfmathsetmacro{\yy}{1.25 + 0.58*\t}
+      \pgfmathsetmacro{\dx}{1.05*cos(65*\t)}
+      \pgfmathsetmacro{\dy}{0.26*sin(65*\t)}
+      \draw[thinink, black!55] (-\dx, \yy - \dy) -- (\dx, \yy + \dy);
+    }
+    \draw[ink] plot[domain=-1:1, samples=40, smooth]
+      ({1.05*cos(65*\x)}, {1.25 + 0.58*\x + 0.26*sin(65*\x)});
+    \draw[ink] plot[domain=-1:1, samples=40, smooth]
+      ({-1.05*cos(65*\x)}, {1.25 + 0.58*\x - 0.26*sin(65*\x)});
+    \draw[boldink, line width=1.4pt] (0, 0.62) -- (0, 1.92);
+    \fill[black!92] (0, 0.62) circle (1.7pt) (0, 1.92) circle (1.7pt);
+    \node[right=6pt, font=\tiny, fill=white, inner sep=1pt] at (0.18, 2.02)
+      {$E = \Pj^1_{B_{1,r}^{K_v}}$};
+
+    \draw[arr] (-0.55, 0.55) -- (-0.55, -0.25);
+    \draw[arr] (0.55, 0.55) -- (0.55, -0.25);
+    \draw[dashink] (0, 0.58) -- (0, -0.70);
+    \node[right=3pt, font=\tiny] at (0.58, 0.15) {$\mathrm{bl}$};
+
+    \fill[black!7] (0, -0.70) ellipse (1.35 and 0.44);
+    \draw[ink] (0, -0.70) ellipse (1.35 and 0.44);
+    \fill[black!95] (0, -0.70) circle (2.2pt);
+    \node[right=4pt, font=\tiny] at (1.35, -0.70) {$\D^2_{B_{1,r}^{K_v}}$};
+    \node[below=2pt, font=\tiny, black!80] at (0, -1.32)
+      {Cartesian blow-up squares for $\Kfree$ and $\THH$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: radial $[0, 1]$-contraction of both polydisc charts of $\Pj^1_{B_{1,r}^{K_v}}$
+(Betti realization $\Pj^1(\C) = S^2$ and $\Pj^1(\R) = S^1 = (S^\rho)^{C_2}$). Right: the
+blow-up $\Bl_0(\D^2_{B_{1,r}^{K_v}})$ collapsing the exceptional fiber
+$E = \Pj^1_{B_{1,r}^{K_v}}$ onto the origin.}
+\label{fig:contraction-blowup}
+\end{figure}
+
+\begin{theorem}[Projective Bundle Formulas for $\Kfree$ and $\THH$]
+\label{thm:pbf-k-thh}
+Let $K_v \in \{\R, \C\}$ and $0 < r \le 1$.
+\begin{enumerate}
+\item \textup{(Free $\ell^r$ $K$-theory on $\Pj^n$).} For every $n \ge 1$ and every
+$0 < r \le 1$, the bundles $\Ocal, \Ocal(-1), \dots, \Ocal(-n)$ induce an equivalence of
+spectra
+\[
+  \Kfree\bigl(\Pj^n_{B_{1,r}^{K_v}}\bigr)
+  \;\simeq\;
+  \bigoplus_{k=0}^n \Kfree\bigl(B_{1,r}^{K_v}\bigr).
+\]
+At $r = 1$, periodic complex Hermitian $K$-theory satisfies
+$\Map(\C P^n_+, KU) \simeq KU^{\oplus (n+1)}$ (and on connective $ku$,
+$\Map(\C P^n_+, ku) \simeq \bigoplus_{k=0}^n \Sigma^{-2k} ku$, whose connective cover
+under Bott periodicity is $ku^{\oplus(n+1)}$), whereas real Hermitian $K$-theory computes
+$KO(\R P^n)$ (for instance, $KO^0(\R P^2) \cong \Z \oplus \Z/4$), exhibiting $2$-torsion
+obstruction to a split rank-$(n+1)$ formula.
+\item \textup{($\THH$ and $\Kfree$ on $\Pj^n_{\fs[G]}$).} For every commutative group
+$G$ (in particular $G = \{1\}$ and $G = S(K_v)$) and every $n \ge 1$, the Zariski
+hypercover of $\Pj^n_{\fs[G]}$ satisfies the exact Projective Bundle Formulas
+\[
+  \THH\bigl(\Pj^n_{\fs[G]}\bigr)
+  \;\simeq\;
+  \bigoplus_{k=0}^n \THH\bigl(\fs[G]\bigr),
+  \qquad
+  \Kfree\bigl(\Pj^n_{\fs[G]}\bigr)
+  \;\simeq\;
+  \bigoplus_{k=0}^n \Kfree\bigl(\fs[G]\bigr),
+\]
+where the $k$-th summand of $\THH(\Pj^n_{\fs[G]})$ is generated by
+$c_1^{\THH}(\Ocal(1))^k$, with $c_1^{\THH}(\Ocal(1))$ arising from the loop fiber of the
+degree-$0$ cyclic circle $S^1_0$ in $\THH(\fs[G][T^{\pm 1}])$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), write $E_0 := \Kfree(B_{1,r}^{K_v}) \simeq \Sigma^\infty_+(B S(K_v))$ (taking the
+discrete or topological classifying space uniformly across all charts). By
+Theorem~\ref{thm:pn-geometry}(i), every chart $U_i$ and every finite intersection
+$U_I := \bigcap_{i \in I} U_i$ has strictly monomial automorphism groups
+$\GL_d^{\ell^r}(R_{k,m}) = (S(K_v) \times \Z^k)^d \rtimes \Symg_d$ ($k = |I| - 1$),
+independent of the non-inverted variables. By the Barratt--Priddy--Quillen theorem
+\cite{Segal1974}, Quillen--Grayson group completion directly gives
+\[
+  \Kfree(R_{k,m})
+  \;\simeq\;
+  \Sigma^\infty_+\bigl(B(S(K_v) \times \Z^k)\bigr)
+  \;\simeq\;
+  E_0 \otimes \Sigma^\infty_+\bigl((S^1)^k\bigr).
+\]
+In particular, $\Kfree(\D^m_{B_{1,r}^{K_v}}) \simeq E_0$ for $k = 0$, and for $k = 1$ the
+stable splitting $\Sigma^\infty_+(S^1) \simeq \Ss \oplus \Sigma \Ss$ yields
+$\Kfree(R_{1,m}) \simeq E_0 \oplus \Sigma E_0$.
+
+We prove $\Kfree(\Pj^n_{B_{1,r}^{K_v}}) \simeq E_0^{\oplus (n+1)}$ by induction on $n$
+(Figure~\ref{fig:contraction-blowup}, left). For $n = 1$, the Mayer--Vietoris pullback of
+$E_0 \to E_0 \oplus \Sigma E_0 \leftarrow E_0$ evaluates to
+$E_0 \oplus \Omega\Sigma E_0 \simeq E_0^{\oplus 2}$. For $n \ge 2$, cover
+$\Pj^n_{B_{1,r}^{K_v}}$ by $U_0 = \D^n$ and $V := \bigcup_{i=1}^n U_i$. On each chart of
+$V$, the coordinate $T_0/T_i$ is non-inverted, so $\Kfree(V) \simeq \Kfree(\Pj^{n-1}_{B_{1,r}^{K_v}}) \simeq E_0^{\oplus n}$
+by the induction hypothesis. On the overlap $U_0 \cap V = \bigcup_{i=1}^n (U_0 \cap U_i)$,
+for each nonempty subset $J \subseteq \{1, \dots, n\}$, the unit group on
+$U_0 \cap \bigcap_{j \in J} U_j$ is $S(K_v) \times \Z^J$, and the stable splitting
+$\Sigma^\infty_+((S^1)^J) \simeq \bigoplus_{L \subseteq J} \Sigma^{|L|} \Ss_L$ is
+functorial in inclusions $J \subseteq J'$. For a fixed subset $L \subseteq \{1, \dots, n\}$,
+the homotopy limit over the punctured $(n-1)$-simplex of nonempty $J \subseteq \{1, \dots, n\}$
+of the diagram assigning $\Sigma^{|L|} \Ss$ if $L \subseteq J$ and $0$ otherwise is
+$\Map_*(|\Delta^{n-1}| / |\Delta^{n-1} \setminus U_L|,\, \Sigma^{|L|}\Ss)$:
+\begin{itemize}
+\item if $L = \varnothing$, this is $\mathrm{holim}_{\Delta^{n-1}} \Ss \simeq \Ss$;
+\item if $\varnothing \subsetneq L \subsetneq \{1, \dots, n\}$, picking $a \notin L$
+contracts $\Delta^{n-1} \setminus U_L$ via $J \mapsto J \cup \{a\} \leftarrow \{a\}$,
+yielding $0$;
+\item if $L = \{1, \dots, n\}$, $|\Delta^{n-1}| / |\partial \Delta^{n-1}| \simeq S^{n-1}$,
+yielding $\Omega^{n-1}\Sigma^n \Ss \simeq \Sigma \Ss$.
+\end{itemize}
+Hence $\Kfree(U_0 \cap V) \simeq E_0 \otimes (\Ss \oplus \Sigma \Ss)$ for every $n \ge 1$.
+In the Mayer--Vietoris pullback
+$E_0 \otimes \mathrm{holim}(\Ss \to \Ss \oplus \Sigma \Ss \leftarrow \Ss^{\oplus n})$,
+the map $\Ss^{\oplus n} \to \Sigma \Ss$ is nullhomotopic ($\pi_0(\Sigma \Ss) = \pi_{-1}(\Ss) = 0$),
+leaving $E_0 \otimes (\Ss^{\oplus n} \oplus \Omega\Sigma \Ss) \simeq E_0^{\oplus (n+1)}$.
+To verify that $\Ocal, \Ocal(-1), \dots, \Ocal(-n)$ realize this equivalence, set
+$\mathcal{K}_n := \mathrm{holim}_I \Sigma^\infty_+(B(\Z^I/\Z))$, so that
+$\Kfree(\Pj^n_{B_{1,r}^{K_v}}) \simeq E_0 \otimes \mathcal{K}_n$. In the \v{C}ech
+homology spectral sequence
+\[
+  E^1_{p,q}
+  \;=\;
+  \bigoplus_{|I|=p+1} H_q\bigl(B(\Z^I/\Z); \Z\bigr)
+  \;\Longrightarrow\;
+  H_{q-p}(\mathcal{K}_n; \Z),
+\]
+the class $x := [\Ocal] - [\Ocal(-1)]$ is represented by the $1$-cocycle $c_{ij} = e_j - e_i$,
+whose $k$-fold cup--Pontryagin product satisfies
+$c^{\smile k}(0, \dots, k) = e_1 \wedge \cdots \wedge e_k$, generating
+$E^\infty_{k,k} \cong H_k((S^1)^k; \Z) \cong \Z$ for $0 \le k \le n$. By Whitehead's
+theorem, the map induced by $\Ocal, \dots, \Ocal(-n)$ is an equivalence. For Hermitian
+$K$-theory at $r = 1$, $[0,1]$-invariance reduces $\Pj^n_{B_1^{K_v}}$ to $\Pj^n(K_v)$,
+where periodic $KU(\C P^n) \simeq KU^{\oplus(n+1)}$ (and $\Map(\C P^n_+, ku) \simeq \bigoplus_{k=0}^n \Sigma^{-2k} ku$),
+whereas $KO^0(\R P^2) \cong \Z \oplus \Z/4$ by Adams \cite[Theorem~7.4]{Adams1962}.
+
+For~(ii), the $\Kfree$ equivalence on $\Pj^n_{\fs[G]}$ follows verbatim from the simplex
+calculation of~(i) with $E_0 = \Sigma^\infty_+(BG)$. For $\THH(\Pj^n_{\fs[G]})$, on each
+nonempty chart intersection $U_I$ ($I \subseteq \{0, \dots, n\}$), $\THH(U_I)$ splits by
+multidegree $\mathbf{m} = (m_0, \dots, m_n) \in \Z^{n+1}$ with $\sum_{i=0}^n m_i = 0$ and
+$m_k \ge 0$ for all $k \notin I$ (after tensoring with
+$\THH(\fs[G]) \simeq \Sigma^\infty_+ B^{\mathrm{cyc}}(G)$), and finite homotopy limits
+commute with infinite direct sums in $\Sp$. For any nonzero multidegree $\mathbf{m} \ne 0$,
+both $N(\mathbf{m}) := \{k : m_k < 0\}$ and $P(\mathbf{m}) := \{k : m_k > 0\}$ are
+nonempty; a chart $U_I$ carries the $\mathbf{m}$-summand precisely when
+$N(\mathbf{m}) \subseteq I$, and choosing $p \in P(\mathbf{m})$ contracts the complement
+$\{I : N(\mathbf{m}) \not\subseteq I\}$ via $I \mapsto I \cup \{p\} \leftarrow \{p\}$,
+forcing the homotopy limit in multidegree $\mathbf{m}$ to vanish (for $n = 1$, this is
+the cancellation of $m \ge 1$ and $m \le -1$ in the Mayer--Vietoris pullback). In
+multidegree $\mathbf{m} = 0$, the chart diagram is precisely
+$I \mapsto \THH(\fs[G]) \otimes \Sigma^\infty_+(B(\Z^I/\Z))$ (for $n = 1$, the pullback
+of $\THH(\fs[G]) \to \THH(\fs[G]) \otimes \Sigma^\infty_+(S^1_0) \leftarrow \THH(\fs[G])$),
+whose homotopy limit is $\THH(\fs[G]) \otimes \mathcal{K}_n \simeq \bigoplus_{k=0}^n \THH(\fs[G])$
+by the identical simplex calculation as in~(i).
+\end{proof}
+
+\subsection{Elementary blow-up excision for \texorpdfstring{$\Kfree$}{K\^{}free} and \texorpdfstring{$\THH$}{THH}}
+\label{subsec:blowup-excision}
+
+We now verify cartesian blow-up excision for both $\Kfree$ and $\THH$
+(Figure~\ref{fig:contraction-blowup}, right).
+
+\begin{theorem}[Exact blow-up excision for $\Kfree$ and $\THH$]
+\label{thm:blowup-excision}
+Let $K_v \in \{\R, \C\}$ and $0 < r \le 1$.
+\begin{enumerate}
+\item The blow-up square of Theorem~\ref{thm:blowup-geometry}(i) induces a cartesian square
+of spectra in free $\ell^r$ $K$-theory:
+\[
+  \begin{array}{ccc}
+    \Kfree\bigl(\D^2_{B_{1,r}^{K_v}}\bigr) & \longrightarrow & \Kfree\bigl(\Bl_0(\D^2_{B_{1,r}^{K_v}})\bigr) \\
+    \downarrow & & \downarrow \\
+    \Kfree\bigl(\Spec(B_{1,r}^{K_v})\bigr) & \longrightarrow & \Kfree\bigl(\Pj^1_{B_{1,r}^{K_v}}\bigr).
+  \end{array}
+\]
+\item For every commutative group $G$ (in particular $G = \{1\}$ and $G = S(K_v)$ for the
+$0 < r < 1$ residue models), the blow-up square for $\Bl_0(\A^2_{\fs[G]})$ induces a
+cartesian square of spectra in topological Hochschild homology:
+\[
+  \begin{array}{ccc}
+    \THH\bigl(\A^2_{\fs[G]}\bigr) & \longrightarrow & \THH\bigl(\Bl_0(\A^2_{\fs[G]})\bigr) \\
+    \downarrow & & \downarrow \\
+    \THH\bigl(\Spec(\fs[G])\bigr) & \longrightarrow & \THH\bigl(\Pj^1_{\fs[G]}\bigr).
+  \end{array}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), by Theorem~\ref{thm:pn-geometry}(i) the vertical restriction maps on the charts
+of $\Bl_0(\D^2_{B_{1,r}^{K_v}})$ are equivalences:
+\begin{align*}
+  \Kfree\bigl(B_{1,r}^{K_v}\bra{x, w_1}\bigr) &\xrightarrow{\;\sim\;} \Kfree\bigl(B_{1,r}^{K_v}\bra{w_1}\bigr), \qquad
+  \Kfree\bigl(B_{1,r}^{K_v}\bra{y, w_2}\bigr) \xrightarrow{\;\sim\;} \Kfree\bigl(B_{1,r}^{K_v}\bra{w_2}\bigr), \\
+  \Kfree\bigl(B_{1,r}^{K_v}\bra{x, w_1^{\pm 1}}\bigr) &\xrightarrow{\;\sim\;} \Kfree\bigl(B_{1,r}^{K_v}\bra{w_1^{\pm 1}}\bigr).
+\end{align*}
+Hence the Mayer--Vietoris square defining $\Kfree(\Bl_0(\D^2_{B_{1,r}^{K_v}}))$ maps by a
+termwise equivalence onto that of $\Kfree(\Pj^1_{B_{1,r}^{K_v}})$, making the right
+vertical arrow an equivalence; the left vertical arrow is also an equivalence by ball
+invariance of $\Kfree$, so the square is cartesian.
+
+For~(ii), it suffices by tensoring with $\THH(\fs[G])$ to take $G = \{1\}$. Identify the
+four monoids inside the lattice $\Z^2$ (with $x = (1, 0)$ and $y = (0, 1)$):
+$M_X = \{(a, b) : a \ge 0,\, b \ge 0\}$,
+$M_{W_1} = \{(a, b) : b \ge 0,\, a + b \ge 0\}$ (generated by $x = (1,0)$ and $w_1 = (-1,1)$),
+$M_{W_2} = \{(a, b) : a \ge 0,\, a + b \ge 0\}$ (generated by $y = (0,1)$ and $w_2 = (1,-1)$),
+and $M_{W_{12}} = \{(a, b) : a + b \ge 0\}$ (generated by $x = (1,0)$ and $w_1^{\pm 1} = (\mp 1, \pm 1)$).
+Decomposing $\THH(\Bl_0(\A^2_{\fs})) = \THH(\fs[M_{W_1}]) \times_{\THH(\fs[M_{W_{12}}])} \THH(\fs[M_{W_2}])$
+by bidegree $(a, b) \in \Z^2$ (using that finite homotopy limits commute with infinite
+direct sums in $\Sp$) yields six disjoint regimes:
+\begin{itemize}
+\item \emph{$a + b < 0$:} All four monoids vanish.
+\item \emph{$a + b = 0$, $(a, b) \ne (0, 0)$:} Each such bidegree lies in exactly one of
+$M_{W_1}$ ($b > 0$) or $M_{W_2}$ ($a > 0$) and in $M_{W_{12}}$, so the pullback vanishes,
+matching $M_X$ and $E = \Pj^1_{\fs}$.
+\item \emph{$a + b > 0$ with $a < 0$ or $b < 0$:} Again $(a, b)$ lies in precisely one of
+$M_{W_1}, M_{W_2}$ and in $M_{W_{12}}$, so the pullback vanishes, matching $M_X$.
+\item \emph{$a > 0$ and $b > 0$ (open first quadrant):} In $M_X = \N^2$, the $(a,b)$-component
+of $B^{\mathrm{cyc}}$ is $(S^1)^2 = S^1_a \times S^1_b$. In $M_{W_1} \cong \N^2$
+(coordinates $(a+b, b)$), $M_{W_2} \cong \N^2$ (coordinates $(a+b, a)$), and
+$M_{W_{12}} \cong \N \times \Z$ (coordinates $(a+b, b)$), all three components are
+$(S^1)^2$; the map $M_X \to M_{W_1}$ acts on $H_1((S^1)^2)$ by
+$\left(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right)$ ($\det = 1$), and
+$M_{W_2} \to M_{W_{12}}$ acts by
+$\left(\begin{smallmatrix} 1 & 0 \\ 1 & -1 \end{smallmatrix}\right)$ ($\det = -1$), so all
+three maps are homotopy equivalences of $(S^1)^2$, giving pullback $(S^1)^2$ matching
+$\THH(\A^2_{\fs})_{(a,b)}$.
+\item \emph{Axes ($a > 0, b = 0$ or $a = 0, b > 0$):} By symmetry take $a > 0, b = 0$.
+In $M_X$ and $M_{W_1}$, the component is $S^1_a$; in $M_{W_2}$ (coordinates $(a, a)$) and
+$M_{W_{12}}$ (coordinates $(a, 0)$ with $\Z$-factor $S^1_0$), both components are $(S^1)^2$
+and $M_{W_2} \to M_{W_{12}}$ is a homotopy equivalence ($\det = -1$). Hence the pullback of
+$S^1_a \to (S^1)^2 \xleftarrow{\sim} (S^1)^2$ is $S^1_a$, matching $\THH(\A^2_{\fs})_{(a,0)}$.
+\item \emph{Origin $(a, b) = (0, 0)$:} $M_X$ has $\Ss$, while the pullback on $\Bl_0(\A^2_{\fs})$
+is $\Ss \times_{\Sigma^\infty_+(S^1_0)} \Ss \simeq \Ss \oplus \Ss$, mapping identically onto
+$\THH(\Pj^1_{\fs}) \simeq \Ss \oplus \Ss$.
+\end{itemize}
+Comparing horizontal cofibers, both rows have cofiber $\Ss$ (equivalently fiber
+$\Sigma^{-1}\Ss$) concentrated in bidegree $(0, 0)$ with the identity map between them, so
+the square is cartesian.
+\end{proof}
+
+% ============================================================================
+\section{Two-Stage Native Motives: \texorpdfstring{$\MS^{\ntv} \to \SH^{\ntv}_{\Delta^1_\Gamma, [0,1]}$}{MS -> SH}}
+\label{sec:motives}
+
+The contrast established in Sections~\ref{sec:interval} and~\ref{sec:pbf-blowup} motivates
+a two-stage motivic localization: invert $\Pj^1$ first without imposing interval
+invariance, and localize at $\Delta^1_\Gamma$ and $[0,1]$ only at the second stage
+(previewed in Figure~\ref{fig:motivic-funnel}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.90, font=\scriptsize]
+  % Left chamber: Stage 1 MS^cond
+  \draw[ink, fill=black!4] (-5.4, -1.05) .. controls (-5.75, 0.35) and (-5.75, 1.35) .. (-5.4, 2.25)
+    -- (-1.05, 2.25) -- (-1.05, -1.05) -- cycle;
+  \node[font=\footnotesize\bfseries] at (-3.3, 2.55) {Stage 1: $\MS^{\ntv}$ ($\Pj^1$-inverted only)};
+
+  % Upper smooth ribbon (K^free, Pic-hat) passing through wall
+  \draw[boldink, line width=1.25pt] (-5.0, 1.35) .. controls (-3.4, 1.55) and (-2.0, 1.15) .. (-0.35, 1.25)
+    -- (1.55, 1.25);
+  \node[above=2pt, font=\tiny, fill=white, inner sep=1pt] at (-3.25, 1.48) {$\Kfree$, $\Delta^1_\Gamma$-inv.\ $\Pichat$};
+
+  % Lower cyclic coil (THH) stopping at wall
+  \draw[ink, decorate, decoration={coil, segment length=5pt, amplitude=4.2pt}]
+    (-5.0, 0.05) -- (-0.42, 0.05);
+  \draw[boldink] (-0.35, 0.05) circle (3.5pt);
+  \node[below=5pt, font=\tiny, fill=white, inner sep=1pt] at (-3.15, -0.15) {$\THH$ (non-$\Delta^1_\Gamma$-invariant)};
+
+  % Side-lobe: 0 < r < 1 residue retract
+  \draw[ink, fill=black!6] (-3.3, -2.08) ellipse (2.05 and 0.44);
+  \node[font=\tiny] at (-3.3, -2.08) {$\MS^{\ntv}(\Spec(\fs[S(K_v)]))$ ($0 < r < 1$)};
+  \draw[arr] (-3.60, -1.08) -- (-3.60, -1.62);
+  \draw[arr] (-3.00, -1.62) -- (-3.00, -1.08);
+  \node[left=3pt, font=\tiny] at (-3.62, -1.35) {$\pi_r^*$};
+  \node[right=3pt, font=\tiny] at (-2.98, -1.35) {$\iota_r^*$ (retract)};
+
+  % Center prism wall: Localization L_{Delta^1_Gamma, [0,1]}
+  \draw[boldink, fill=white] (-0.55, -1.35) -- (-0.15, -1.10) -- (-0.15, 2.50) -- (-0.55, 2.25) -- cycle;
+  \draw[dashink] (-0.35, -1.22) -- (-0.35, 2.38);
+  \node[above=5pt, font=\scriptsize\bfseries] at (-0.35, 2.52) {$L_{\Delta^1_\Gamma, [0,1]}$};
+
+  % Right side: Stage 2 SH^cond and three realizations
+  \node[font=\footnotesize\bfseries] at (3.25, 2.55) {Stage 2: $\SH^{\ntv}_{\Delta^1_\Gamma, [0,1]}$};
+  \draw[arr] (1.55, 1.25) .. controls (2.25, 1.45) and (2.65, 1.70) .. (3.25, 1.78);
+  \draw[arr] (1.55, 1.25) -- (3.25, 0.72);
+  \draw[arr] (1.55, 1.25) .. controls (2.25, 0.75) and (2.65, 0.15) .. (3.25, -0.45);
+
+  % Realization 1: finite primes -> Morel-Voevodsky
+  \begin{scope}[shift={(4.45, 1.78)}]
+    \draw[boldink] (-0.85, 0) -- (0.85, 0);
+    \foreach \x in {-0.55, 0, 0.55} {\fill[black!90] (\x, 0) circle (1.6pt);}
+    \node[below=3pt, font=\tiny] at (0, -0.05) {over $hA$: $\SH_{\A^1}(A)$};
+  \end{scope}
+
+  % Realization 2: B_1^C -> Sp (Betti)
+  \begin{scope}[shift={(4.45, 0.72)}]
+    \fill[black!7] (0, 0) circle (0.40);
+    \draw[ink] (0, 0) circle (0.40);
+    \draw[thinink, black!40] (-0.40, 0) arc (180:360:0.40 and 0.12);
+    \node[right=4pt, font=\tiny] at (0.42, 0.0) {Betti over $B_1^{\C}$: $\Sp$};
+  \end{scope}
+
+  % Realization 3: B_1^R -> Sp^{C_2} (F_\infty)
+  \begin{scope}[shift={(4.45, -0.48)}]
+    \fill[black!7] (0, 0) circle (0.40);
+    \draw[ink] (0, 0) circle (0.40);
+    \draw[boldink] (-0.40, 0) -- (0.40, 0);
+    \draw[dashink] (0, -0.48) -- (0, 0.48);
+    \node[right=4pt, font=\tiny] at (0.42, 0.0) {Betti over $B_1^{\R}$: $\Sp^{C_2}$ ($F_\infty$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Preview of the two-stage motivic localization of Sections~\ref{subsec:stage1-ms}--\ref{subsec:stage2-sh}.
+Stage~1 ($\MS^{\ntv}$) accommodates $\THH$ and the $0 < r < 1$ residue retract
+$(\iota_r^*, \pi_r^*)$; Stage~2 ($L_{\Delta^1_\Gamma,[0,1]}$) annihilates non-invariant
+$\THH$ modes while uniting Morel--Voevodsky $\A^1$-motives at finite primes with Betti
+realizations $\Sp$ and $\Sp^{C_2}$ at archimedean places.}
+\label{fig:motivic-funnel}
+\end{figure}
+
+\subsection{Stage 1: Non-interval-invariant \texorpdfstring{$\Pj^1$}{P\^{}1}-motives \texorpdfstring{$\MS^{\ntv}$}{MS\^{}ntv}}
+\label{subsec:stage1-ms}
+
+Fix a base native scheme $Y$. We specify the admissible small site
+$(\mathrm{Sm}_Y^{\ntv}, J_Y)$ by base regime:
+\begin{itemize}
+\item For $Y = \Spec(hA)$ ($A$ an ordinary commutative ring), $\mathrm{Sm}_Y^{\ntv}$
+is the category $\mathrm{Sm}_A$ of smooth finite-presentation $A$-schemes with the
+classical Nisnevich topology $J_{\mathrm{Nis}}$ \cite{MorelVoevodsky1999}.
+\item For $Y = \Spec(B_{1,r}^{K_v})$ or $Y = \Spec(\fs[G])$, $\mathrm{Sm}_Y^{\ntv}$
+is the admissible category of native schemes over $Y$ generated under finite
+Zariski/chart gluings from affine polydiscs $\D^m_Y$ (resp.\ $\A^m_{\fs[G]}$), principal
+and completed Laurent localizations, projective spaces $\Pj^n_Y$, and coordinate blow-ups
+$\Bl_0(\D^2_Y)$ (resp.\ $\Bl_0(\A^2_{\fs[G]})$), equipped with its chart Zariski topology
+$J_{\mathrm{Zar}}$.
+\end{itemize}
+Following Annala--Iwasa \cite{AnnalaIwasa2022} and Lurie's theory of presentable
+$\infty$-categories $\mathrm{Pr}^{\mathrm{L}}$ \cite{LurieHTT,LurieHA}, form the
+presentable symmetric monoidal $\infty$-category $\Sh_{J_Y}(\mathrm{Sm}_Y^{\ntv}; \Sp)$
+of $J_Y$-sheaves of spectra. Let $\Pj^1_Y$ denote the projective line over $Y$, pointed
+at $\infty$, and set $\mathbb{T}_Y := \Sigma^\infty(\Pj^1_Y, \infty)$. Define the
+\emph{elementary blow-up and projective-bundle localization}
+$\MS^{\mathrm{eff},\ntv}(Y)$ as the reflective localization of
+$\Sh_{J_Y}(\mathrm{Sm}_Y^{\ntv}; \Sp)$ inverting:
+\begin{enumerate}
+\item the elementary blow-up excision maps
+\[
+  \Sigma^\infty_+(\Bl_Z X) \;\sqcup_{\Sigma^\infty_+ E}\; \Sigma^\infty_+ Z
+  \;\longrightarrow\;
+  \Sigma^\infty_+ X
+\]
+for coordinate blow-ups in $\mathrm{Sm}_Y^{\ntv}$, and
+\item the twisted projective bundle projection equivalences
+\[
+  \bigoplus_{k=0}^n \Sigma^\infty_+(X) \otimes \mathbb{T}_Y^{\otimes k}
+  \;\xrightarrow{\;\sim\;}\;
+  \Sigma^\infty_+\bigl(X \times_Y \Pj^n_Y\bigr)
+\]
+for $n \ge 1$ (and arbitrary vector-bundle projective bundles over ordinary schemes $hA$).
+\end{enumerate}
+Formally inverting $\mathbb{T}_Y$
+in presentable symmetric monoidal $\infty$-categories defines the stable $\infty$-category
+of \emph{Stage~1 native motivic spectra}:
+\[
+  \MS^{\ntv}(Y)
+  \;:=\;
+  \MS^{\mathrm{eff},\ntv}(Y)\bigl[\mathbb{T}_Y^{-1}\bigr].
+\]
+
+\begin{theorem}[Properties of Stage~1 native motives $\MS^{\ntv}$]
+\label{thm:stage1-ms}
+Let $K_v \in \{\R, \C\}$ and $0 < r \le 1$.
+\begin{enumerate}
+\item Over $Y = \Spec(B_{1,r}^{K_v})$ (for every $0 < r \le 1$), free $\ell^r$ algebraic
+$K$-theory $\Kfree$ defines a $\mathbb{T}_Y$-periodic object in
+$\MS^{\ntv}(\Spec(B_{1,r}^{K_v}))$; over $Y = \Spec(\fs[G])$ (for any commutative
+group $G$, including $G = \{1\}$ and $G = S(K_v)$), both $\Kfree$ and $\THH$ define
+$\mathbb{T}_Y$-periodic objects in $\MS^{\ntv}(Y)$ via the $\mathbb{T}_Y$-periodicity
+maps induced by $c_1(\Ocal(1))$ and $c_1^{\THH}(\Ocal(1))$.
+\item For every $0 < r < 1$, the discrete residue retract
+$\fs[S(K_v)] \xrightarrow{\iota_r} (B_{1,r}^{K_v})^{\mathrm{disc}} \xrightarrow{\pi_r} \fs[S(K_v)]$
+of Proposition~\ref{prop:congruence-residue}(i) (extended coefficientwise on chart rings
+via Theorem~\ref{thm:blowup-geometry}(ii)) induces a symmetric monoidal retract of
+Stage~1 motivic categories:
+\[
+  \MS^{\ntv}\bigl(\Spec(\fs[S(K_v)])\bigr)
+  \xrightarrow{\;\iota_r^*\;}
+  \MS^{\ntv}\bigl(\Spec((B_{1,r}^{K_v})^{\mathrm{disc}})\bigr)
+  \xrightarrow{\;\pi_r^*\;}
+  \MS^{\ntv}\bigl(\Spec(\fs[S(K_v)])\bigr),
+\]
+satisfying $\pi_r^* \circ \iota_r^* \simeq \mathrm{id}$. At $r = 1$, no geometric retract
+induced by a $\Gamma$-ring homomorphism $B_1^{K_v} \to \fs[S(K_v)]$ exists.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), a Zariski sheaf of spectra $\mathcal{F}$ equipped with a $\mathbb{T}_Y$-periodicity
+equivalence $\Omega_{\mathbb{T}_Y}\mathcal{F} \simeq \mathcal{F}$ (induced by
+$c_1(\Ocal(1))$) descends to $\MS^{\ntv}(Y)$ if and only if it satisfies the
+resulting untwisted Projective Bundle Formula
+$\mathcal{F}(X \times_Y \Pj^n_Y) \simeq \bigoplus_{k=0}^n \Omega_{\mathbb{T}_Y}^k \mathcal{F}(X) \simeq \mathcal{F}(X)^{\oplus(n+1)}$
+and elementary blow-up excision on the generators of $\mathrm{Sm}_Y^{\ntv}$
+\cite{AnnalaIwasa2022}. Both properties are established for $\Kfree$ over $B_{1,r}^{K_v}$
+and for both $\Kfree$ and $\THH$ over $\fs[G]$ by Theorems~\ref{thm:pbf-k-thh}
+and~\ref{thm:blowup-excision}.
+
+For~(ii), recall that pullback $(-)^*$ on motivic categories is covariant in ring
+homomorphisms (contravariant in affine schemes). Along $\pi_r$, killing $\mathfrak{m}_r$
+in $(B_{1,r}^{K_v}\bra{\mathbf{u}})^{\mathrm{disc}}$ sends every series with all
+$|a_\alpha|_v < 1$ to $0$ (Theorem~\ref{thm:blowup-geometry}(ii)), giving
+$(B_{1,r}^{K_v}\bra{\mathbf{u}})^{\mathrm{disc}} \otimes_{(B_{1,r}^{K_v})^{\mathrm{disc}}} \fs[S(K_v)] \cong \fs[S(K_v)][\mathbf{u}]$.
+In the reverse direction $\iota_r$, naive Day tensoring with $\fs[S(K_v)][T]$ yields the
+degree-segregated polynomial ring rather than $(B_{1,r}^{K_v}\bra{T})^{\mathrm{disc}}$;
+instead, the coefficientwise $\ell^r$-extension functor
+$\fs[S(K_v)][\mathbf{u}] \mapsto (B_{1,r}^{K_v}\bra{\mathbf{u}})^{\mathrm{disc}}$ carries
+chart gluings, $\Pj^n$-charts, and coordinate blow-ups into $\mathrm{Sm}_{(B_{1,r}^{K_v})^{\mathrm{disc}}}^{\ntv}$
+compatibly with $\pi_r \circ \iota_r = \mathrm{id}$. Passing to left Kan extensions gives
+$\pi_r^* \circ \iota_r^* \simeq (\pi_r \circ \iota_r)^* \simeq \mathrm{id}$. At $r = 1$,
+$\Hom_{\CAlg(\Epa)}(B_1^{K_v}, \fs[S(K_v)]) = \varnothing$ by
+Proposition~\ref{prop:congruence-residue}(ii) (as $q(\tfrac{1}{2})$ can be neither $0$ nor
+a unit in $S(K_v)$).
+\end{proof}
+
+\begin{remark}[Scope of $\infty$-categorical versus classical methods]
+\label{rem:infty-scope}
+To keep foundational dependencies explicit: Sections~\ref{sec:schemes} and~\ref{sec:interval}
+are strictly $1$-categorical and analytic; the $\Kfree$ and $\THH$ computations of
+Sections~\ref{sec:pbf-blowup} and~\ref{sec:global-probes} use classical Quillen--Grayson
+group completion, cyclic bar complexes, and homotopy pullbacks of spectra (expressible
+equally well in Bousfield--Friedlander's model category of $\Gamma$-spaces
+\cite{BousfieldFriedlander1978}). The sole place where nontrivial $\infty$-categorical
+coherence \cite{LurieHTT,LurieHA} is invoked is the presentable symmetric monoidal
+$\Pj^1$-inversion defining $\MS^{\ntv}(Y)$ and
+$\SH^{\ntv}_{\Delta^1_\Gamma,[0,1]}(Y)$ (specifically, symmetric monoidal
+inversion of a tensor object in $\mathrm{Pr}^{\mathrm{L}}$ via
+\cite[\S 2.1, Proposition~2.9]{Robalo2015} and \cite[\S 5.5.4]{LurieHTT}).
+\end{remark}
+
+\subsection{Stage 2: Universal \texorpdfstring{$\Delta^1_\Gamma$}{Delta\^{}1\_Gamma} and \texorpdfstring{$[0,1]$}{[0,1]}-localization}
+\label{subsec:stage2-sh}
+
+We pass from $\MS^{\ntv}(Y)$ to the interval-invariant category
+$\SH^{\ntv}_{\Delta^1_\Gamma, [0,1]}(Y)$ by further localizing with respect to
+both actions of $\Delta^1_\Gamma$:
+\begin{enumerate}
+\item the algebraic projections $X \times_{\Spec(\fs)} \Spec(\Delta^1_\Gamma) \to X$, and
+\item the condensed topological projections $X \times_{\mathrm{cond}} [0, 1] \to X$
+(corresponding on affine charts to $R \to C([0, 1], R)$).
+\end{enumerate}
+Write $L_{\Delta^1_\Gamma, [0,1]} \colon \MS^{\ntv}(Y) \to \SH^{\ntv}_{\Delta^1_\Gamma, [0,1]}(Y)$
+for the resulting symmetric monoidal localization functor. To state the archimedean Betti
+realization cleanly, let $\mathrm{Man}_{K_v}$ denote the site of real or complex analytic
+manifolds (locally modeled on closed polydiscs $\D^m_{B_1^{K_v}}$) equipped with the
+Euclidean open-cover topology (which refines the chart Zariski topology by allowing open
+covers of $S^1 = (U_0 \cap U_1)(\C)$ by contractible arcs), and write $S^\rho$ for the
+$C_2$-representation sphere $\Pj^1(\C)$ with complex conjugation $F_\infty$ acting by
+reflection across $\Pj^1(\R) = S^1 = (S^\rho)^{C_2}$. For $K_v \in \{\R, \C\}$, write
+$\Kfree_{\mathrm{top}}(B_{1,r}^{K_v}) \simeq \Sigma^\infty_+(B S(K_v)^{\mathrm{top}})$ for
+topological free $K$-theory (taking the topological classifying space of $S(K_v)$), and
+write $B_1^{K_v}[T]_{\Delta^1} \subset h(K_v[T])$ for the image of
+$B_1^{K_v} \otimes_{\fs} \Delta^1_\Gamma$ inside $h(K_v[T])$, and set
+$C_0([0, 1], \R) := \{f \in C([0,1], \R) : f(0) = 0\}$.
+
+\begin{theorem}[Unification of Morel--Voevodsky and archimedean Betti realizations]
+\label{thm:stage2-sh}
+Let $A$ be a totally disconnected Hausdorff commutative ring, $K_v \in \{\R, \C\}$, and
+$0 < r \le 1$.
+\begin{enumerate}
+\item \textup{(Finite-prime / ordinary scheme recovery).} On the site $\mathrm{Sm}_A$ of
+smooth schemes over $\Spec(hA)$ (for example $A = \Ocal_{K,\mathfrak{p}}$,
+$K_{\mathfrak{p}}$, or $\Z$), the localization $L_{\Delta^1_\Gamma, [0,1]}$ coincides
+with Morel--Voevodsky $\A^1$-localization, yielding a canonical equivalence onto
+$\SH_{\A^1}(A)$.
+\item \textup{(Archimedean Betti and genuine $C_2$-equivariant realizations).} On the
+Euclidean-open analytic site $\mathrm{Man}_{\C}$, every closed polydisc
+$\D^m_{B_1^{\C}}$ is $[0, 1]$-contractible and $(\Pj^1(\C), \infty) \simeq S^2$, so
+$[0, 1]$-invariant hypersheaves of spectra recover $\Sp$ over a point (matching Scholze's
+Berkovich realization over $\C$). Over $B_1^{\R}$, $[0, 1]$-invariant Nisnevich
+hypersheaves on real analytic manifolds (retaining both orbit strata $\Spec(B_1^{\R})$
+and $\Spec(B_1^{\C})$ without imposing $C_2$-\'etale descent) recover genuine
+$C_2$-equivariant spectra $\Sp^{C_2}$ upon inverting $S^\rho = (\Pj^1(\C), \infty)$
+(whereas imposing $C_2$-\'etale descent recovers Borel $C_2$-spectra $\Sp^{hC_2}$); complex
+conjugation $F_\infty$ acts on $H^2(\Pj^1(\C); \Q) = \Q(-1)$ by $-1$, hence by $(-1)^n$
+on the Tate twist $\Q(n)$.
+\item \textup{(Invariance dichotomy).} Free $K$-theory $\Kfree$ is $\Delta^1_\Gamma$-invariant
+on regular ordinary rings $hA$, while $\Kfree_{\mathrm{top}}$ is $[0,1]$-invariant on
+$B_{1,r}^{K_v}$ ($0 < r \le 1$). On $\Xcal_K^{\ntv}$, the continuous Arakelov
+Picard group $\Pichat(\Xcal_K^{\ntv})$ is invariant under $\Delta^1_\Gamma$
+(using $B_1^{K_v}[T]_{\Delta^1}$ at archimedean places), whereas under
+$X \mapsto X \times_{\mathrm{cond}} [0, 1]$ it deforms by the contractible Banach space of
+continuous archimedean metrics:
+\[
+  \Pichat\bigl(\Xcal_K^{\ntv} \times_{\mathrm{cond}} [0, 1]\bigr)
+  \;\cong\;
+  \Pichat\bigl(\Xcal_K^{\ntv}\bigr)
+  \;\oplus\;
+  \bigoplus_{v \mid \infty} C_0([0, 1], \R).
+\]
+By contrast, $\THH$ is not $\Delta^1_\Gamma$-invariant.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), Theorem~\ref{thm:exact-base-change} yields
+$hA \otimes_{\fs} \Delta^1_\Gamma \cong h(A[T])$, and
+Theorem~\ref{thm:arch-phase-contraction}(iii) yields $C([0,1], hA) = hA$ because $A$ is
+totally disconnected Hausdorff. Thus on $\mathrm{Sm}_A$, inverting $\Delta^1_\Gamma$ and
+$[0,1]$ inverts precisely $\A^1_A$ while leaving Nisnevich descent and $\Pj^1_A$-inversion
+intact, recovering Morel--Voevodsky's $\SH_{\A^1}(A)$ \cite{MorelVoevodsky1999}.
+
+For~(ii), Theorem~\ref{thm:arch-phase-contraction}(ii) contracts every closed polydisc
+$\D^m_{B_1^{\C}}$ along $[0, 1]$. Passing to the Euclidean open-cover refinement
+$\mathrm{Man}_{\C}$ allows open covers of $S^1 = (U_0 \cap U_1)(\C)$ by contractible
+arcs, so $[0, 1]$-invariant hypersheaves of spectra are locally constant sheaves of
+spectra, yielding $\Sp$ over a point (matching \cite{Scholze2026}); since $S^2 = \Pj^1(\C)$
+is already invertible in $\Sp$, $\Pj^1$-inversion is redundant. (Note that this Euclidean
+refinement is essential: in the coarser Zariski site where $U_0 \cap U_1$ is an affine
+object with no open-arc cover, $\Kfree(\Pj^1_{B_{1,r}^{\C}}) \simeq \Kfree(B_{1,r}^{\C})^{\oplus 2}$
+shows $\Pj^1_{B_{1,r}^{\C}}$ is not equivalent to $S^2$ there.) Over $B_1^{\R}$, complex
+conjugation $z \mapsto \bar{z}$ is an isometric automorphism of $B_{1,r}^{\C}$ fixing
+$B_{1,r}^{\R}$ and reflecting $\Pj^1(\C)$ across $\Pj^1(\R) = S^1$. Preserving the
+distinct real and complex orbits (Nisnevich descent, rather than $C_2$-\'etale descent
+which yields $\lim_{BC_2} \Sp = \Sp^{hC_2}$) and inverting $S^\rho$ recovers genuine
+$C_2$-spectra $\Sp^{C_2}$; reflection reverses orientation on $S^2$, acting by $-1$ on
+$H^2(S^2; \Q) = \Q(-1)$ and by $(-1)^n$ on $\Q(n)$ \cite{Deligne1979}.
+
+For~(iii), on regular ordinary rings $A$, $\Kfree(A) \xrightarrow{\sim} \Kfree(A[T])$ by
+Quillen's fundamental theorem \cite{Quillen1973}, and on $B_{1,r}^{K_v}$ the unit group of
+$C([0,1], B_{1,r}^{K_v})$ is $C([0,1], S(K_v))$, which deformation-retracts onto $S(K_v)$,
+giving $\Kfree_{\mathrm{top}}(C([0,1], B_{1,r}^{K_v})) \simeq \Kfree_{\mathrm{top}}(B_{1,r}^{K_v})$.
+For $\Delta^1_\Gamma$-invariance of $\Pichat(\Xcal_K^{\ntv})$, the rings
+$\widehat{\Ocal}_K = \prod_{\mathfrak{p}} \Ocal_{K,\mathfrak{p}}$ and $\A_K$ are reduced
+and seminormal (products and localizations of discrete valuation rings and fields) with
+trivial Picard groups, so $\Pic(\widehat{\Ocal}_K[T]) = \Pic(\A_K[T]) = 0$ by the
+Traverso--Swan theorem \cite{Swan1980}; because $\A_K$ is reduced, every unit in $\A_K[T]$
+is constant ($\A_K[T]^\times = \A_K^\times$, checked modulo every prime ideal of $\A_K$),
+and similarly $K[T]^\times = K^\times$ and $(B_1^{K_v}[T]_{\Delta^1})^\times = S(K_v)$
+(since $K_v[T]^\times = K_v^\times$ forces units in $B_1^{K_v}[T]_{\Delta^1} \subset K_v[T]$
+to be constant of modulus $1$), leaving the Mayer--Vietoris Picard sequence invariant. By
+contrast, applying $C([0,1], -)$ to the charts of $\Xcal_K^{\ntv}$ leaves $hK$,
+$h\A_{K,f}$, and $h\widehat{\Ocal}_K$ fixed by Theorem~\ref{thm:arch-phase-contraction}(iii),
+while at each $v \mid \infty$ the archimedean unit quotient becomes
+$C([0,1], K_v^\times) / C([0,1], S(K_v)) \cong C([0,1], \R) \cong \R \oplus C_0([0,1], \R)$,
+producing the displayed deformation summand. Finally, $\THH(\Z[T]) \not\simeq \THH(\Z)$,
+so $\THH$ is not $\Delta^1_\Gamma$-invariant.
+\end{proof}
+
+\subsection{Scope of \texorpdfstring{$t$}{t}-structures and Arakelov--Tate localization}
+\label{subsec:t-structures}
+
+Because $\SH^{\ntv}_{\Delta^1_\Gamma, [0,1]}(\Spec(h\Q))$ recovers
+Morel--Voevodsky $\SH_{\A^1}(\Q)$ on smooth $\Q$-schemes, constructing the full motivic
+$t$-structure on all varieties over $\Q$ remains equivalent to the Beilinson--Soul\'e
+vanishing conjecture and Grothendieck's standard conjectures (cf.\ \cite{DeligneGoncharov2005});
+condensed $\Gamma$-rings do not circumvent those conjectures. On the compactified
+arithmetic curve $\Xcal_K^{\ntv}$ itself, however, splitting off the finite set
+of archimedean places expresses $\Xcal_K^{\ntv}$ as the exact pushout of the
+finite-prime adelic curve
+$\Xcal_{K,f}^{\ntv} := \Spec(hK) \sqcup_{\Spec(h\A_{K,f})} \Spec(h\widehat{\Ocal}_K)$
+(whose global sections are $\Ocal_K$ and whose weight-$1$ motivic cohomology coincides
+with that of $\Spec(h\Ocal_K)$) glued to $\bigsqcup_{v \mid \infty} \Spec(B_1^{K_v})$
+along $\bigsqcup_{v \mid \infty} \Spec(hK_v)$ (cf.\ Proposition~\ref{prop:topos-comparison}(iii)).
+This geometric compactification directly produces the weight-$1$ Arakelov--Tate
+localization sequence, without adjoining Deligne cohomology at $\infty$ by an explicit
+gluing construction as in Holmstr\"om--Scholbach \cite{HolmstromScholbach2015}.
+
+Letting $\Z(1) := \mathbb{G}_m[-1]$ denote the weight-$1$ motivic complex, the condensed
+Mayer--Vietoris sequence for $\mathbb{G}_m$ on $\Xcal_K^{\ntv}$ yields
+$H^1_{\mathrm{mot}}(\Xcal_K^{\ntv}, \Z(1)) = \mu_K$ and
+$H^2_{\mathrm{mot}}(\Xcal_K^{\ntv}, \Z(1)) = \Pichat(\Xcal_K^{\ntv})$,
+while on $\Xcal_{K,f}^{\ntv}$ it gives
+$H^1_{\mathrm{mot}}(\Xcal_{K,f}^{\ntv}, \Z(1)) = \Ocal_K^\times$ and
+$H^2_{\mathrm{mot}}(\Xcal_{K,f}^{\ntv}, \Z(1)) = \mathrm{Cl}_K$ (matching
+$H^*_{\mathrm{mot}}(h\Ocal_K, \Z(1))$).
+Write $\mathrm{reg}_1 \colon \Ocal_K^\times \to \bigoplus_{v \mid \infty} \R$ for the
+Dirichlet logarithmic regulator $u \mapsto (n_v \log|u|_v)_{v \mid \infty}$, and write
+$\operatorname{Div}(\Ocal_K) := \A_{K,f}^\times / \widehat{\Ocal}_K^\times$ for the
+group of fractional ideals of $\Ocal_K$.
+
+\begin{proposition}[Weight-$1$ Arakelov localization sequence]
+\label{prop:dirichlet-loc}
+The archimedean compactification pushout
+$\Xcal_K^{\ntv} \cong \Xcal_{K,f}^{\ntv} \sqcup_{\bigsqcup_{v \mid \infty} \Spec(hK_v)} \bigsqcup_{v \mid \infty} \Spec(B_1^{K_v})$
+induces an exact five-term localization sequence in weight-$1$ motivic cohomology
+recovering Dirichlet's unit theorem:
+\[
+  0 \to
+  \underbrace{H^1_{\mathrm{mot}}(\Xcal_K^{\ntv}, \Z(1))}_{\mu_K}
+  \to
+  \underbrace{H^1_{\mathrm{mot}}(\Xcal_{K,f}^{\ntv}, \Z(1))}_{\Ocal_K^\times}
+  \xrightarrow{\mathrm{reg}_1}
+  \bigoplus_{v \mid \infty} \R
+  \to
+  \underbrace{H^2_{\mathrm{mot}}(\Xcal_K^{\ntv}, \Z(1))}_{\Pichat(\Xcal_K^{\ntv})}
+  \to
+  \underbrace{H^2_{\mathrm{mot}}(\Xcal_{K,f}^{\ntv}, \Z(1))}_{\mathrm{Cl}_K}
+  \to 0.
+\]
+\end{proposition}
+
+\begin{proof}
+Splitting $\A_K^\times = \A_{K,f}^\times \times \prod_{v \mid \infty} K_v^\times$ and
+$\Ocal_{\A_K}^\times = \widehat{\Ocal}_K^\times \times \prod_{v \mid \infty} S(K_v)$
+gives the exact quotient of multiplicative groups
+\[
+  \frac{\A_K^\times}{\Ocal_{\A_K}^\times}
+  \;\cong\;
+  \frac{\A_{K,f}^\times}{\widehat{\Ocal}_K^\times}
+  \;\oplus\;
+  \bigoplus_{v \mid \infty} \frac{K_v^\times}{S(K_v)}
+  \;\cong\;
+  \operatorname{Div}(\Ocal_K) \;\oplus\; \bigoplus_{v \mid \infty} \R,
+\]
+identifying $K_v^\times / S(K_v) \xrightarrow{\sim} \R$ via $x \mapsto n_v \log|x|_v$ (with
+$\deghat(\sum n_{\mathfrak{p}}[\mathfrak{p}], (\lambda_v)) = \sum n_{\mathfrak{p}}\log N\mathfrak{p} - \sum \lambda_v$).
+Dividing by the diagonal subgroup $K^\times$ yields the snake-lemma exact sequence
+attached to the projection of $2$-term complexes
+$[K^\times \to \operatorname{Div}(\Ocal_K) \oplus \bigoplus_{v \mid \infty} \R] \to [K^\times \to \operatorname{Div}(\Ocal_K)]$.
+The kernel of the first complex is $\mu_K$ (by Kronecker's theorem), its cokernel is
+$\Pichat(\Xcal_K^{\ntv})$, the kernel and cokernel of the second complex are
+$\Ocal_K^\times$ and $\mathrm{Cl}_K$, and the connecting homomorphism on
+$\bigoplus_{v \mid \infty} \R$ is precisely $\mathrm{reg}_1$.
+\end{proof}
+
+% ============================================================================
+\section{Global Arithmetic Invariants: Smirnov Maps and \texorpdfstring{$\Xcal_K^{\ntv}$}{X\_K\^{}ntv}}
+\label{sec:global-probes}
+
+We now test our nonadditive motivic constructions on concrete global arithmetic examples
+over $\Xcal_{K,r}^{\ntv}$: three-chart Smirnov maps built directly from $\Delta^1_\Gamma$,
+weight-$0$ and weight-$1$ cohomology with Dirichlet's class number volume, global
+$K$-theory with archimedean Hopf $\eta$-torsion, Brauer--Hasse--Noether reciprocity,
+logarithmic $\THH$ local Euler fibers, and the structural limitations around higher Borel
+regulators, self-products, and Deninger cohomology.
+
+\subsection{A geometric test of \texorpdfstring{$\Delta^1_\Gamma$}{Delta\^{}1\_Gamma}: two-point and \texorpdfstring{$\Symg_3$}{S\_3}-symmetric Smirnov maps}
+\label{subsec:smirnov}
+
+As a first concrete example testing the universal interval $\Delta^1_\Gamma$ and its
+$r = 1$ phase transition on $\Xcal_{K,r}^{\ntv}$, we glue three copies of
+$\Spec(\Delta^1_\Gamma[\mu_2])$ symmetrically and recover Smirnov's geometric $abc$-maps
+\cite{Smirnov1993}. In Smirnov's formulation, a rational element $q \in K^\times$ should
+induce a morphism $\overline{\Spec\Ocal_K} \to \Pj^1_{\F_1}$
+whose pullback of $\Ocal(1)$ has degree equal to the Weil height
+$h_{\mathrm{Weil}}(q) := \sum_{v \in M_K} n_v \log\max(1, |q|_v)$, and for a nonzero
+triple $(a, b, c) \in (K^\times)^3$ we similarly write
+$h_{\mathrm{Weil}}([a : b : c]) := \sum_{v \in M_K} n_v \log\max(|a|_v, |b|_v, |c|_v)$.
+
+Over $\Pj^1_{\fs}$, only the two multiplicative points $\{0, \infty\}$ are visible. To
+capture all three points $\{0, 1, \infty\}$ symmetrically, consider the line
+$z_0 + z_1 + z_2 = 0$ in $\Pj^2$ over $\fs[\mu_2]$ and form three charts
+$U_0, U_1, U_2 \cong \Spec(\Delta^1_\Gamma[\mu_2])$ with cyclic coordinates
+\[
+  (u_0, v_0) = (-z_1/z_0,\, -z_2/z_0),
+  \qquad
+  (u_1, v_1) = (-z_2/z_1,\, -z_0/z_1),
+  \qquad
+  (u_2, v_2) = (-z_0/z_2,\, -z_1/z_2).
+\]
+Define the overlap $\Gamma$-ring $R_{01}$ as the quotient of
+$\Delta^1_\Gamma[\mu_2][u_0^{-1}] \otimes_{\fs[\mu_2]} \Delta^1_\Gamma[\mu_2][v_1^{-1}]$
+by the congruences $u_0 v_1 = 1$ and $u_1 = -v_0 v_1$ (the universal $\Gamma$-ring over
+$\fs[\mu_2]$ carrying both summable partitions of unity $(u_0, v_0)$ and $(u_1, v_1)$
+subject to those equations; note that $U_{01} := \Spec(R_{01}) \to U_0$ is not a principal
+localization because $(-v_0 u_0^{-1}, u_0^{-1})$ need not be summable in
+$\Delta^1_\Gamma[\mu_2][u_0^{-1}]$). Forming $U_{12}, U_{20}$ cyclically together with the
+triple overlap $U_{012} := \Spec(R_{012})$, we define $\Pj^1_{\mathrm{abc}}$ in
+$\Tzar = \Sh(\Aff_{\Cpa}, J_{\mathrm{Zar}})$ as the colimit of the $\Symg_3$-symmetric
+gluing diagram
+\[
+\begin{tikzpicture}[baseline=(current bounding box.center),
+  arr/.style={-{Straight Barb[length=3.5pt,width=3.5pt,round]}, line width=0.6pt},
+  font=\small]
+  % Outer vertices (charts U_0, U_1, U_2)
+  \node (U0) at (90:1.65) {$U_0$};
+  \node (U1) at (210:1.65) {$U_1$};
+  \node (U2) at (330:1.65) {$U_2$};
+  % Edge midpoints (pairwise overlaps U_01, U_12, U_20)
+  \node (U01) at (150:0.86) {$U_{01}$};
+  \node (U12) at (270:0.86) {$U_{12}$};
+  \node (U20) at (30:0.86) {$U_{20}$};
+  % Barycenter (triple overlap U_012)
+  \node (U012) at (0,0) {$U_{012}$};
+
+  % Arrows from pairwise overlaps to charts
+  \draw[arr] (U01) -- (U0);
+  \draw[arr] (U01) -- (U1);
+  \draw[arr] (U12) -- (U1);
+  \draw[arr] (U12) -- (U2);
+  \draw[arr] (U20) -- (U2);
+  \draw[arr] (U20) -- (U0);
+  % Arrows from triple overlap to pairwise overlaps
+  \draw[arr] (U012) -- (U01);
+  \draw[arr] (U012) -- (U12);
+  \draw[arr] (U012) -- (U20);
+\end{tikzpicture}
+\]
+(equivalently, the coequalizer of $U_{01} \sqcup U_{12} \sqcup U_{20} \rightrightarrows U_0 \sqcup U_1 \sqcup U_2$).
+By Theorem~\ref{thm:exact-base-change}, $\Pj^1_{\mathrm{abc}} \times_{\Spec(\fs[\mu_2])} \Spec(h\Z) \cong \Pj^1_{\Z}$
+canonically (with $U_{012} \times_{\Spec(\fs[\mu_2])} \Spec(h\Z) = \Pj^1_{\Z} \setminus \{0, 1, \infty\}$),
+while by Theorem~\ref{thm:arch-phase-contraction}(i), its $B_1^{\R}$-points and
+$B_1^{\C}$-points both form the $\Symg_3$-triangulated real projective circle
+$\Pj^1(\R) = [0, 1] \cup [1, \infty] \cup [-\infty, 0] \cong S^1$, meeting pairwise at
+$\{0, 1, \infty\}$ with empty triple overlap on $B_1^{K_v}$-points
+(Figure~\ref{fig:smirnov-sphere}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.90, font=\scriptsize]
+  % Left: flat S_3-symmetric circle P^1_abc(B_1^R)
+  \begin{scope}[shift={(-3.75, 0.15)}]
+    \node[font=\footnotesize\bfseries] at (0, 2.02) {$\Pj^1_{\mathrm{abc}}(B_1^{\R}) = \Pj^1(\R)$};
+    \draw[boldink, line width=1.15pt] (0, 0) circle (1.06);
+    \fill[black!95] (90:1.06) circle (2.3pt) (210:1.06) circle (2.3pt) (330:1.06) circle (2.3pt);
+    \node[above=3pt, font=\scriptsize] at (90:1.06) {$\infty$};
+    \node[below left=2pt, font=\scriptsize] at (210:1.06) {$0$};
+    \node[below right=2pt, font=\scriptsize] at (330:1.06) {$1$};
+    \node[below=5pt, font=\tiny, fill=white, inner sep=1pt] at (270:1.10) {$U_0 = [0,1]$};
+    \node[right=4pt, font=\tiny] at (30:1.08) {$U_1$};
+    \node[left=4pt, font=\tiny] at (150:1.08) {$U_2$};
+    % S_3 rotation arrows spaced well clear of U_0
+    \draw[arr, black!60] (106:1.42) arc (106:138:1.42);
+    \draw[arr, black!60] (344:1.42) arc (344:376:1.42);
+    \node[below=8pt, font=\tiny, black!80] at (0, -1.55)
+      {Exact 3-point map $f_{a,b,c}$ ($r = 1$, totally real $K$)};
+  \end{scope}
+
+  % Right: Penrose 3D Riemann sphere with equator S^1 and tolerance-2 ellipses
+  \begin{scope}[shift={(2.75, 0.15)}]
+    \node[font=\footnotesize\bfseries] at (0, 2.02)
+      {Equator $\Pj^1_{\mathrm{abc}}(B_1^{\C}) \subset \Pj^1(\C)$ \& tolerance-$2$ ellipses};
+    \fill[black!5] (0, 0) circle (1.42);
+    \draw[ink] (0, 0) circle (1.42);
+
+    \draw[boldink, line width=1.15pt] (-1.42, 0) arc (180:360:1.42 and 0.40);
+    \draw[dashink, black!65] (1.42, 0) arc (0:180:1.42 and 0.40);
+
+    \fill[black!95] (-0.98, -0.29) circle (2.2pt) (0.98, -0.29) circle (2.2pt) (0.0, 0.40) circle (2.0pt);
+    \node[below left=2pt, font=\scriptsize, fill=white, inner sep=0.8pt] at (-1.04, -0.32) {$0$};
+    \node[below right=2pt, font=\scriptsize, fill=white, inner sep=0.8pt] at (1.04, -0.32) {$1$};
+    \node[above=1pt, font=\scriptsize, fill=white, inner sep=0.5pt] at (0.0, 0.42) {$\infty$};
+
+    \draw[dashink, black!80] (0, 1.42) .. controls (-1.15, 0.70) and (-1.15, -0.70) .. (0, -1.42);
+    \draw[dashink, black!80] (0, 1.42) .. controls (1.15, 0.70) and (1.15, -0.70) .. (0, -1.42);
+    \draw[dashink, black!55] (0, 1.42) .. controls (-0.30, 0.55) and (-0.30, -0.55) .. (0, -1.42);
+
+    \fill[black!95] (0, 1.42) circle (2.3pt) (0, -1.42) circle (2.3pt);
+    \node[right=4pt, font=\tiny, fill=white, inner sep=1pt] at (0.06, 1.42)
+      {$e^{+i\pi/3}$ ($\tau = 2$)};
+    \node[right=4pt, font=\tiny, fill=white, inner sep=1pt] at (0.06, -1.42)
+      {$e^{-i\pi/3}$};
+    \node[below=8pt, font=\tiny, black!80] at (0, -1.55)
+      {Complex tolerance $|z| + |1-z| \le \tau$ covers $\Pj^1(\C)$ for $\tau \ge 2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the $\Symg_3$-symmetric three-arc circle $\Pj^1_{\mathrm{abc}}(B_1^{\R}) \cong S^1$.
+Right: embedded as the real equator of $\Pj^1(\C) = S^2$, where covering non-real complex
+points requires tolerance $\tau \ge 2$, attained precisely at the $j = 0$ CM points
+$e^{\pm i\pi/3}$.}
+\label{fig:smirnov-sphere}
+\end{figure}
+
+\begin{theorem}[Smirnov maps, $r = 1$ threshold, and complex tolerance bound]
+\label{thm:smirnov-maps}
+Let $K$ be a number field.
+\begin{enumerate}
+\item \textup{(Two-point maps for all $0 < r \le 1$).} For every $q \in K^\times$ and
+every $0 < r \le 1$, splitting $M_K = U_+(q) \sqcup U_-(q)$ ($|q|_v \le 1$ versus
+$|q|_v > 1$) defines a morphism of native schemes
+$f_q \colon \Xcal_{K,r}^{\ntv} \to \Pj^1_{\fs}$ whose pullback of $\Ocal(1)$
+has exact Arakelov degree $\deghat(f_q^* \Ocal(1)) = h_{\mathrm{Weil}}(q)$.
+\item \textup{(Three-point $abc$-maps exclusively at $r = 1$).} Assume $K$ is totally
+real (in particular $K = \Q$). For every triple $a, b, c \in K^\times$ with $a + b = c$,
+there exists a canonical morphism $f_{a,b,c} \colon \Xcal_K^{\ntv} \to \Pj^1_{\mathrm{abc}}$
+with $\deghat(f_{a,b,c}^* \Ocal(1)) = h_{\mathrm{Weil}}([a : b : c])$. For every
+$0 < r < 1$, no morphism $\Xcal_{K,r}^{\ntv} \to \Pj^1_{\mathrm{abc}}$ extending
+$u_0 \mapsto a/c$ on $\Spec(hK)$ exists.
+\item \textup{(Complex tolerance threshold).} At a complex place $K_v = \C$, a non-real
+ratio $z \in \C \setminus \R$ lies outside all three strict charts of
+$\Pj^1_{\mathrm{abc}}(B_1^{\C})$. Relaxing the archimedean chart condition to the
+tolerance ellipse $|u| + |v| \le \tau$ covers all of $\Pj^1(\C)$ if and only if
+$\tau \ge 2$, with the minimax value $\tau = 2$ attained precisely at the elliptic points
+$z = e^{\pm i\pi/3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), on $\Spec(hK)$ send $T^{\pm 1} \mapsto q^{\pm 1}$ into $\Spec(\fs[T^{\pm 1}])$.
+In $J_{\mathrm{disj}}$, $\Ocal_{\A_K, r} = \Ocal_{U_+(q), r} \times \Ocal_{U_-(q), r}$; on
+$U_+(q)$, $|q|_v \le 1$ so $T \mapsto q$ defines a map $\fs[T] \to \Ocal_{U_+(q), r}$,
+while on $U_-(q)$, $|q^{-1}|_v < 1$ so $T^{-1} \mapsto q^{-1}$ defines a map
+$\fs[T^{-1}] \to \Ocal_{U_-(q), r}$. Both agree with $T \mapsto q$ on $\Spec(h\A_K)$,
+gluing to $f_q$. The transition function of $\Ocal(1)$ on $U_+(q) \cap U_-(q)$ is $q$, so
+the Arakelov degree of $f_q^* \Ocal(1)$ is
+$\sum_{v \in U_-(q)} n_v \log|q|_v = \sum_{v \in M_K} n_v \log\max(1, |q|_v) = h_{\mathrm{Weil}}(q)$.
+
+For~(ii), set $(z_0, z_1, z_2) := (-c, a, b)$, so $z_0 + z_1 + z_2 = 0$. Since $K$ is
+totally real, at every real place $v \mid \infty$ one of $|a|_v, |b|_v, |c|_v$ equals the
+sum of the other two. Partition $M_K = M_0 \sqcup M_1 \sqcup M_2$ by assigning $v$ to
+$M_0$ if $|c|_v = \max(|a|_v, |b|_v, |c|_v)$, to $M_1$ if $v \notin M_0$ and
+$|a|_v = \max(|a|_v, |b|_v, |c|_v)$, and to $M_2$ otherwise. On $M_0$, we have
+$(u_0, v_0) = (a/c, b/c) \in \Ocal_{M_0}\bra 2$ with sum $1$ (at finite places by total
+additivity and ultrametric maximality of $|c|_v$; at real places because
+$|a/c|_v + |b/c|_v = 1$), giving $\Spec(\Ocal_{M_0}) \to U_0$. Cyclically,
+$\Spec(\Ocal_{M_1}) \to U_1$ sends $(u_1, v_1) \mapsto (-b/a, c/a)$, and
+$\Spec(\Ocal_{M_2}) \to U_2$ sends $(u_2, v_2) \mapsto (c/b, -a/b)$ (satisfying
+$u_1 v_2 = (-b/a)(-a/b) = 1$ and $u_2 v_0 = (c/b)(b/c) = 1$), while $\Spec(hK)$ maps into
+$U_{012}$ via $u_0 = a/c \notin \{0, 1, \infty\}$ and all maps agree on $\Spec(h\A_K)$,
+gluing to $f_{a,b,c}$. Pulling back the transition cocycle of $\Ocal(1)$ gives local
+generators $\max(|a|_v, |b|_v, |c|_v)$, hence
+$\deghat(f_{a,b,c}^* \Ocal(1)) = \sum_v n_v \log\max(|a|_v, |b|_v, |c|_v) = h_{\mathrm{Weil}}([a:b:c])$.
+For $0 < r < 1$, Theorem~\ref{thm:arch-phase-contraction}(i) forces every morphism
+$\Delta^1_\Gamma[\mu_2] \to B_{1,r}^{\R}$ to take values in $\{0, 1\}$, contradicting
+$a/c \notin \{0, 1, \infty\}$ on $\Spec(h\R)$.
+
+For~(iii), for $z \in \C \setminus \{0, 1\}$, the minimum chart norm across the three
+charts is
+$M(z) := \min\bigl(|z| + |1-z|,\, \frac{1 + |1-z|}{|z|},\, \frac{1 + |z|}{|1-z|}\bigr)$.
+Since the $\Symg_3$-action permutes $\{|z|, |1-z|, 1\}$, assume without loss of generality
+that $\max(|z|, |1-z|, 1) = 1$, so $|z| \le 1$ and $|1-z| \le 1$, which implies
+$M(z) = |z| + |1 - z| \le 1 + 1 = 2$, with equality if and only if $|z| = |1-z| = 1$,
+namely $z = e^{\pm i\pi/3}$.
+\end{proof}
+
+\begin{remark}[The Hurwitz ramification barrier and logarithmic/modulus refinements]
+\label{rem:abc-barrier}
+Although $f_{a,b,c} \colon \Xcal_K^{\ntv} \to \Pj^1_{\mathrm{abc}}$ realizes the
+exact $abc$-height and pulls back $\{0\} + \{1\} + \{\infty\}$ to the divisor recording
+the prime valuations of $a, b, c$, on every finite-prime chart $h\Z_p$ it factors through
+the surjective evaluation map $h\Z[X] \twoheadrightarrow h\Z_p$ ($X \mapsto a/c$)---a
+section rather than a finite branched cover of degree $h_{\mathrm{Weil}}$. Consequently,
+its relative cotangent complex sees only the simple root $cX - a = 0$ and does not produce
+the ramification term $(e_p - 1)\log p$ (where $e_p$ denotes a ramification index)
+required for an arithmetic Riemann--Hurwitz inequality.
+
+From the perspective of non-$\A^1$-invariant motivic homotopy theory, equipping
+$\Pj^1_{\mathrm{abc}}$ with its natural log structure at $\{0, 1, \infty\}$ and passing
+from bare schemes to modulus pairs $(X, D)$ \cite{KellyMiyazaki2021,Kelly2026} cleanly
+separates the reduced logarithmic pullback $\operatorname{rad}(abc)$ from the
+multiplicity-weighted modulus pullback $f_{a,b,c}^*(\{0\} + \{1\} + \{\infty\})$, matching
+both our Stage~1 category $\MS^{\ntv}$ and the logarithmic $\THH(\Ocal_K \mid K)$
+fibers of Theorem~\ref{thm:global-thh-boundaries}(i). Nevertheless, recording the
+ramification divisor $\sum (e_p - 1)[p]$ via modulus pairs does not by itself supply a
+global linear derivation over $\Z$ (where $h\Z \otimes_{\fs} h\Z \cong h\Z$ by
+Theorem~\ref{thm:global-thh-boundaries}(iii)), which remains the core arithmetic obstacle.
+\end{remark}
+
+\subsection{Motivic cohomology, \texorpdfstring{$K$}{K}-theory, class number volume, and Brauer reciprocity}
+\label{subsec:global-invariants}
+
+Write $\Z(0) := \Z$ for the constant sheaf in degree $0$, write
+$\Br(B_{1,r}^{\R}) := H^2(C_2, S^1)$ for the cohomological Brauer group of the real ball
+with respect to the $C_2$-\'etale cover $B_{1,r}^{\R} \to B_{1,r}^{\C}$, and write
+$\beta M_K$ for the Stone--\v{C}ech compactification of the discrete set of places $M_K$.
+On the exact sequence
+$0 \to H_0 \to \bigoplus_{v \mid \infty} \R \xrightarrow{\Sigma} \R \to 0$ (where
+$H_0 := (\bigoplus_{v \mid \infty} \R)_0$), endow $H_0$ with the \emph{exact-sequence
+quotient Haar measure} $\mu_{H_0}$ uniquely determined by
+$dx_1 \wedge \cdots \wedge dx_{r_1+r_2} = \mu_{H_0} \wedge d\deghat$ (using standard
+Lebesgue measure on each coordinate $\R$ and on the degree $\R$; its Jacobian is $1$, so
+$\mu_{H_0}$ coincides with coordinate-projection Lebesgue measure
+$dx_1 \cdots dx_{r_1+r_2-1}$ rather than Euclidean hyperplane volume). For global $K$-theory
+of $\Xcal_{K,r}^{\ntv}$, we evaluate discrete algebraic $K$-theory on all
+charts, writing $\Kfree((B_{1,r}^{K_v})^{\mathrm{disc}}) \simeq \Sigma^\infty_+(B S(K_v)^\delta)$
+to match discrete $K(hK_v)$ in the Mayer--Vietoris pullback.
+
+\begin{theorem}[Global motivic invariants of $\Xcal_{K,r}^{\ntv}$]
+\label{thm:global-curve-invariants}
+Let $K$ be a number field and $0 < r \le 1$.
+\begin{enumerate}
+\item \textup{(Weight $0$).} $H^0_{\mathrm{mot}}(\Xcal_{K,r}^{\ntv}, \Z(0)) = \Z$
+and $H^i_{\mathrm{mot}}(\Xcal_{K,r}^{\ntv}, \Z(0)) = 0$ for all $i > 0$.
+\item \textup{(Weight $1$ and Dirichlet's class number formula).}
+One has $H^1_{\mathrm{mot}}(\Xcal_{K,r}^{\ntv}, \Z(1)) = \mu_K$ and
+\[
+  H^2_{\mathrm{mot}}\bigl(\Xcal_{K,r}^{\ntv}, \Z(1)\bigr)
+  \;=\;
+  \Pichat\bigl(\Xcal_K^{\ntv}\bigr)
+  \;\cong\;
+  \Pichat^0\bigl(\Xcal_K^{\ntv}\bigr) \oplus \R.
+\]
+With the Haar measure on $\Pichat^0(\Xcal_K^{\ntv})$ induced by $\mu_{H_0}$ via
+Proposition~\ref{prop:dirichlet-loc}, the weight-$1$ motivic Euler volume satisfies
+\[
+  \frac{\vol\bigl(\Pichat^0(\Xcal_K^{\ntv})\bigr)}{\bigl|H^1_{\mathrm{mot}}(\Xcal_K^{\ntv}, \Z(1))\bigr|}
+  \;=\;
+  \frac{h_K R_K}{w_K}
+  \;=\;
+  -\zeta_K^*(0).
+\]
+\item \textup{(Global $K_0$ and archimedean Hopf torsion in discrete $K_1$).}
+$K_0(\Xcal_{K,r}^{\ntv}) \cong \Z \oplus \Pichat(\Xcal_K^{\ntv})$ for
+all $0 < r \le 1$. Moreover, using discrete free $\ell^r$ $K$-theory
+$\Kfree((B_{1,r}^{K_v})^{\mathrm{disc}}) \simeq \Sigma^\infty_+(B S(K_v)^\delta)$
+($0 < r \le 1$), the Hopf class $\eta \in \pi_1(\Ss) = \Z/2$ yields an explicit
+$2$-torsion element $(-1, \eta) \in S(K_v)^\delta \oplus \pi_1(\Ss)$ lying in
+$\ker(K_1^{\mathrm{free}}((B_{1,r}^{K_v})^{\mathrm{disc}}) \to K_1(hK_v))$, which lifts
+surjectively from $K_1(\Xcal_{K,r}^{\ntv})$ at every archimedean place
+$v \mid \infty$.
+\item \textup{(Brauer--Hasse--Noether reciprocity).} Equipping real places with the
+$C_2$-\'etale cover $B_{1,r}^{\R} \to B_{1,r}^{\C}$, we have $H^1(C_2, S^1) = 0$ and
+$\Br(B_{1,r}^{\R}) = \Z/2$ (realized at $r = 1$ by the unit ball $B_1^{\mathbb{H}}$ of
+Hamilton's quaternions $\mathbb{H}$), yielding
+\[
+  \Br\bigl(\Xcal_{K,r}^{\ntv}\bigr) \;\cong\; (\Z/2)^{\max(r_1 - 1, 0)} \;=\; \Br(\Ocal_K),
+  \qquad
+  H^3_{\mathrm{\acute{e}t}}\bigl(\Xcal_{K,r}^{\ntv}, \mathbb{G}_m\bigr) \;\cong\; \Q/\Z.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), every subset $U \subseteq M_K$ defines an indicator idempotent $\mathbf{1}_U$ in
+both $\Ocal_{\A_K, r}$ and $\A_K$, while each local factor is connected; hence the
+idempotent sets agree ($\Idem(\Ocal_{\A_K, r}) \xrightarrow{\sim} \Idem(\A_K) = \mathcal{P}(M_K)$),
+making $H^0(\Spec(\Ocal_{\A_K, r}), \Z) \xrightarrow{\sim} H^0(\Spec(h\A_K), \Z)$ an
+isomorphism. Furthermore, for any finite Zariski cover $\{D(f_1), \dots, D(f_m)\}$ of
+$\Spec(\widehat{\Ocal}_K)$ (resp.\ $\Spec(\A_K)$), at every place at least one $f_j$ is a
+unit in $\Ocal_{K,\mathfrak{p}}$ (resp.\ $K_v$), yielding a finite clopen refinement
+$\{D(\mathbf{1}_{U_j})\}$; hence both $H^i_{\mathrm{Zar}}(\Spec(\Ocal_{\A_K,r}), \Z)$ and
+$H^i_{\mathrm{Zar}}(\Spec(h\A_K), \Z)$ vanish for all $i > 0$. The Mayer--Vietoris sequence of $\Xcal_{K,r}^{\ntv}$ therefore
+gives $H^0(\Xcal_{K,r}^{\ntv}, \Z) = H^0(\Spec(hK), \Z) = \Z$ and $H^{>0} = 0$.
+
+For~(ii), the group identifications follow from the condensed Mayer--Vietoris sequence of
+$\mathbb{G}_m$ (since $(B_{1,r}^{K_v})^\times = S(K_v)$ is independent of $r$). In
+Proposition~\ref{prop:dirichlet-loc}, $\Pichat^0(\Xcal_K^{\ntv})$ sits in the
+short exact sequence $0 \to H_0 / \mathrm{reg}_1(\Ocal_K^\times) \to \Pichat^0(\Xcal_K^{\ntv}) \to \mathrm{Cl}_K \to 0$.
+Under the exact-sequence Haar measure $\mu_{H_0}$ (which has Jacobian $1$ with respect to
+coordinate projection onto any $r_1 + r_2 - 1$ archimedean coordinates), the torus
+$H_0 / \mathrm{reg}_1(\Ocal_K^\times)$ has exact volume $R_K$ and index $h_K$ in
+$\Pichat^0(\Xcal_K^{\ntv})$, so $\vol(\Pichat^0)/|\mu_K| = h_K R_K / w_K = -\zeta_K^*(0)$
+by the analytic class number formula \cite[Ch.~VII, \S 5]{Neukirch1999}.
+
+For~(iii), a finitely generated projective module over $\widehat{\Ocal}_K$ (resp.\ $\A_K$)
+is a direct summand of a free module $R^n$, so its local rank over each local ring
+$\Ocal_{K,\mathfrak{p}}$ (resp.\ $K_v$) takes values in $\{0, \dots, n\}$, yielding a
+finite clopen partition on which it is free; hence
+$K_0(\Ocal_{\A_K, r}) \xrightarrow{\sim} K_0(h\A_K) \cong C(\beta M_K, \Z)$. Similarly,
+partitioning $M_K$ finitely by the first unit pivot row in each column shows
+$\SL_d = E_d$ over $\widehat{\Ocal}_K$ and $\A_K$, giving
+$K_1(\widehat{\Ocal}_K) = \widehat{\Ocal}_K^\times$ and $K_1(\A_K) = \A_K^\times$. At
+every archimedean place, discrete free $\ell^r$ $K$-theory satisfies
+$\Kfree((B_{1,r}^{K_v})^{\mathrm{disc}}) \simeq \Sigma^\infty_+(B S(K_v)^\delta)$
+\cite{Hokoridani2026LiquidMod}, whose $\pi_1$ is $S(K_v)^\delta \oplus \Z/2$ (with the
+$\Z/2$ summand generated by the Hopf map $\eta \in \pi_1(\Ss)$ from a transposition in
+$\Symg_2$). Under the determinant into $K_1(hK_v) = K_v^\times$,
+$(u, \epsilon) \mapsto (-1)^\epsilon u$ has image $S(K_v)$ and kernel generated by
+$(-1, \eta)$. Thus the $K$-theory Mayer--Vietoris sequence yields
+$K_0(\Xcal_{K,r}^{\ntv}) \cong \Z \oplus \Pichat(\Xcal_K^{\ntv})$, and
+$K_1(\Xcal_{K,r}^{\ntv})$ surjects onto
+$\ker(K_1(hK) \oplus K_1(\Ocal_{\A_K, r}) \to K_1(h\A_K))$, lifting $(-1, \eta)$ at every
+archimedean place.
+
+For~(iv), for $C_2 = \langle c \rangle$ acting on $S^1$ by $c(z) = \bar{z} = z^{-1}$, we
+have $N(z) = z\bar{z} = 1$ and $(1 - c)(w) = w^2$ (surjective on $S^1$), so
+$H^1(C_2, S^1) = 0$ (leaving $\Pichat$ unchanged), $H^2(C_2, S^1) = \{\pm 1\}/\{1\} = \Z/2$,
+and $H^3(C_2, S^1) = H^1(C_2, S^1) = 0$ by $2$-periodicity of Tate cohomology. Since
+$\widehat{\Ocal}_K$ has Henselian discrete valuation stalks with finite residue fields of
+cohomological dimension $1$, $\Br(h\Ocal_{K,\mathfrak{p}}) = 0$ and
+$H^3_{\mathrm{\acute{e}t}}(\Ocal_{\A_K, r}, \mathbb{G}_m) = 0$, while
+$\Br(B_{1,r}^{\C}) = 0$ and
+$\Br(h\A_K) = \bigoplus_{\mathfrak{p}} \Q/\Z \oplus \bigoplus_{v\text{ real}} \frac{1}{2}\Z/\Z$.
+By Brauer--Hasse--Noether reciprocity \cite[Ch.~II, \S 2]{Milne2006}, the kernel of
+$\Br(K) \oplus \Br(\Ocal_{\A_K, r}) \to \Br(\A_K)$ consists of classes in $\Br(K)$
+unramified at all finite primes (hence supported at real places with sum of invariants
+$0 \pmod 1$), giving $(\Z/2)^{\max(r_1 - 1, 0)} = \Br(\Ocal_K)$. Since
+$H^3_{\mathrm{\acute{e}t}}(K, \mathbb{G}_m) = 0$ and
+$H^3_{\mathrm{\acute{e}t}}(\Ocal_{\A_K, r}, \mathbb{G}_m) = 0$, the cokernel computes
+$H^3_{\mathrm{\acute{e}t}}(\Xcal_{K,r}^{\ntv}, \mathbb{G}_m) \cong \Q/\Z$
+(via the sum-of-invariants map when $r_1 = 0$, and twice the sum-of-invariants map
+identifying $(\Q/\Z)/(\frac{1}{2}\Z/\Z) \xrightarrow{\sim} \Q/\Z$ when $r_1 > 0$).
+\end{proof}
+
+\subsection{Logarithmic \texorpdfstring{$\THH$}{THH} Euler fibers and structural limitations}
+\label{subsec:global-thh-boundaries}
+
+We conclude by recording the exact finite-prime logarithmic $\THH$ and archimedean
+residue picture alongside three structural limitations so the boundaries of the theory are
+completely explicit. Write $K^{\mathrm{alg}}$ and $K^{\mathrm{top}}$ for algebraic and
+topological $K$-theory, and $H^1_{\mathcal{D}}(K \otimes \R, \R(n))$ for real Deligne
+cohomology \cite{Borel1974,HolmstromScholbach2015}.
+
+\begin{theorem}[Logarithmic $\THH$ fibers and structural limitations]
+\label{thm:global-thh-boundaries}
+Let $K$ be a number field and $0 < r \le 1$.
+\begin{enumerate}
+\item \textup{(Logarithmic $\THH$ Euler fibers versus infinite adelic products).} On the
+finite-prime scheme $\Spec(\Ocal_K)$, logarithmic topological Hochschild homology
+$\THH(\Ocal_K \mid K)$ satisfies the direct-sum localization equivalence
+\[
+  \fib\Bigl(\THH(\Ocal_K) \longrightarrow \THH(\Ocal_K \mid K)\Bigr)
+  \;\simeq\;
+  \bigoplus_{\mathfrak{p} \in M_K^{\mathrm{fin}}} \THH(k_{\mathfrak{p}}),
+\]
+whose topological periodic cyclic homology $\TP$ carries the finite local Euler factors
+$(1 - N\mathfrak{p}^{-s})^{-1}$, whereas at each archimedean place ($0 < r < 1$) the
+residue retract supplies $\THH(\fs[S(K_v)]) \simeq \Sigma^\infty_+ B^{\mathrm{cyc}}(S(K_v))$.
+By contrast, ordinary $\THH$ neither commutes with the infinite product
+$\widehat{\Ocal}_K = \prod_{\mathfrak{p}} \Ocal_{K,\mathfrak{p}}$ nor admits a fiber
+$\THH(k_{\mathfrak{p}})$ into $\THH(K_{\mathfrak{p}})$ without logarithmic structure.
+\item \textup{(Higher Borel regulators at $n \ge 2$).} For topological free $K$-theory
+$\Kfree_{\mathrm{top}}(B_{1,r}^{K_v}) \simeq \Sigma^\infty_+(B S(K_v)^{\mathrm{top}})$
+($0 < r < 1$) and Hermitian $K$-theory $\KHerm(B_1^{K_v}) \simeq ku, ko$ ($r = 1$), all
+odd rational homotopy groups vanish:
+\[
+  \pi_{2n-1}\Kfree_{\mathrm{top}}\bigl(B_{1,r}^{K_v}\bigr) \otimes \Q \;=\; 0,
+  \qquad
+  \pi_{2n-1}\KHerm\bigl(B_1^{K_v}\bigr) \otimes \Q \;=\; 0
+  \qquad (n \ge 1),
+\]
+whereas discrete $\pi_{2n-1}\Kfree((B_{1,r}^{\C})^{\mathrm{disc}}) \otimes \Q$ is
+nonvanishing via $H_{2n-1}(B(S^1)^\delta; \Q)$. Consequently, for $n \ge 2$, Borel's
+higher regulators $K_{2n-1}(\Ocal_K) \to H^1_{\mathcal{D}}(K \otimes \R, \R(n))$ live on
+the secondary Chern--Simons fiber comparing $K^{\mathrm{alg}}(K_v)$ with
+$\KHerm(B_1^{K_v}) \simeq K^{\mathrm{top}}(K_v)$.
+\item \textup{($1$-categorical self-product collapse versus archimedean and derived
+non-collapse).} In the $1$-category $\CAlg(\Epa)$, any morphism $h\Z \to R$ is unique by
+tautness, whence $h\Z \otimes_{\fs} h\Z \cong h\Z$ and $h\Q \otimes_{\fs} h\Q \cong h\Q$:
+the generic self-product of $\Xcal_{\Q}^{\ntv}$ over $\Spec(\fs)$ collapses to
+the diagonal. By contrast, cross-prime products
+$h\Z_p \otimes_{\fs} h\Z_{p'} \cong h(\Q_p \otimes_{\Q} \Q_{p'})$ ($p \ne p'$),
+archimedean self-products $B_{1,r}^{K_v} \otimes_{\fs} B_{1,r}^{K_v}$, and the derived
+smash product $H\Z \wedge_{\Ss} H\Z$ remain genuinely nontrivial.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), the direct-sum localization equivalence
+$\fib(\THH(\Ocal_K) \to \THH(\Ocal_K \mid K)) \simeq \bigoplus_{\mathfrak{p}} \THH(k_{\mathfrak{p}})$
+is the Blumberg--Mandell localization theorem \cite[Theorem~1.3]{BlumbergMandell2012}, and
+the extraction of local Euler factors from $\TP$ is Hesselholt \cite{Hesselholt2018}. For
+ordinary $\THH$, $\pi_0(\THH(\Ocal_{K,\mathfrak{p}})) = \Ocal_{K,\mathfrak{p}} \hookrightarrow K_{\mathfrak{p}} = \pi_0(\THH(K_{\mathfrak{p}}))$
+forces $\pi_{-1}\fib(\THH(\Ocal_{K,\mathfrak{p}}) \to \THH(K_{\mathfrak{p}})) \cong K_{\mathfrak{p}}/\Ocal_{K,\mathfrak{p}} \ne 0$,
+whereas $\THH(k_{\mathfrak{p}})$ is connective; likewise, $\prod_p \F_p$ has
+characteristic $0$ and uncountable transcendence degree over $\Q$, so
+$\pi_1\THH(\prod_p \F_p) = \Omega^1_{(\prod_p \F_p)/\Z} \ne 0$, whereas
+$\prod_p \pi_1\THH(\F_p) = 0$. Constructing a completed archimedean $\THH(B_{1,r}^{K_v})$
+glued globally to logarithmic $\THH$ over $\Xcal_K^{\ntv}$ therefore requires an
+analytic or logarithmic refinement beyond naive adelic products.
+
+For~(ii), $B S(\C)^{\mathrm{top}} = \C P^\infty$ and $B S(\R)^{\mathrm{top}} = \R P^\infty$
+have vanishing rational homology in all odd degrees, and $ku, ko$ likewise satisfy
+$\pi_{2n-1} \otimes \Q = 0$ for all $n \ge 1$. By contrast, $(S^1)^\delta \cong (\Q/\Z) \oplus \R$
+gives $H_{2n-1}(B(S^1)^\delta; \Q) \cong \Lambda^{2n-1}_{\Q}(\R) \ne 0$. Borel's
+regulator \cite{Borel1974} therefore factors through the relative fiber comparing
+$B\GL(K_v)^{\mathrm{disc}}$ with $B\GL(K_v)^{\mathrm{top}} \simeq BU$ or $BO$, whose
+target is precisely $\KHerm(B_1^{K_v})$.
+
+For~(iii), if $\varphi_1, \varphi_2 \colon h\Z \to R$ are morphisms in $\CAlg(\Epa)$, then
+$\varphi_i(1) = 1_R$, $\varphi_i(0) = 0_R$, and $\varphi_i(n) = \nabla_n(1_R, \dots, 1_R)$
+for all $n \ge 1$ by tautness. Moreover, multiplying the two pairs
+$(1_R, \varphi_1(-1)) \in R\bra 2$ and $(1_R, \varphi_2(-1)) \in R\bra 2$ in the
+$\Gamma$-ring $R$ produces
+$(1_R, \varphi_2(-1), \varphi_1(-1), \varphi_1(-1)\varphi_2(-1)) \in R\bra 4$; dropping
+the fourth entry via the inert projection $\bra 4 \to \bra 3$ yields
+$(\varphi_1(-1), 1_R, \varphi_2(-1)) \in R\bra 3$, whence associativity of $\nabla_3$
+forces $\varphi_1(-1) = \varphi_2(-1)$. Thus $\Hom_{\CAlg(\Epa)}(h\Z, R)$ has at most one
+element, giving $h\Z \otimes_{\fs} h\Z \cong h\Z$ and $h\Q \otimes_{\fs} h\Q \cong h\Q$.
+More generally, for any ordinary rings $A, B \in \CRing$, compatible maps $hA, hB \to R$
+agree on $h\Z$, and multiplying tuples in $R\bra{k}$ from $hA$ and $hB$ and projecting
+onto the diagonal $\bra{k^2} \to \bra k$ makes every finite sum $\sum a_i \otimes b_i$
+summable, yielding $hA \otimes_{\fs} hB \cong h(A \otimes_{\Z} B)$ and hence
+$h\Z_p \otimes_{\fs} h\Z_{p'} \cong h(\Q_p \otimes_{\Q} \Q_{p'})$ for $p \ne p'$.
+Non-collapse of $B_{1,r}^{K_v} \otimes_{\fs} B_{1,r}^{K_v}$ is established in
+\cite{Hokoridani2026LiquidMod}, and $H\Z \wedge_{\Ss} H\Z$ is the dual Steenrod algebra
+\cite{Milnor1958}.
+\end{proof}
+
+\begin{remark}[Placement of Deninger and Connes--Meyer cohomology]
+\label{rem:deninger-bun1}
+Comparing Theorem~\ref{thm:global-curve-invariants}(i)--(ii) with Deninger's cohomological
+programme \cite{Deninger1998} clarifies an essential structural point: the weight-$0$ and
+weight-$1$ motivic cohomology groups of $\Xcal_K^{\ntv}$ itself are $\Z$, $\mu_K$,
+and $\Pichat(\Xcal_K^{\ntv})$---they do not directly yield an
+infinite-dimensional $H^1$ carrying the nontrivial zeros of $\zeta_K(s)$. Rather, the
+Connes--Meyer cohomology complex \cite{Connes1999,Meyer2005} with $H^0 = \C$,
+$H^2 = \C(-1)$, and $H^1$ supporting the zeros of $\zeta_K(s)$ under the $\R_{>0}$-action
+arises one categorical level higher, as harmonic analysis on the weight-$1$ motivic Picard
+stack $\Bun_1(\Xcal_K^{\ntv}) := B\mathbb{G}_m(\Xcal_K^{\ntv})$ (whose
+$\pi_0$ is $\Pichat(\Xcal_K^{\ntv})$ and whose $\pi_1$ is $\mu_K$, with $\R_{>0}$
+acting by translation along the Arakelov degree).
+\end{remark}
+
+% ============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{AdamekRosicky1994}
+J.~Ad\'amek and J.~Rosick\'y, \emph{Locally Presentable and Accessible Categories},
+London Math.\ Soc.\ Lecture Note Ser.\ \textbf{189}, Cambridge Univ.\ Press, Cambridge,
+1994.
+
+\bibitem{Adams1962}
+J.~F.~Adams, \emph{Vector fields on spheres}, Ann.\ of Math.\ (2) \textbf{75} (1962),
+no.~3, 603--632.
+
+\bibitem{AnnalaHoyoisIwasa2025}
+T.~Annala, M.~Hoyois, and R.~Iwasa, \emph{Algebraic cobordism and a Conner--Floyd
+isomorphism for algebraic $K$-theory}, J.\ Amer.\ Math.\ Soc.\ \textbf{38} (2025), no.~1,
+243--289.
+
+\bibitem{AnnalaIwasa2022}
+T.~Annala and R.~Iwasa, \emph{Motivic spectra and universality of $K$-theory}, preprint,
+arXiv:2204.03434 (v3, April 2025).
+
+\bibitem{Arakelov1974}
+S.~Ju.~Arakelov, \emph{Intersection theory of divisors on an arithmetic surface}, Izv.\
+Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{38} (1974), no.~5, 1179--1192; English transl.,
+Math.\ USSR-Izv.\ \textbf{8} (1974), 1167--1180.
+
+\bibitem{SGA4}
+M.~Artin, A.~Grothendieck, and J.-L.~Verdier, \emph{Th\'eorie des topos et cohomologie
+\'etale des sch\'emas (SGA~4), Tome~1}, Lecture Notes in Math.\ \textbf{269},
+Springer-Verlag, Berlin, 1972.
+
+\bibitem{BlumbergMandell2012}
+A.~J.~Blumberg and M.~A.~Mandell, \emph{Localization theorems in topological Hochschild
+homology and topological cyclic homology}, Geom.\ Topol.\ \textbf{16} (2012), no.~2,
+1053--1120.
+
+\bibitem{Borel1974}
+A.~Borel, \emph{Stable real cohomology of arithmetic groups}, Ann.\ Sci.\ \'Ecole Norm.\
+Sup.\ (4) \textbf{7} (1974), no.~2, 235--272.
+
+\bibitem{BousfieldFriedlander1978}
+A.~K.~Bousfield and E.~M.~Friedlander, \emph{Homotopy theory of $\Gamma$-spaces, spectra,
+and bisimplicial sets}, in \emph{Geometric Applications of Homotopy Theory II}, Lecture
+Notes in Math.\ \textbf{658}, Springer-Verlag, Berlin, 1978, pp.~80--130.
+
+\bibitem{ClausenScholze2019}
+D.~Clausen and P.~Scholze, \emph{Lectures on Condensed Mathematics}, lecture notes,
+University of Bonn, 2019.
+
+\bibitem{ClausenScholze2020}
+D.~Clausen and P.~Scholze, \emph{Lectures on Analytic Geometry}, lecture notes,
+University of Bonn, 2020.
+
+\bibitem{Connes1999}
+A.~Connes, \emph{Trace formula in noncommutative geometry and the zeros of the Riemann
+zeta function}, Selecta Math.\ (N.S.) \textbf{5} (1999), 29--106.
+
+\bibitem{ConnesConsani2016}
+A.~Connes and C.~Consani, \emph{Absolute algebra and Segal's $\Gamma$-rings: au dessous
+de $\operatorname{Spec}(\Z)$}, J.\ Number Theory \textbf{162} (2016), 518--551.
+
+\bibitem{Day1970}
+B.~Day, \emph{On closed categories of functors}, in \emph{Reports of the Midwest Category
+Seminar IV}, Lecture Notes in Math.\ \textbf{137}, Springer-Verlag, Berlin, 1970,
+pp.~1--38.
+
+\bibitem{Day1972}
+B.~Day, \emph{A reflection theorem for closed categories}, J.\ Pure Appl.\ Algebra
+\textbf{2} (1972), 1--11.
+
+\bibitem{Deligne1979}
+P.~Deligne, \emph{Valeurs de fonctions $L$ et p\'eriodes d'int\'egrales}, in
+\emph{Automorphic Forms, Representations and $L$-Functions}, Proc.\ Sympos.\ Pure Math.\
+\textbf{33}, Part~2, Amer.\ Math.\ Soc., Providence, RI, 1979, pp.~313--346.
+
+\bibitem{DeligneGoncharov2005}
+P.~Deligne and A.~B.~Goncharov, \emph{Groupes fondamentaux motiviques de Tate mixte},
+Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{38} (2005), no.~1, 1--56.
+
+\bibitem{Deninger1998}
+C.~Deninger, \emph{Some analogies between number theory and dynamical systems on foliated
+spaces}, Doc.\ Math., Extra Vol.\ ICM 1998, Vol.~I, 163--186.
+
+\bibitem{Durov2007}
+N.~Durov, \emph{New approach to Arakelov geometry}, Ph.D.\ thesis, University of Bonn,
+2007, arXiv:0704.2030.
+
+\bibitem{Grayson1976}
+D.~R.~Grayson, \emph{Higher algebraic $K$-theory: II (after Daniel Quillen)}, in
+\emph{Algebraic $K$-Theory}, Lecture Notes in Math.\ \textbf{551}, Springer-Verlag,
+Berlin, 1976, pp.~217--240.
+
+\bibitem{Hesselholt2018}
+L.~Hesselholt, \emph{Topological Hochschild homology and the Hasse--Weil zeta function},
+in \emph{An Alpine Bouquet of Algebraic Topology}, Contemp.\ Math.\ \textbf{708},
+Amer.\ Math.\ Soc., Providence, RI, 2018, pp.~157--180.
+
+\bibitem{HesselholtMadsen1997}
+L.~Hesselholt and I.~Madsen, \emph{On the $K$-theory of finite algebras over Witt vectors
+of perfect fields}, Topology \textbf{36} (1997), no.~1, 29--101.
+
+\bibitem{Hokoridani2026Curves}
+A.~Hokoridani, \emph{Condensed partially additive geometry: compactified arithmetic curves
+and the local bridge to Weil's explicit formula}, preprint,
+\href{https://hexagonmath.org/2612.12431v1}{hexagon:2612.12431v1}, December 2026.
+
+\bibitem{Hokoridani2026LiquidMod}
+A.~Hokoridani, \emph{Liquid archimedean $\Gamma$-rings: residue retracts, non-Euclidean
+modules, and spherical $K$-theory}, preprint,
+\href{https://hexagonmath.org/2612.11380v1}{hexagon:2612.11380v1}, December 2026.
+
+\bibitem{HolmstromScholbach2015}
+A.~Holmstr\"om and J.~Scholbach, \emph{Arakelov motivic cohomology~I}, J.\ Algebraic
+Geom.\ \textbf{24} (2015), 719--754.
+
+\bibitem{Kelly2026}
+S.~Kelly, \emph{Log homotopy types are homotopy types with modulus}, New York J.\ Math.\
+\textbf{32} (2026), arXiv:2503.15253.
+
+\bibitem{KellyMiyazaki2021}
+S.~Kelly and H.~Miyazaki, \emph{Modulus sheaves with transfers}, preprint,
+arXiv:2106.12837, 2021.
+
+\bibitem{LurieHTT}
+J.~Lurie, \emph{Higher Topos Theory}, Ann.\ of Math.\ Stud.\ \textbf{170}, Princeton
+Univ.\ Press, Princeton, NJ, 2009.
+
+\bibitem{LurieHA}
+J.~Lurie, \emph{Higher Algebra}, monograph, September 2017.
+
+\bibitem{Meyer2005}
+R.~Meyer, \emph{On a representation of the idele class group related to primes and zeros
+of $L$-functions}, Duke Math.\ J.\ \textbf{127} (2005), 519--595.
+
+\bibitem{Milne2006}
+J.~S.~Milne, \emph{Arithmetic Duality Theorems}, 2nd ed., BookSurge, LLC, Charleston, SC,
+2006.
+
+\bibitem{Milnor1958}
+J.~Milnor, \emph{The Steenrod algebra and its dual}, Ann.\ of Math.\ (2) \textbf{67}
+(1958), 150--171.
+
+\bibitem{MonskyWashnitzer1968}
+P.~Monsky and G.~Washnitzer, \emph{Formal cohomology.~I}, Ann.\ of Math.\ (2) \textbf{88}
+(1968), no.~2, 181--217.
+
+\bibitem{MorelVoevodsky1999}
+F.~Morel and V.~Voevodsky, \emph{$\A^1$-homotopy theory of schemes}, Publ.\ Math.\ Inst.\
+Hautes \'Etudes Sci.\ \textbf{90} (1999), 45--143.
+
+\bibitem{Neukirch1999}
+J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren Math.\ Wiss.\ \textbf{322},
+Springer-Verlag, Berlin, 1999.
+
+\bibitem{NikolausScholze2018}
+T.~Nikolaus and P.~Scholze, \emph{On topological cyclic homology}, Acta Math.\
+\textbf{221} (2018), no.~2, 203--409.
+
+\bibitem{Quillen1973}
+D.~Quillen, \emph{Higher algebraic $K$-theory: I}, in \emph{Algebraic $K$-Theory, I:
+Higher $K$-Theories}, Lecture Notes in Math.\ \textbf{341}, Springer-Verlag, Berlin,
+1973, pp.~85--147.
+
+\bibitem{Robalo2015}
+M.~Robalo, \emph{$K$-theory and the bridge from motives to noncommutative motives},
+Adv.\ Math.\ \textbf{269} (2015), 399--550.
+
+\bibitem{Scholze2026}
+P.~Scholze, \emph{Berkovich motives}, J.\ Amer.\ Math.\ Soc.\ \textbf{39} (2026), no.~3,
+697--764.
+
+\bibitem{Segal1974}
+G.~Segal, \emph{Categories and cohomology theories}, Topology \textbf{13} (1974),
+293--312.
+
+\bibitem{Smirnov1993}
+A.~L.~Smirnov, \emph{Hurwitz inequalities for number fields}, Algebra i Analiz \textbf{4}
+(1992), no.~2, 186--209; English transl., St.\ Petersburg Math.\ J.\ \textbf{4} (1993),
+no.~2, 357--375.
+
+\bibitem{Soule1992}
+C.~Soul\'e, D.~Abramovich, J.-F.~Burnol, and J.~Kramer, \emph{Lectures on Arakelov
+Geometry}, Cambridge Stud.\ Adv.\ Math.\ \textbf{33}, Cambridge Univ.\ Press, Cambridge,
+1992.
+
+\bibitem{Swan1980}
+R.~G.~Swan, \emph{On seminormality}, J.\ Algebra \textbf{67} (1980), no.~1, 210--229.
+
+\bibitem{ToenVaquie2009}
+B.~To\"en and M.~Vaqui\'e, \emph{Au-dessous de $\operatorname{Spec}\Z$}, J.\ K-Theory
+\textbf{3} (2009), 437--500.
+
+\end{thebibliography}
+
+\end{document}

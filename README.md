@@ -1,29 +1,33 @@
-# GammaGoblinz — Condensed Partially Additive Geometry (Lean 4 Formalization)
+# GammaGoblinz — Nonadditive Geometry & Lean 4 Formalization
 
-Companion Lean 4 / Mathlib 4 formalization library for:
+Papers (LaTeX sources, illustrations, and compiled PDFs) and companion Lean 4 / Mathlib 4 formalization library by **Aata Hokoridani**.
 
-1. **Aata Hokoridani**, *Liquid Archimedean $\Gamma$-Rings: Residue Retracts, Non-Euclidean Modules, and Spherical $K$-Theory* ([hexagon:2612.11380v1](https://hexagonmath.org/2612.11380v1), December 2026).
-2. **Aata Hokoridani**, *Condensed Partially Additive Geometry: Compactified Arithmetic Curves and the Local Bridge to Weil's Explicit Formula* ([hexagon:2612.12431v1](https://hexagonmath.org/2612.12431v1), December 2026).
-3. **Aata Hokoridani**, *Archimedean Liquid Untilting and Absolute Shtukas over $\mathbb{F}_1$* ([hokoridani.github.io](https://hokoridani.github.io/papers/archimedean-untilting-absolute-shtukas.pdf), December 2026).
+Rendered papers webpage: [https://hokoridani.github.io/](https://hokoridani.github.io/)
 
-All papers are also archived at [https://hokoridani.github.io/](https://hokoridani.github.io/).
+## Papers (`papers/`)
 
-## Verification Status
+| Paper | PDF | LaTeX source | Preprint / Notes |
+|---|---|---|---|
+| **Nonadditive Tannaka Duality: Enriched Reconstruction, Rigidity Collapse, and Unitarity** (25 pp., Jan 2027) | [`nonadditive-tannaka-duality.pdf`](./papers/nonadditive-tannaka-duality/nonadditive-tannaka-duality.pdf) | [`nonadditive-tannaka-duality.tex`](./papers/nonadditive-tannaka-duality/nonadditive-tannaka-duality.tex) | 5 figures |
+| **Nonadditive Motives: The Universal Interval, Projective Bundles, and Archimedean Realizations** (27 pp., Jan 2027) | [`condensed-arithmetic-motives.pdf`](./papers/condensed-arithmetic-motives/condensed-arithmetic-motives.pdf) | [`condensed-arithmetic-motives.tex`](./papers/condensed-arithmetic-motives/condensed-arithmetic-motives.tex) | Self-contained TikZ figures |
+| **Archimedean Liquid Untilting and Absolute Shtukas over $\mathbb{F}_1$** (28 pp., Dec 2026) | [`archimedean-untilting-absolute-shtukas.pdf`](./papers/archimedean-untilting-absolute-shtukas/archimedean-untilting-absolute-shtukas.pdf) | [`archimedean-untilting-absolute-shtukas.tex`](./papers/archimedean-untilting-absolute-shtukas/archimedean-untilting-absolute-shtukas.tex) | 6 figures; 24 Lean 4 theorems (`AdelicPCM`) |
+| **Condensed Partially Additive Geometry: Compactified Arithmetic Curves and the Local Bridge to Weil's Explicit Formula** (44 pp., Dec 2026) | [`condensed-arithmetic-curve-unified.pdf`](./papers/condensed-arithmetic-curve-unified/condensed-arithmetic-curve-unified.pdf) | [`condensed-arithmetic-curve-unified.tex`](./papers/condensed-arithmetic-curve-unified/condensed-arithmetic-curve-unified.tex) | [hexagon:2612.12431v1](https://hexagonmath.org/2612.12431v1); 7 figures; 104 Lean 4 theorems (`AdelicPCM`) |
+| **Liquid Archimedean $\Gamma$-Rings: Residue Retracts, Non-Euclidean Modules, and Spherical $K$-Theory** (35 pp., Dec 2026) | [`liquid-gamma-modules-ktheory.pdf`](./papers/liquid-gamma-modules-ktheory/liquid-gamma-modules-ktheory.pdf) | [`liquid-gamma-modules-ktheory.tex`](./papers/liquid-gamma-modules-ktheory/liquid-gamma-modules-ktheory.tex) | [hexagon:2612.11380v1](https://hexagonmath.org/2612.11380v1); 4 figures; 33 Lean 4 theorems |
+
+Each paper directory under `papers/` is self-contained and compiles cleanly with `pdflatex` (0 warnings, 0 overfull/underfull boxes).
+
+## Lean 4 Verification Status
 
 - **Toolchain:** `leanprover/lean4:v4.36.0` (Mathlib 4 `v4.36.0`)
 - **Targets:** `LiquidGammaModules` (standalone top-level copy) and `AdelicPCM` (full 14-module library)
 - **Axiom & sorry audit:** **0 `sorry`s**, standard Lean/Mathlib axioms only
-
-## Build & Verify Locally
 
 ```bash
 lake exe cache get
 lake build
 ```
 
-## Module Overview
-
-### `AdelicPCM/` — Condensed Arithmetic Curve, Weil Bridge, & Absolute Shtukas
+## Lean 4 Module Overview (`AdelicPCM/`)
 
 | Module | Contents |
 |---|---|

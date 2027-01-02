@@ -1,0 +1,1628 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fourier}
+\linespread{1.05}
+\usepackage[margin=1.1in]{geometry}
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\textup{(\theenumi)}}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{microtype}
+\definecolor{linkink}{HTML}{16426B}
+\definecolor{citeink}{HTML}{1B5E63}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=citeink,urlcolor=linkink,bookmarksdepth=2]{hyperref}
+
+% --- Refined AMS editorial typography ---
+\makeatletter
+\def\@settitle{\begin{center}%
+  \vspace*{-42pt}%
+  \baselineskip16\p@\relax
+  \bfseries\Large
+  \@title
+\end{center}}
+\def\@setauthors{%
+  \begingroup
+  \def\thanks{\protect\thanks@warning}%
+  \trivlist
+  \centering\footnotesize \@topsep14\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \author@andify\authors
+  \def\\{\protect\linebreak}%
+  {\large\scshape\authors}\\[4pt]
+  \ifx\@empty\contribs
+  \else
+    ,\penalty-3 \space \@setcontribs
+    \@closetoccontribs
+  \fi
+  {\color{black!28}\rule{0.28\textwidth}{0.45pt}}%
+  \endtrivlist
+  \endgroup
+}
+\def\@secnumfont{\bfseries}
+\def\section{\@startsection{section}{1}%
+  \z@{.80\linespacing\@plus\linespacing}{.40\linespacing}%
+  {\normalfont\large\bfseries}}
+\def\subsection{\@startsection{subsection}{2}%
+  \z@{.60\linespacing\@plus.5\linespacing}{.28\linespacing}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% --- Theorem apparatus ---
+\makeatletter
+\newcounter{lgmitem}[subsection]
+\@addtoreset{lgmitem}{section}
+\renewcommand{\thelgmitem}{\thesubsection.\arabic{lgmitem}}
+\providecommand{\theHlgmitem}{}\renewcommand{\theHlgmitem}{\theHsubsection.\arabic{lgmitem}}
+\makeatother
+\theoremstyle{plain}
+\newtheorem{theorem}[lgmitem]{Theorem}
+\newtheorem{proposition}[lgmitem]{Proposition}
+\newtheorem{lemma}[lgmitem]{Lemma}
+\newtheorem{corollary}[lgmitem]{Corollary}
+\newtheorem{conjecture}[lgmitem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[lgmitem]{Definition}
+\newtheorem{example}[lgmitem]{Example}
+\newtheorem{remark}[lgmitem]{Remark}
+\numberwithin{equation}{subsection}
+
+% --- Macros ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\fs}{\mathfrak{s}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\Epa}{\mathcal{E}_{+}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Cond}{\mathrm{Cond}}
+\newcommand{\Alg}{\mathrm{Alg}}
+\newcommand{\CAlg}{\mathrm{CAlg}}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\CycSp}{\mathrm{CycSp}}
+\newcommand{\Comm}{\mathrm{Comm}}
+\newcommand{\Grp}{\mathrm{Grp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Cont}{\operatorname{Cont}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\THH}{\operatorname{THH}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\TP}{\operatorname{TP}}
+\newcommand{\HP}{\operatorname{HP}}
+\newcommand{\ko}{\mathbf{ko}}
+\newcommand{\ku}{\mathbf{ku}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\co}{\mathrm{co}}
+\newcommand{\isom}{\mathrm{isom}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Proj}{\mathrm{Proj}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\toptag}{\mathrm{top}}
+\newcommand{\qn}{\mathrm{qn}}
+\newcommand{\free}{\mathrm{free}}
+
+\title[Liquid Archimedean $\Gamma$-Rings: Residue Retracts, Modules, and $K$-Theory]{%
+  Liquid Archimedean $\Gamma$-Rings: Residue Retracts,\\
+  Non-Euclidean Modules, and Spherical $K$-Theory}
+
+\author{Aata Hokoridani}
+\date{December 28, 2026}
+
+\subjclass[2020]{Primary 14G40, 19D55; Secondary 18F99, 46B04, 55P42}
+\keywords{Geometry over $\F_1$, archimedean $\Gamma$-rings, liquid balls, residue retract, Lamperti rigidity, topological Hochschild homology}
+
+\begin{document}
+
+\begin{abstract}
+\linespread{1.24}\selectfont\lineskiplimit=-4pt
+In $\F_1$-geometry and Arakelov theory, Durov's archimedean ring $\Z_\infty$ and Connes--Consani's $\Gamma$-ring $B_{1,1}^{K_v}$ ($K_v \in \{\R, \C\}$) model an archimedean place by the convex $\ell^1$-unit ball ($r = 1$).
+We prove that inside Segal's $\Gamma$-rings, $B_{1,1}^{K_v,\disc}$ admits no unital morphism to any $\fs[G]$ and collapses onto the classical field upon stabilization, $\Sigma^\infty B_{1,1}^{K_v,\disc} \simeq H K_v$, whereas Clausen--Scholze's liquid regime $0 < r < 1$ ($\sum |x_i|_v^r \le 1$) triggers a sharp phase transition: collapsing $\fm_{v,r} = \{|x|_v < 1\}$ yields a universal $\F_1$-residue retract $B_{1,r}^{K_v,\disc} \twoheadrightarrow \fs[S(K_v)^\disc]$, a central idempotent cleaves $\Sigma^\infty \mathring{B}_{1,r}^{K_v,\disc} \simeq \Sph[S(K_v)^\disc] \times H K_v$ (the closed ball retaining a nonzero obstruction $\Sigma^\infty Q_{v,r}$), and radial/id\`ele monoids yield periodic orbits $B(\R^\disc/\Z\lambda)$ and $B((\Z^{S_D} \times (\R^\disc)^{T_D})/\Z D)$ in $\THH$.
+Across all $\ell^p$-modules ($p \ge r$, $n \ge 2$), Hermitian $p = 2$ emerges twice independently as an isolated singularity---the unique jump from $\GL_n(B_{1,r}^{K_v}) = S(K_v) \wr S_n$ to $U_n(K_v)$ and the unique zero of the Arakelov defect ($\log d_p = 0$), obstructing $p = 2$ coproducts---while $K^{\free}$ maps into $\ko, \ku$, Waldhausen $K$-theory recovers $K(K_v)$ and $K(\Ocal_K)$, and discrete two-chart $\THH$ decouples archimedean boundaries, pointing to $\Cond(\Sp)$.
+\end{abstract}
+
+\maketitle
+\vspace{-12pt}
+
+\section{Introduction}
+
+\subsection{Why liquid archimedean \texorpdfstring{$\Gamma$}{Gamma}-rings matter}
+Following To\"en--Vaqui\'e's relative algebraic geometry in symmetric monoidal categories \cite{ToenVaquie2009}, Connes--Consani \cite{ConnesConsani2016,ConnesConsani2021} realize Durov's archimedean unit-ball ring $\Z_\infty$ \cite{Durov2007} as the convex $\Gamma$-ring $B_{1,1}^{K_v}$ ($\sum |x_i|_v \le 1$, $K_v \in \{\R,\C\}$) inside Segal's $\Epa$ \cite{Segal1974} (with $\fs$, stabilizing to $\Sph$, realizing $\F_1$).
+Inside $\Epa$, however, $B_{1,1}^{K_v,\disc}$ admits no unital map to any $\fs[G]$ and collapses onto $H K_v$ upon stabilization.
+Here we show that Clausen--Scholze's liquid regime $0 < r < 1$ \cite{ClausenScholze2019,ClausenScholze2020} breaks this collapse and unlocks a rich archimedean theory over $\Sph$ vanishing over $H\C$.
+
+\begin{figure}[H]
+\centering
+\vspace{-4pt}
+\begin{tikzpicture}[font=\scriptsize]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.46\textwidth]{fig1_residue_retract.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.24, 1.04) {Liquid regime ($0 < r < 1$)};
+    \node[font=\footnotesize\bfseries] at (0.76, 1.04) {Boundary ($r = 1$)};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.37, 0.36) {$\fm_{v,r} = B_1^{K_v,\circ}$};
+    \node[anchor=east, fill=white, inner sep=1pt] at (0.14, 0.25) {$\pi_r$};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.38, 0.14) {$\fs[S(K_v)^\disc]$};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.91, 0.56) {$(\tfrac12,\tfrac12) \mapsto 1$};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.73, 0.22) {No unital retract};
+  \end{scope}
+\end{tikzpicture}
+\vspace{-5pt}
+\caption{Left: for $0 < r < 1$, strict $r$-subadditivity keeps summable tuples in $\fm_{v,r} = \{|x|_v < 1\}$ inside the open ball, giving the retract $\pi_r \colon B_{1,r}^{K_v,\disc} \twoheadrightarrow \fs[S(K_v)^\disc]$. Right: at $r = 1$, $(\tfrac12,\tfrac12) \mapsto 1$ forces every $\Gamma$-set morphism $B_{1,1}^{K_v,\disc} \to \fs[G]$ to vanish.}
+\label{fig:residue-retract}
+\end{figure}
+
+\subsection{Conceptual takeaways}
+Because this work bridges $\F_1$-geometry, condensed liquid algebra, stable homotopy theory, and Arakelov geometry, we state its three main conceptual takeaways plainly before listing individual theorems:
+\begin{itemize}
+  \item \emph{The $r = 1$ stabilization collapse and the $0 < r < 1$ liquid phase transition.}
+  Inside Segal's $\Gamma$-rings, Durov and Connes--Consani's convex unit ball $B_{1,1}^{K_v,\disc}$ admits no unital map to any $\fs[G]$ (Theorem~\ref{thm:residue-retract}(iii)) and collapses completely onto the classical field upon stabilization ($\Sigma^\infty B_{1,1}^{K_v,\disc} \xrightarrow{\sim} H K_v$, Theorem~\ref{thm:idempotent-cleavage}(i)), erasing the unit sphere and all spherical torsion.
+  Relaxing $r = 1$ to Clausen--Scholze's liquid regime $0 < r < 1$ restores an archimedean $\F_1$-residue field $\fs[S(K_v)^\disc]$ (for $K_v = \R$, the cyclotomic $\F_1$-field $\fs[\mu_2]$), releases infinite spherical $2$-torsion in $\THH$, and produces continuous archimedean periodic orbits $B(\R^\disc/\Z\lambda)$ matching Hesselholt--Madsen's finite-prime circles $B(\Z/n\Z)$ inside one global spectrum over effective Arakelov divisors $\Div^+_{\mathrm{Ar}}(K)$ (Theorems~\ref{thm:residue-retract}, \ref{thm:thh-retract}, \ref{thm:radial-thh}, and~\ref{thm:global-adelic-orbits}).
+
+  \item \emph{Why Arakelov geometry singles out Hermitian ($p = 2$) metrics.}
+  In classical Arakelov theory, Euclidean ($p = 2$) norms at $v \mid \infty$ are imposed externally.
+  Inside the liquid $\Gamma$-module category of $B_{1,r}^{K_v}$, every $\ell^p$-ball with $p \ge r$ sits on equal algebraic footing---and $p = 2$ emerges \emph{twice independently} as a codimension-$1$ algebraic singularity: across all $p \ge r$, the automorphism group is trapped at the $\F_1$-style monomial wreath product $S(K_v) \wr S_n$ for every $p \neq 2$ and jumps to $U_n(K_v)$ solely at $p = 2$ (Theorem~\ref{thm:gln-rigidity}), while the diagonal Arakelov volume defect $\log d_p$ vanishes solely at $p = 2$ (Theorem~\ref{thm:p2-arakelov-defect}), isolating Gillet--Soul\'e's $\widehat{K}_0$ at the exact cost of losing categorical coproducts and isometric pushouts (Theorem~\ref{thm:two-chart-p2-dichotomy}(i)).
+
+  \item \emph{Why both $0 < r < 1$ and condensed topology are mandatory for global archimedean $\THH$.}
+  Discrete $r = 1$ collapses to $H K_v$; discrete $0 < r < 1$ rescues spherical torsion and periodic orbits, but our exact cleavage theorems (Theorems~\ref{thm:idempotent-cleavage}, \ref{thm:boundary-obstruction}, and~\ref{thm:two-chart-p2-dichotomy}(ii)) prove that discrete two-chart $\THH$ decouples the archimedean boundary $S(K_v)$ from $K^\times$ (while the closed ball adds Goodwillie-dual higher-arity boundary obstructions $\Sigma^\infty Q_{v,r}$).
+  Coupling finite and archimedean places over $\Sph$ therefore requires non-discrete stabilization in condensed spectra $\Cond(\Sp)$.
+\end{itemize}
+
+\subsection{Summary of main results}
+Throughout, $K_v \in \{\R,\C\}$ carries its standard Euclidean absolute value $|\cdot|_v$ (satisfying the triangle inequality $|x+y|_v \le |x|_v + |y|_v$ and multiplicativity $|xy|_v = |x|_v |y|_v$), with compact unit ball $B_1^{K_v} = \{x \in K_v : |x|_v \le 1\}$, open ball $B_1^{K_v,\circ} = \{x \in K_v : |x|_v < 1\}$ (level~$1$ of the open-ball ideal $\fm_{v,r}$), and unit sphere $S(K_v) = \{u \in K_v : |u|_v = 1\}$ (so $S(\R) = \mu_2$ and $S(\C) = S^1$).
+Via the fully faithful embedding of compact Hausdorff and discrete objects into condensed sets \cite{ClausenScholze2019}, we identify such objects with their associated condensed sheaves, writing $(-)^{\disc}$ only when the discrete topology is contrasted with the Euclidean topology.
+
+Accordingly, this paper keeps sharp track of three homotopy-theoretic regimes for $B_{1,r}^{K_v}$:
+\emph{(a) the unstable condensed regime} in $\Epa$ and $\Cond(\Epa)$ (Sections~2, 3, and~6.1), which retains non-additive norm geometry and Euclidean topology for every $0 < r \le 1$ (including $r = 1$, where $B_{1,1}^{K_v}$ is already nontrivial unstably);
+\emph{(b) topological and Waldhausen $K$-theory of condensed module categories} (Sections~4.1, 5.3, and~6.2), constructed directly by group completion and Waldhausen's $S_\bullet$-construction while preserving the Euclidean topology on $S(K_v)$ and on $r$-quasinorms; and
+\emph{(c) discrete Segal--Lydakis--Schwede stabilization} $\Sigma^\infty \colon \CAlg(\Epa) \to \CAlg(\Sp)$ applied to the underlying discrete $\Gamma$-rings $B_{1,r}^{K_v,\disc}$, $\mathring{B}_{1,r}^{K_v,\disc}$, and $\fs[J_K^{\le 1,\disc}]$ (Sections~4.2--4.3, 5.1--5.2, and~6.3--6.4).
+We deliberately do \emph{not} stabilize the non-discrete condensed $\Gamma$-ring $B_{1,r}^{K_v}$ here; rather, our exact discrete cleavage and two-chart decoupling theorems (Theorems~\ref{thm:idempotent-cleavage}, \ref{thm:boundary-obstruction}, and~\ref{thm:two-chart-p2-dichotomy}) prove why discrete stabilization separates $S(K_v)$ from $K^\times$, isolating non-discrete condensed stabilization $\Sigma^\infty_{\mathrm{cond}}(B_{1,r}^{K_v})$ in condensed spectra $\Cond(\Sp)$---where continuous maps on extremally disconnected profinite sets meet $|f(t)|_v = 1$ on closed non-clopen subsets, obstructing the discrete wedge split---as the exact arena for coupled archimedean--finite $\THH$ (Section~6.5).
+
+Our main results organize into six linked themes:
+
+\begin{enumerate}
+  \item \emph{Universal archimedean residue retract for $0 < r < 1$ (Theorem~\ref{thm:residue-retract}).}
+  For $0 < r < 1$, collapsing $\fm_{v,r}$ to $0$ defines a surjective commutative $\Gamma$-ring homomorphism $\pi_r \colon B_{1,r}^{K_v,\disc} \twoheadrightarrow \fs[S(K_v)^\disc]$ splitting the unit-sphere inclusion $\iota_r$, and for every discrete group $G$,
+  \[
+    \Hom_{\Alg(\Epa)}\bigl(B_{1,r}^{K_v,\disc},\, \fs[G]\bigr) \;\cong\; \Hom_{\Grp}\bigl(S(K_v)^\disc,\, G\bigr)
+  \]
+  (restricting to $\CAlg(\Epa)$ whenever $G$ is abelian).
+  By contrast, at $r = 1$ every $\Gamma$-set morphism $B_{1,1}^{K_v,\disc} \to \fs[G]$ vanishes identically for any discrete multiplicative monoid $G$ (so no unital $\Gamma$-ring morphism exists), and in $\Cond(\Epa)$ connectedness of $B_1^{K_v}$ obstructs any continuous unital morphism $B_{1,r}^{K_v} \to \fs[G]$ in $\Alg(\Cond(\Epa))$ for every topological group $G$ and every $0 < r \le 1$.
+
+  \item \emph{Exact $p \ge r$ phase transition, monomial rigidity, and distortion (Theorems~\ref{thm:lp-phase} and~\ref{thm:gln-rigidity}).}
+  For $n \ge 2$ and $p \in (0,\infty]$, the $\ell^p$-unit ball defines a condensed $B_{1,r}^{K_v}$-module $M_r(B_{\ell^p}^n)$ if and only if $p \ge r$.
+  Every $B_{1,r}^{K_v}$-module morphism between $r$-quasinormed modules $M_r(B_V) \to M_r(B_W)$ is automatically $K_v$-linear and contractive (Lemma~\ref{lem:auto-linear}).
+  In the category $\Mod_{B_{1,r}^{K_v}}^{\qn}$ of $r$-quasinormed modules, the free module of rank $n$ is the critical $\ell^r$-ball $M_r(B_{\ell^r}^n)$ (with sharp distortion $n^{1/r - 1/2}$ relative to the Euclidean ball $B_{\ell^2}^n$), and its internal condensed automorphism group collapses to the wreath product
+  \[
+    \GL_n(B_{1,r}^{K_v}) \;=\; S(K_v) \wr S_n
+  \]
+  for every $0 < r \le 1$. Across all admissible $p \in [r,\infty]$, this monomial rigidity persists for every $p \neq 2$ and jumps to $U_n(K_v)$ exclusively along the Euclidean line $p = 2$.
+
+  \item \emph{Barratt--Priddy--Quillen--Segal $K$-theory (Theorem~\ref{thm:bpq-ktheory}).}
+  For every $0 < r \le 1$, the free-module algebraic $K$-theory spectrum of $B_{1,r}^{K_v}$ is
+  \[
+    K^{\free}_{\toptag}(B_{1,r}^{K_v}) \;\simeq\; \Sigma^\infty_+\bigl(B S(K_v)\bigr),
+    \qquad
+    K^{\free}_{\disc}(B_{1,r}^{K_v}) \;\simeq\; \Sigma^\infty_+\bigl(B S(K_v)^\disc\bigr),
+  \]
+  yielding $K^{\free}(B_{1,r}^{\R}) \simeq \Sigma^\infty_+(\R\mathbb{P}^\infty)$ with $K_0 = \Z$ and $K_1 \cong \Z/2\Z \oplus \mu_2$, together with a canonical map of $E_\infty$-ring spectra into $\ko$ (resp.\ $\ku$) induced by $S(K_v) \wr S_n \hookrightarrow U_n(K_v)$.
+
+  \item \emph{Cyclotomic $\THH$ retract, idempotent cleavage, and sphere-boundary obstruction over $\Sph$ (Theorems~\ref{thm:thh-retract}, \ref{thm:idempotent-cleavage}, and~\ref{thm:boundary-obstruction}).}
+  Prolongation from $\CAlg(\Epa)$ to commutative symmetric ring spectra splits $\THH(\Sph[S(K_v)^\disc]) \simeq \Sigma^\infty_+(L(B S(K_v)^\disc))$ as a cyclotomic retract of $\THH(\Sigma^\infty B_{1,r}^{K_v,\disc})$ for every $0 < r < 1$, exposing infinite $2$-torsion for $K_v = \R$ that vanishes over $H\C$.
+  Moreover, while the convex boundary collapses completely to $\Sigma^\infty B_{1,1}^{K_v,\disc} \xrightarrow{\sim} H K_v$, for every $0 < r < 1$ we have an exact levelwise wedge $B_{1,r}^{K_v,\disc} = \fs[S(K_v)^\disc] \vee \fm_{v,r}^\disc$, a ring isomorphism $\pi_0(\Sigma^\infty B_{1,r}^{K_v,\disc}) \cong \Z[S(K_v)^\disc] \times K_v$, and a canonical $E_\infty$-ring cleavage $\Sigma^\infty B_{1,r}^{K_v,\disc} \xrightarrow{\sim} R_{\mathrm{bdry}} \times H K_v$.
+  Passing to the strictly open-interior sub-$\Gamma$-ring $\mathring{B}_{1,r}^{K_v,\disc} = \fs[S(K_v)^\disc] \vee \fm_{v,r}^{< 1}$ yields $\Sigma^\infty \mathring{B}_{1,r}^{K_v,\disc} \xrightarrow{\sim} \Sph[S(K_v)^\disc] \times H K_v$ identically; on the closed ball $B_{1,r}^{K_v,\disc}$, the higher-arity sphere boundary $Q_{v,r} = \fm_{v,r}^\disc / \fm_{v,r}^{< 1}$ identifies the boundary complement $I[(1-e)^{-1}] \simeq \Sigma^\infty(Q_{v,r}) \not\simeq 0$ (where $I = \Sigma^\infty \fm_{v,r}^\disc$ and $e = 2[\tfrac12]$), containing an uncountable direct sum of suspended spheres $\Sigma \Sph$ indexed by distinct pairs on the $\ell^r$-unit sphere.
+  \item \emph{Radial periodic orbits, non-collapsing self-products, and Waldhausen $K$-theory (Section~\ref{sec:radial-waldhausen}).}
+  Inside the open ideal $\fm_{v,r}$, the multiplicative radial monoid $G_v^{\le 1} \cong \R_{\ge 0} \times S(K_v)$ factors $\pi_r$; its degree-$\lambda$ cyclic bar shells ($\lambda > 0$) satisfy $B^{\mathrm{cyc}}_\lambda(\R_{\ge 0}^\disc) \simeq B(\R^\disc)$ with $S^1$-homotopy orbits $B(\R^\disc/\Z\lambda)$---the exact archimedean twin of Hesselholt--Madsen's $B(\Z/n\Z)$---acted on by the radial Frobenius $\lambda \mapsto \alpha\lambda$ (Theorem~\ref{thm:radial-thh}).
+  For $0 < r < 1$, neither the $\Gamma$-ring self-product $B_{1,r}^{K_v,\disc} \otimes_{\Epa} B_{1,r}^{K_v,\disc}$ nor the spherical self-product $\Sigma^\infty B_{1,r}^{K_v,\disc} \wedge_{\Sph} \Sigma^\infty B_{1,r}^{K_v,\disc}$ collapses, and $\THH$ realizes the derived self-intersection of its diagonal (Theorem~\ref{thm:self-product}).
+  Finally, while $K^{\free}_{\toptag}(B_{1,r}^{K_v})$ has zero odd-degree rational homotopy (Proposition~\ref{prop:kfree-obstruction}), the exact pushout $r$-quasinorm makes $\Ccal_r := \Mod_{B_{1,r}^{K_v}}^{\qn,\mathrm{fd}}$ a Waldhausen category under both isometries and $K_v$-linear isomorphisms $w$ (Lemma~\ref{lem:pushout-waldhausen}), Quillen's Theorem~A proves $K(\Ccal_r, w) \xrightarrow{\sim} K(K_v)$, and non-split skew isometric extensions in $S_2\Ccal_r$ restore the full radial line $\R_{>0}$ inside $K_1(\Ccal_r,\isom) \twoheadrightarrow K_1(K_v) = K_v^\times$ while $K_0(\Ccal_r,\isom) \xrightarrow{\sim} \Z$ (Theorem~\ref{thm:waldhausen-k}).
+  \item \emph{Global Waldhausen $K(\Ocal_K)$, the $p = 2$ Arakelov defect, and global adelic divisor orbits (Section~\ref{sec:global-k}).}
+  Lifting the pushout $r$-quasinorm to global $\Ocal_K$-lattices yields a Waldhausen category $\Bun_r(\Xcal_{K,r}^{\mathrm{cond}})$ satisfying $K(\Bun_r(\Xcal_{K,r}^{\mathrm{cond}}), w_{\alg}) \xrightarrow{\sim} K(\Ocal_K)$, while non-split diagonal extensions collapse isometric $K_0$ completely onto $K_0(\Ocal_K) = \Z \oplus \Cl(K)$ (Theorem~\ref{thm:global-waldhausen}).
+  Across all admissible exponents $p \in [r,\infty]$, the multiplicative diagonal Arakelov defect on $0 \to \Ocal_K(1,1) \hookrightarrow (\Ocal_K^2, \|\cdot\|_p) \twoheadrightarrow \Ocal_K \to 0$ equals $2^{1/p}$ ($r \le p \le 1$), $2^{2/p - 1}$ ($1 \le p < \infty$), and $\tfrac{1}{2}$ ($p = \infty$), equaling $1$ (so $\log d_p = 0$) if and only if $p = 2$ (Theorem~\ref{thm:p2-arakelov-defect}).
+  Finally, on the global integral id\`ele monoid $J_K^{\le 1} \cong \Div^+_{\mathrm{Ar}}(K) \times \Ocal_{\A_K}^\times$, the cyclic bar homotopy orbits at every nonzero effective Arakelov divisor $D = \sum_{\mathfrak{p} \in S_D} n_{\mathfrak{p}}\mathfrak{p} + \sum_{v \in T_D} u_v v$ equal $B((\Z^{S_D} \times (\R^\disc)^{T_D})/\Z D)$, unifying finite-prime circles $B(\Z/n\Z)$ and archimedean circles $B(\R^\disc/\Z u)$ inside a single global $S^1$-equivariant spectrum over $\Sph$ (Theorem~\ref{thm:global-adelic-orbits}); meanwhile, the Euclidean line $p = 2$ obstructs isometric Waldhausen pushouts ($\inf_a (|a|_v^2 + |c-a|_v^2) = \tfrac12|c|_v^2$), and the discrete two-chart $\THH$ pullback splits off $\bigoplus_{v \mid \infty} \Sigma^\infty_+(L(B S(K_v)^\disc))$ decoupled from $K^\times$, isolating why condensed topology is essential to couple archimedean boundaries globally (Theorem~\ref{thm:two-chart-p2-dichotomy}).
+\end{enumerate}
+
+The core analytic, wedge-cleavage, $\varepsilon$-peeling, $r = 1$ halving, higher-arity sphere-boundary, radial-Frobenius, pushout-$r$-quasinorm, directedness, and $p = 2$ Arakelov-defect/pushout steps across Sections~2--6 are machine-checked in Lean~4 (Appendix~\ref{app:lean}).
+
+\section{The Archimedean Residue \texorpdfstring{$\Gamma$}{Gamma}-Ring Retract}
+
+\subsection{Liquid \texorpdfstring{$r$}{r}-balls and spherical monoid \texorpdfstring{$\Gamma$}{Gamma}-rings}
+Let $\Gamma^{\mathrm{op}}$ be Segal's category of finite pointed sets $n_+ = \{0,1,\dots,n\}$ with basepoint $0$ and pointed maps \cite{Segal1974}.
+A \emph{taut $\Gamma$-set} $X \in \Epa$ is a pointed functor $\Gamma^{\mathrm{op}} \to \mathrm{Set}_*$ (with $X\langle 0 \rangle = \{0\}$) whose Segal restriction map $\rho_n \colon X\langle n \rangle \to X\langle 1 \rangle^n$, induced by the inert projections $\delta_i \colon n_+ \to 1_+$, is injective for every $n \ge 1$ \cite{ConnesConsani2016}.
+A \emph{condensed taut $\Gamma$-set} $X \in \Cond(\Epa)$ is a pointed functor from $\Gamma^{\mathrm{op}}$ to pointed condensed sets whose restriction maps $\rho_n$ are monomorphisms.
+Because the internal hom $\underline{\Hom}_{\Gamma\text{-}\mathrm{Set}_*}(Y, Z)$ is taut whenever $Z$ is taut, Day's reflection theorem equips $\Epa \subset \Gamma\text{-}\mathrm{Set}_*$ and $\Cond(\Epa) \subset \Cond(\Gamma\text{-}\mathrm{Set}_*)$ with reflected Day convolution symmetric monoidal structures $\otimes_{\Epa}$ and $\otimes_{\Cond(\Epa)}$, both with unit the sphere $\Gamma$-ring $\fs\langle n \rangle = n_+$ (whose stabilization is the sphere spectrum $\Sph = \Sigma^\infty \fs$).
+In particular, $\Alg(\Epa)$ and $\CAlg(\Epa)$ embed as full subcategories of associative and commutative monoids in $(\Gamma\text{-}\mathrm{Set}_*, \wedge_{\mathrm{Day}})$.
+
+\begin{definition}[Liquid $r$-ball $\Gamma$-ring, after Durov, Connes--Consani, and Clausen--Scholze]\label{def:liquid-ball}
+For $K_v \in \{\R,\C\}$ and $0 < r \le 1$, the \emph{archimedean liquid $r$-ball} $B_{1,r}^{K_v} \in \CAlg(\Cond(\Epa))$ is the commutative condensed $\Gamma$-ring given on $n_+ \in \Gamma^{\mathrm{op}}$ by the compact Hausdorff space
+\[
+  B_{1,r}^{K_v}\langle n \rangle \;:=\; \Bigl\{(x_1,\dots,x_n) \in K_v^n : \sum_{i=1}^n |x_i|_v^r \le 1\Bigr\},
+\]
+with functorial action $(\alpha_* x)_j := \sum_{i \in \alpha^{-1}(j)} x_i$ for $\alpha \colon m_+ \to n_+$ and commutative multiplication induced by the continuous bilinear pairings
+\[
+  B_{1,r}^{K_v}\langle m \rangle \times B_{1,r}^{K_v}\langle n \rangle \longrightarrow B_{1,r}^{K_v}\langle mn \rangle,
+  \qquad
+  \bigl((x_i), (y_j)\bigr) \longmapsto (x_i y_j)_{1 \le i \le m,\, 1 \le j \le n}.
+\]
+Its discrete underlying commutative $\Gamma$-ring is denoted $B_{1,r}^{K_v,\disc} \in \CAlg(\Epa)$.
+\end{definition}
+
+At the convex boundary $r = 1$, $B_{1,1}^{\R}$ is Durov's archimedean generalized ring $\Z_\infty$ \cite{Durov2007} realized in Segal's $\Gamma$-rings by Connes--Consani \cite{ConnesConsani2016,ConnesConsani2021} (from which the archimedean field $h K_v = \varinjlim_m B_{1,1}(2^m)$ and the compactified curve $\overline{\Spec\,\Z}$ are recovered via limit and colimit constructions in $\Gamma$-rings).
+Deforming the convex condition $\sum |x_i|_v \le 1$ to the $r$-liquid condition $\sum |x_i|_v^r \le 1$ ($0 < r < 1$) imports Clausen--Scholze's liquid $\ell^r$-summability \cite{ClausenScholze2019,ClausenScholze2020} directly into $\Gamma$-rings.
+Well-definedness of $\alpha_*$ follows from $r$-subadditivity ($|a + b|_v^r \le (|a|_v + |b|_v)^r \le |a|_v^r + |b|_v^r$ for $0 < r \le 1$), while well-definedness of multiplication follows from the exact identity
+\[
+  \sum_{i=1}^m \sum_{j=1}^n |x_i y_j|_v^r \;=\; \Bigl(\sum_{i=1}^m |x_i|_v^r\Bigr)\Bigl(\sum_{j=1}^n |y_j|_v^r\Bigr) \;\le\; 1.
+\]
+For $0 < r_1 \le r_2 \le 1$ we have $|x|_v^{r_2} \le |x|_v^{r_1}$ on $B_1^{K_v}$, giving a filtered system of inclusions $B_{1,r_1}^{K_v} \hookrightarrow B_{1,r_2}^{K_v}$ in $\CAlg(\Cond(\Epa))$ whose underlying set at level $1$ is always $B_1^{K_v}$, while higher summable tuples shrink strictly as $r \searrow 0$ and recover the convex Durov--Connes--Consani ball as $r \nearrow 1$.
+
+\begin{definition}[Spherical monoid $\Gamma$-ring \cite{ConnesConsani2016}]\label{def:spherical-ring}
+For a topological (resp.\ discrete) multiplicative monoid $G$, write $G_+ := G \sqcup \{0\}$ with $0$ adjoined as a disjoint absorbing basepoint (so $1 \neq 0$ in $G_+$).
+The \emph{spherical monoid $\Gamma$-ring} $\fs[G] \in \Alg(\Cond(\Epa))$ (resp.\ $\Alg(\Epa)$) is defined by
+\[
+  \fs[G]\langle n \rangle \;:=\; \bigl\{(g_1,\dots,g_n) \in (G_+)^n : \text{at most one } g_i \neq 0\bigr\} \;\cong\; G_+ \wedge n_+,
+\]
+with $\alpha_*$ summing the at most one nonzero entry over each fiber and multiplication induced by $G \times G \to G$.
+It lies in $\CAlg(\Cond(\Epa))$ (resp.\ $\CAlg(\Epa)$) if and only if $G$ is commutative.
+\end{definition}
+
+\begin{example}[Non-archimedean comparison]\label{ex:padic-residue}
+At a finite place $\mathfrak{p}$ with discrete valuation ring $\Ocal_{K,\mathfrak{p}}$, maximal ideal $\mathfrak{p}$, and residue field $\F_q = \Ocal_{K,\mathfrak{p}}/\mathfrak{p}$, the ultrametric inequality gives $\Ocal_{K,\mathfrak{p}}\langle n \rangle = (\Ocal_{K,\mathfrak{p}})^n$ for every $r$, and reduction modulo $\mathfrak{p}$ is a continuous surjection $\Ocal_{K,\mathfrak{p}} \twoheadrightarrow \F_q$ because $\mathfrak{p}$ is clopen.
+At an archimedean place $v \mid \infty$, the classical convex ball $B_{1,1}^{K_v}$ has no additive quotient onto a residue field; passing to the liquid regime $0 < r < 1$ restores an exact residue quotient onto $\fs[S(K_v)^\disc]$ at the algebraic level while preserving topological connectedness.
+\end{example}
+
+\subsection{Strict \texorpdfstring{$r$}{r}-subadditivity and the universal residue retract}
+We first isolate the analytic mechanism governing the transition between $0 < r < 1$ and $r = 1$.
+
+\begin{lemma}[Strict $r$-subadditivity]\label{lem:strict-subadd}
+Let $0 < r < 1$.
+\begin{enumerate}
+  \item For all $a, b > 0$, $(a + b)^r < a^r + b^r$.
+  \item For all $x, y \in K_v$, $|x + y|_v^r \le |x|_v^r + |y|_v^r$, with equality if and only if $x = 0$ or $y = 0$.
+  \item Whenever $(x_1,\dots,x_m) \in B_{1,r}^{K_v}\langle m \rangle$ satisfies $|x_i|_v < 1$ for every $i = 1,\dots,m$, the sum strictly satisfies $\bigl|\sum_{i=1}^m x_i\bigr|_v < 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), set $t_1 = a/(a+b)$ and $t_2 = b/(a+b)$. Since $t_1, t_2 \in (0,1)$ and $0 < r < 1$, we have $t_1 < t_1^r$ and $t_2 < t_2^r$, so $1 = t_1 + t_2 < t_1^r + t_2^r$; multiplying by $(a+b)^r$ yields $(a+b)^r < a^r + b^r$.
+Part~(ii) follows immediately from $|x+y|_v^r \le (|x|_v + |y|_v)^r$ and~(i).
+For~(iii), let $I = \{i : x_i \neq 0\}$. If $|I| = 0$ the sum is $0$; if $I = \{i_0\}$ then $|\sum x_i|_v = |x_{i_0}|_v < 1$.
+If $|I| \ge 2$, choose distinct $i_1, i_2 \in I$ and set $R = \sum_{i \notin \{i_1, i_2\}} |x_i|_v$. Using~(i) on $|x_{i_1}|_v + |x_{i_2}|_v$ and ordinary $r$-subadditivity on the remaining terms gives
+\[
+  \Bigl|\sum_{i=1}^m x_i\Bigr|_v^r
+  \;\le\; \bigl((|x_{i_1}|_v + |x_{i_2}|_v) + R\bigr)^r
+  \;\le\; (|x_{i_1}|_v + |x_{i_2}|_v)^r + R^r
+  \;<\; |x_{i_1}|_v^r + |x_{i_2}|_v^r + \sum_{i \notin \{i_1, i_2\}} |x_i|_v^r
+  \;\le\; 1,
+\]
+whence $\bigl|\sum_{i=1}^m x_i\bigr|_v < 1$.
+\end{proof}
+
+Define the levelwise unit-sphere inclusion $\iota_r \colon \fs[S(K_v)] \hookrightarrow B_{1,r}^{K_v}$ by viewing $(u_1,\dots,u_n) \in \fs[S(K_v)]\langle n \rangle$ as a tuple in $B_{1,r}^{K_v}\langle n \rangle$ (valid for all $0 < r \le 1$, since at most one entry is nonzero and has $|u_i|_v^r = 1$).
+Define the set-theoretic truncation $\pi_r \colon B_1^{K_v} \to S(K_v)_+$ by
+\[
+  \pi_r(x) \;:=\;
+  \begin{cases}
+    x & \text{if } |x|_v = 1,\\
+    0 & \text{if } |x|_v < 1,
+  \end{cases}
+\]
+and apply $\pi_r$ coordinatewise to tuples $(x_1,\dots,x_n) \in B_{1,r}^{K_v,\disc}\langle n \rangle$.
+
+\begin{theorem}[Universal archimedean residue retract]\label{thm:residue-retract}
+Let $K_v \in \{\R,\C\}$ and $0 < r \le 1$.
+\begin{enumerate}
+  \item For every $0 < r \le 1$, $\iota_r \colon \fs[S(K_v)] \hookrightarrow B_{1,r}^{K_v}$ is a closed immersion in $\CAlg(\Cond(\Epa))$ (and in $\CAlg(\Epa)$ discretely).
+  \item For $0 < r < 1$, the coordinatewise map $\pi_r \colon B_{1,r}^{K_v,\disc} \twoheadrightarrow \fs[S(K_v)^\disc]$ is a surjective homomorphism in $\CAlg(\Epa)$ satisfying $\pi_r \circ \iota_r = \id_{\fs[S(K_v)^\disc]}$.
+  Moreover, for every discrete group $G$, precomposition with $\pi_r$ induces a natural bijection
+  \[
+    \Hom_{\Grp}\bigl(S(K_v)^\disc,\, G\bigr) \;\xrightarrow{\;\sim\;}\; \Hom_{\Alg(\Epa)}\bigl(B_{1,r}^{K_v,\disc},\, \fs[G]\bigr),
+    \qquad \psi \longmapsto \fs[\psi] \circ \pi_r,
+  \]
+  which restricts to $\Hom_{\CAlg(\Epa)}(B_{1,r}^{K_v,\disc}, \fs[G])$ whenever $G$ is abelian.
+  \item At $r = 1$, for every discrete multiplicative monoid $G$ (with $G_+ = G \sqcup \{0\}$), every $\Gamma$-set morphism $B_{1,1}^{K_v,\disc} \to \fs[G]$ is zero; in particular, $\Hom_{\Alg(\Epa)}(B_{1,1}^{K_v,\disc}, \fs[G]) = \varnothing$ and no unital $\Gamma$-ring retract exists.
+  \item For every $0 < r \le 1$ and every topological group $G$, there is no unital morphism $B_{1,r}^{K_v} \to \fs[G]$ in $\Alg(\Cond(\Epa))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is immediate: $\fs[S(K_v)]\langle n \rangle \subset B_{1,r}^{K_v}\langle n \rangle$ is closed in the product topology and preserved by all $\alpha_*$ and $(m,n)$-multiplications because at most one entry is nonzero.
+
+For~(ii), assume $0 < r < 1$. First, if $(x_1,\dots,x_n) \in B_{1,r}^{K_v}\langle n \rangle$, then $\sum_{i=1}^n |x_i|_v^r \le 1$ implies that at most one coordinate satisfies $|x_i|_v = 1$, and whenever some $|x_{i_0}|_v = 1$, all remaining coordinates satisfy $x_i = 0$ ($i \neq i_0$).
+Thus $\pi_r$ maps $B_{1,r}^{K_v,\disc}\langle n \rangle$ into $\fs[S(K_v)^\disc]\langle n \rangle$.
+To verify $\pi_r(\alpha_* x) = \alpha_*(\pi_r x)$ for $\alpha \colon m_+ \to n_+$, distinguish two cases:
+if some $|x_{i_0}|_v = 1$, then $x_i = 0$ for all $i \neq i_0$, so both sides have the single nonzero entry $x_{i_0}$ in slot $\alpha(i_0)$ (or are $0$ if $\alpha(i_0) = 0$);
+if instead $|x_i|_v < 1$ for all $i$, then $\alpha_*(\pi_r x) = 0$, while for each $j \in \{1,\dots,n\}$ the sub-tuple $(x_i)_{i \in \alpha^{-1}(j)}$ satisfies $\sum_{i \in \alpha^{-1}(j)} |x_i|_v^r \le 1$ and $|x_i|_v < 1$, so Lemma~\ref{lem:strict-subadd}(iii) yields $\bigl|\sum_{i \in \alpha^{-1}(j)} x_i\bigr|_v < 1$ and hence $\pi_r((\alpha_* x)_j) = 0$.
+Multiplicativity $\pi_r(xy) = \pi_r(x)\pi_r(y)$ holds because $|xy|_v = |x|_v|y|_v = 1$ on $B_1^{K_v}$ if and only if $|x|_v = |y|_v = 1$. Clearly $\pi_r \circ \iota_r = \id$.
+
+For the universal property in~(ii), let $\phi \colon B_{1,r}^{K_v,\disc} \to \fs[G]$ be any morphism in $\Alg(\Epa)$ (unital, so $\phi(1) = 1$).
+For any $x \in B_1^{K_v}$ with $|x|_v < 1$, choose an integer $k \ge 1$ such that $|x|_v^k \le 2^{1 - 1/r}$.
+Then $|x^k/2|_v^r + |x^k/2|_v^r = 2^{1-r}|x|_v^{kr} \le 1$, so $(x^k/2, x^k/2) \in B_{1,r}^{K_v}\langle 2 \rangle$.
+Its image $(\phi(x^k/2), \phi(x^k/2))$ lies in $\fs[G]\langle 2 \rangle$, which admits at most one nonzero coordinate, forcing $\phi(x^k/2) = 0$.
+Applying the fold map $\nabla \colon 2_+ \to 1_+$ and multiplicativity gives
+\[
+  \phi(x)^k \;=\; \phi(x^k) \;=\; \phi\bigl(\nabla_*(x^k/2, x^k/2)\bigr) \;=\; \nabla_*(0, 0) \;=\; 0.
+\]
+Because $G$ is a group, $G_+$ has no nonzero nilpotent elements, so $\phi(x) = 0$.
+For $u \in S(K_v)$, $u u^{-1} = 1$ forces $\phi(u)\phi(u^{-1}) = 1$, hence $\phi(u) \in G$ and $\psi := \phi|_{S(K_v)} \colon S(K_v)^\disc \to G$ is a group homomorphism such that $\fs[\psi] \circ \pi_r$ agrees with $\phi$ at level~$1$; by tautness of $\fs[G]$, agreement at level~$1$ forces $\phi = \fs[\psi] \circ \pi_r$ at all levels $n \ge 1$. Uniqueness of $\psi$ is immediate from $\phi \circ \iota_r = \fs[\psi]$.
+
+For~(iii), let $r = 1$ and let $\phi \colon B_{1,1}^{K_v,\disc} \to \fs[G]$ be any $\Gamma$-set morphism.
+For every $x \in B_1^{K_v}$, we have $|x/2|_v + |x/2|_v = |x|_v \le 1$, so $(x/2, x/2) \in B_{1,1}^{K_v}\langle 2 \rangle$.
+Since $(\phi(x/2), \phi(x/2)) \in \fs[G]\langle 2 \rangle$ has at most one nonzero coordinate, $\phi(x/2) = 0$, and applying $\nabla_*$ gives $\phi(x) = \nabla_*(0,0) = 0$ at level~$1$, hence $\phi \equiv 0$ at all levels by tautness of $\fs[G]$. Because $1 \neq 0$ in $G_+$, no unital homomorphism exists.
+
+For~(iv), a morphism $\phi \colon B_{1,r}^{K_v} \to \fs[G]$ in $\Alg(\Cond(\Epa))$ restricts at level~$1$ to a morphism of condensed sets $B_1^{K_v} \to G_+$.
+Since $B_1^{K_v}$ is compact Hausdorff, choosing a profinite surjection $S \twoheadrightarrow B_1^{K_v}$ exhibits $B_1^{K_v} \cong \operatorname{coeq}(S \times_{B_1^{K_v}} S \rightrightarrows S)$ in $\Cond(\mathrm{Set})$ \cite[Proposition~1.7]{ClausenScholze2019}, whence $\Hom_{\Cond(\mathrm{Set})}(B_1^{K_v}, Y) = \Cont(B_1^{K_v}, Y)$ for every topological space $Y$.
+Applying this to $Y = G_+$ yields a continuous map $f \colon B_1^{K_v} \to G_+$ with $f(0) = 0$ and $f(1) = 1 \in G$.
+Since $G_+ = G \sqcup \{0\}$ has $\{0\}$ and $G$ disjoint and open, $f^{-1}(\{0\})$ and $f^{-1}(G)$ partition the connected space $B_1^{K_v}$ into two nonempty disjoint open subsets, a contradiction.
+\end{proof}
+
+\begin{remark}[Sharpness of the discrete-versus-condensed split]\label{rem:disc-cond-split}
+Theorem~\ref{thm:residue-retract} clarifies why both categories $\Epa$ and $\Cond(\Epa)$ are essential: the condensed topology preserves the Euclidean connectedness of $B_1^{K_v}$ (forbidding continuous residue retracts), while the underlying discrete $\Gamma$-ring $B_{1,r}^{K_v,\disc}$ for $0 < r < 1$ possesses a canonical algebraic residue field $\fs[S(K_v)^\disc]$ that plays the archimedean role of $\F_q$ and powers the spherical $\THH$ splitting of Section~\ref{sec:ktheory-thh}.
+Notice also that $\pi_r$ is compatible across the liquid transition inclusions: for $0 < r_1 \le r_2 < 1$, $\pi_{r_2}|_{B_{1,r_1}^{K_v,\disc}} = \pi_{r_1}$.
+\end{remark}
+
+\section{Non-Euclidean \texorpdfstring{$B_{1,r}^{K_v}$}{B\_\{1,r\}}-Modules, the \texorpdfstring{$p \ge r$}{p >= r} Phase Wall, and Monomial Rigidity}
+
+\subsection{\texorpdfstring{$r$}{r}-quasinormed modules and automatic linearity}
+Recall that an \emph{$r$-quasinorm} ($0 < r \le 1$) on a $K_v$-vector space $V$ is a function $\|\cdot\| \colon V \to \R_{\ge 0}$ satisfying $\|v\| = 0 \iff v = 0$, $\|\lambda v\| = |\lambda|_v \|v\|$ for all $\lambda \in K_v$, and the $r$-triangle inequality $\|v + w\|^r \le \|v\|^r + \|w\|^r$ for all $v, w \in V$.
+Every ordinary norm ($r = 1$) is an $r$-quasinorm for all $0 < r \le 1$, since $(a+b)^r \le a^r + b^r$.
+An $r$-quasinorm induces a translation-invariant metric $d_V(x,y) := \|x - y\|^r$ on $V$, making $V$ and its closed unit ball $B_V := \{v \in V : \|v\| \le 1\}$ metrizable (hence compactly generated) topological spaces.
+
+\begin{definition}[$r$-quasinormed $B_{1,r}^{K_v}$-module]\label{def:qn-module}
+Let $(V, \|\cdot\|)$ be an $r$-quasinormed $K_v$-vector space endowed with the metric topology $d_V(x,y) = \|x - y\|^r$. Its associated condensed $B_{1,r}^{K_v}$-module $M_r(B_V) \in \Mod_{B_{1,r}^{K_v}}(\Cond(\Epa))$ is defined on $m_+ \in \Gamma^{\mathrm{op}}$ by the metrizable subspace
+\[
+  M_r(B_V)\langle m \rangle \;:=\; \Bigl\{(v_1,\dots,v_m) \in V^m : \sum_{j=1}^m \|v_j\|^r \le 1\Bigr\} \;\subset\; V^m,
+\]
+with continuous functorial sums $(\alpha_* v)_k := \sum_{j \in \alpha^{-1}(k)} v_j$ and continuous scalar action mapping pairs $((x_i), (v_j)) \in B_{1,r}^{K_v}\langle \ell \rangle \times M_r(B_V)\langle m \rangle$ to $(x_i v_j)_{i,j} \in M_r(B_V)\langle \ell m \rangle$.
+We write $\Mod_{B_{1,r}^{K_v}}^{\qn} \subset \Mod_{B_{1,r}^{K_v}}(\Cond(\Epa))$ for the full subcategory spanned by $M_r(B_V)$ as $(V,\|\cdot\|)$ ranges over $r$-quasinormed $K_v$-vector spaces.
+\end{definition}
+
+Well-definedness of $\alpha_*$ follows from $\|v + w\|^r \le \|v\|^r + \|w\|^r$, and well-definedness of the scalar action follows from $\sum_{i,j} \|x_i v_j\|^r = (\sum_i |x_i|_v^r)(\sum_j \|v_j\|^r) \le 1$; continuity of both operations follows directly from $d_V(u+v, u'+v') \le d_V(u,u') + d_V(v,v')$ and $d_V(au, a'u') \le |a|_v^r d_V(u,u') + |a - a'|_v^r \|u'\|^r$.
+Because every $M_r(B_V)\langle m \rangle$ is metrizable (hence compactly generated), condensation is fully faithful on $\Mod_{B_{1,r}^{K_v}}^{\qn}$ \cite[Proposition~1.7]{ClausenScholze2019}.
+For finite-dimensional $V$, each $M_r(B_V)\langle m \rangle$ is compact Hausdorff.
+Remarkably, $\Gamma$-module morphisms between $r$-quasinormed modules require no linearity or continuity hypothesis: both are forced algebraically.
+
+\begin{lemma}[Automatic $K_v$-linearity and contractivity]\label{lem:auto-linear}
+Let $0 < r \le 1$ and let $(V,\|\cdot\|_V)$, $(W,\|\cdot\|_W)$ be $r$-quasinormed $K_v$-vector spaces.
+Every morphism $S \colon M_r(B_V)^{\disc} \to M_r(B_W)^{\disc}$ in $\Mod_{B_{1,r}^{K_v,\disc}}(\Epa)$ extends uniquely to a $K_v$-linear contraction $\widetilde{S} \colon V \to W$ (i.e., $\|\widetilde{S}(v)\|_W \le \|v\|_V$ for all $v \in V$), and hence is automatically continuous and a morphism in $\Mod_{B_{1,r}^{K_v}}(\Cond(\Epa))$.
+Conversely, every $K_v$-linear contraction $V \to W$ restricts to a morphism $M_r(B_V) \to M_r(B_W)$ in $\Mod_{B_{1,r}^{K_v}}^{\qn}$.
+In particular,
+\[
+  \Aut_{B_{1,r}^{K_v}}\bigl(M_r(B_V)\bigr) \;=\; \Aut_{B_{1,r}^{K_v,\disc}}\bigl(M_r(B_V)^{\disc}\bigr) \;=\; \Isom_{K_v}\bigl(V, \|\cdot\|_V\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S \colon M_r(B_V)^{\disc} \to M_r(B_W)^{\disc}$ be a $B_{1,r}^{K_v,\disc}$-module morphism, and denote its level-$1$ component also by $S \colon B_V \to B_W$.
+By level-$1$ scalar equivariance, $S(a v) = a S(v)$ for all $a \in B_1^{K_v}$ and $v \in B_V$.
+Define $\widetilde{S} \colon V \to W$ by $\widetilde{S}(0) := 0$ and $\widetilde{S}(v) := \|v\|_V \, S(v / \|v\|_V)$ for $v \neq 0$.
+If $v \in B_V \setminus \{0\}$, then $\|v\|_V \in (0,1] \subset B_1^{K_v}$, so $\widetilde{S}(v) = \|v\|_V S(v/\|v\|_V) = S(\|v\|_V \cdot v/\|v\|_V) = S(v)$; hence $\widetilde{S}$ extends $S$.
+For any $\lambda \in K_v^\times$ and $v \in V \setminus \{0\}$, write $\lambda = |\lambda|_v u$ with $u \in S(K_v) \subset B_1^{K_v}$; then
+\[
+  \widetilde{S}(\lambda v) \;=\; |\lambda|_v \|v\|_V \, S\Bigl(u \frac{v}{\|v\|_V}\Bigr) \;=\; |\lambda|_v u \|v\|_V \, S\Bigl(\frac{v}{\|v\|_V}\Bigr) \;=\; \lambda \widetilde{S}(v).
+\]
+For additivity, take any $v_1, v_2 \in V$ not both zero and set $c := (\|v_1\|_V^r + \|v_2\|_V^r)^{-1/r} > 0$.
+Then $\|c v_1\|_V^r + \|c v_2\|_V^r = 1$, so $(c v_1, c v_2) \in M_r(B_V)\langle 2 \rangle$, and its fold $c(v_1 + v_2)$ lies in $B_V$.
+Applying $\nabla_* \colon M_r(B_V)\langle 2 \rangle \to M_r(B_V)\langle 1 \rangle$ gives
+\[
+  c\widetilde{S}(v_1 + v_2) \;=\; S\bigl(c v_1 + c v_2\bigr) \;=\; S(c v_1) + S(c v_2) \;=\; c\widetilde{S}(v_1) + c\widetilde{S}(v_2),
+\]
+so $\widetilde{S}(v_1 + v_2) = \widetilde{S}(v_1) + \widetilde{S}(v_2)$.
+For $v \neq 0$, $S(v/\|v\|_V) \in B_W$ gives $\|\widetilde{S}(v)\|_W = \|v\|_V \|S(v/\|v\|_V)\|_W \le \|v\|_V$.
+Thus $\widetilde{S}$ is $1$-Lipschitz for the metrics $d_V, d_W$, hence continuous on every $M_r(B_V)\langle m \rangle$ and a morphism in $\Cond(\Epa)$ (by full faithfulness on compactly generated spaces).
+The converse is immediate: if $\|\widetilde{S}(v)\|_W \le \|v\|_V$ and $\sum \|v_j\|_V^r \le 1$, then $\sum \|\widetilde{S}(v_j)\|_W^r \le 1$.
+Finally, a $K_v$-linear bijection $T$ has both $T$ and $T^{-1}$ contractive if and only if $T \in \Isom_{K_v}(V,\|\cdot\|_V)$.
+\end{proof}
+
+\subsection{The exact \texorpdfstring{$p \ge r$}{p >= r} phase transition and the free rank-\texorpdfstring{$n$}{n} module}
+For $n \ge 1$ and $p \in (0,\infty]$, equip $K_v^n$ with the $\ell^p$-quasinorm $\|x\|_p := (\sum_{k=1}^n |x_k|_v^p)^{1/p}$ for $p < \infty$ and $\|x\|_\infty := \max_{1 \le k \le n} |x_k|_v$.
+Set $B_{\ell^p}^n := \{x \in K_v^n : \|x\|_p \le 1\}$, and consider the tentative family of compact spaces
+\[
+  M_r(B_{\ell^p}^n)\langle m \rangle \;:=\; \Bigl\{(v^{(1)},\dots,v^{(m)}) \in (K_v^n)^m : \sum_{j=1}^m \|v^{(j)}\|_p^r \le 1\Bigr\}
+\]
+with coordinatewise fiber sums $(\alpha_* v)_k = \sum_{j \in \alpha^{-1}(k)} v^{(j)}$.
+
+\begin{theorem}[Exact $p \ge r$ phase transition and free universal property]\label{thm:lp-phase}
+Let $K_v \in \{\R,\C\}$, $0 < r \le 1$, and $n \ge 2$.
+\begin{enumerate}
+  \item For $p \in (0,\infty]$, the formula $M_r(B_{\ell^p}^n)$ defines a $B_{1,r}^{K_v}$-module in $\Cond(\Epa)$ (equivalently, is closed under the fold map $\nabla_* \colon M_r(B_{\ell^p}^n)\langle 2 \rangle \to M_r(B_{\ell^p}^n)\langle 1 \rangle$) if and only if $p \ge r$.
+  \item In the category $\Mod_{B_{1,r}^{K_v}}^{\qn}$ of $r$-quasinormed $B_{1,r}^{K_v}$-modules, the critical $\ell^r$-ball module $M_r(B_{\ell^r}^n)$ is the free module of rank $n$: for every $M_r(B_V) \in \Mod_{B_{1,r}^{K_v}}^{\qn}$, evaluation on the standard basis $e_1,\dots,e_n$ yields a natural bijection
+  \[
+    \Hom_{\Mod_{B_{1,r}^{K_v}}^{\qn}}\bigl(M_r(B_{\ell^r}^n),\, M_r(B_V)\bigr) \;\xrightarrow{\;\sim\;}\; (B_V)^n \;=\; M_r(B_V)\langle 1 \rangle^n.
+  \]
+  \item For every $x \in K_v^n$, the free $\ell^r$-quasinorm and the Euclidean $\ell^2$-norm obey the sharp distortion bounds
+  \[
+    \|x\|_2 \;\le\; \|x\|_r \;\le\; n^{\frac{1}{r} - \frac{1}{2}} \|x\|_2,
+  \]
+  with the upper bound attained on the all-ones vector $(1,\dots,1)$ and the lower bound on each coordinate vector $e_k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), suppose first that $p \ge r$. We verify the $r$-triangle inequality $\|u + v\|_p^r \le \|u\|_p^r + \|v\|_p^r$ for all $u, v \in K_v^n$:
+\begin{itemize}
+  \item If $r \le p \le 1$, coordinatewise $p$-subadditivity yields $\|u + v\|_p^p = \sum_{k=1}^n |u_k + v_k|_v^p \le \sum_{k=1}^n (|u_k|_v^p + |v_k|_v^p) = \|u\|_p^p + \|v\|_p^p$. Raising both sides to the exponent $r/p \in (0,1]$ and applying $(A + B)^{r/p} \le A^{r/p} + B^{r/p}$ yields $\|u + v\|_p^r \le \|u\|_p^r + \|v\|_p^r$.
+  \item If $1 \le p \le \infty$, Minkowski's inequality gives $\|u + v\|_p \le \|u\|_p + \|v\|_p$; raising to $r \in (0,1]$ gives $\|u + v\|_p^r \le (\|u\|_p + \|v\|_p)^r \le \|u\|_p^r + \|v\|_p^r$.
+\end{itemize}
+Thus $\|\cdot\|_p$ is an $r$-quasinorm, and Definition~\ref{def:qn-module} makes $M_r(B_{\ell^p}^n)$ a condensed $B_{1,r}^{K_v}$-module.
+Conversely, suppose $0 < p < r$ and set $t := 2^{-1/r}$, $v_1 := t e_1$, $v_2 := t e_2$ (using $n \ge 2$).
+Then $\|v_1\|_p^r + \|v_2\|_p^r = t^r + t^r = \frac{1}{2} + \frac{1}{2} = 1$, so $(v_1, v_2) \in M_r(B_{\ell^p}^n)\langle 2 \rangle$, whereas
+\[
+  \|v_1 + v_2\|_p^r \;=\; \bigl((t^p + t^p)^{1/p}\bigr)^r \;=\; \bigl(2^{1/p} \cdot 2^{-1/r}\bigr)^r \;=\; 2^{\frac{r}{p} - 1} \;>\; 1,
+\]
+so $\nabla_*(v_1, v_2) = v_1 + v_2 \notin B_{\ell^p}^n$.
+
+For~(ii), given any $(w_1,\dots,w_n) \in (B_V)^n$, define the $K_v$-linear map $\widetilde{T} \colon K_v^n \to V$ by $\widetilde{T}(x_1,\dots,x_n) = \sum_{k=1}^n x_k w_k$.
+Because $\|\cdot\|_V$ is an $r$-quasinorm and $\|w_k\|_V \le 1$, we have
+\[
+  \|\widetilde{T}(x)\|_V^r \;=\; \Bigl\|\sum_{k=1}^n x_k w_k\Bigr\|_V^r \;\le\; \sum_{k=1}^n |x_k|_v^r \|w_k\|_V^r \;\le\; \sum_{k=1}^n |x_k|_v^r \;=\; \|x\|_r^r,
+\]
+so $\widetilde{T}$ is a $K_v$-linear contraction and restricts by Lemma~\ref{lem:auto-linear} to a morphism $T \colon M_r(B_{\ell^r}^n) \to M_r(B_V)$ with $T(e_k) = w_k$.
+Conversely, by Lemma~\ref{lem:auto-linear} every morphism $S \colon M_r(B_{\ell^r}^n) \to M_r(B_V)$ extends uniquely to a $K_v$-linear map, hence is uniquely determined by $(S(e_1),\dots,S(e_n)) \in (B_V)^n$.
+
+For~(iii), since $r/2 \in (0, 1/2] \subset (0,1)$, applying $(r/2)$-subadditivity to $\sum_{k=1}^n |x_k|_v^2$ yields
+\[
+  \Bigl(\sum_{k=1}^n |x_k|_v^2\Bigr)^{r/2} \;\le\; \sum_{k=1}^n \bigl(|x_k|_v^2\bigr)^{r/2} \;=\; \sum_{k=1}^n |x_k|_v^r,
+\]
+and raising to $1/r$ gives $\|x\|_2 \le \|x\|_r$.
+For the upper bound, H\"older's inequality with conjugate exponents $2/r > 1$ and $2/(2-r)$ gives
+\[
+  \sum_{k=1}^n |x_k|_v^r \cdot 1 \;\le\; \Bigl(\sum_{k=1}^n |x_k|_v^2\Bigr)^{r/2} \Bigl(\sum_{k=1}^n 1\Bigr)^{1 - r/2} \;=\; n^{1 - r/2} \|x\|_2^r,
+\]
+and raising to $1/r$ gives $\|x\|_r \le n^{1/r - 1/2}\|x\|_2$.
+On $x = (1,\dots,1)$, $\|x\|_r = n^{1/r}$ and $\|x\|_2 = n^{1/2}$, attaining $n^{1/r - 1/2}$ identically.
+\end{proof}
+
+\begin{remark}[Distinction from the unconstrained $\Gamma$-module coproduct]\label{rem:wedge-vs-lr}
+Inside the full category $\Mod_{B_{1,r}^{K_v}}(\Cond(\Epa))$, the categorical coproduct of $n$ copies of $B_{1,r}^{K_v}$ is the wedge $\bigvee_{k=1}^n B_{1,r}^{K_v}$, which carries no cross-coordinate additions (for instance $(2^{-1/r} e_1, 2^{-1/r} e_2)$ is not summable in the wedge).
+Note also that $\Mod_{B_{1,r}^{K_v}}^{\qn}$ is \emph{not} closed under categorical products in $\Mod_{B_{1,r}^{K_v}}(\Cond(\Epa))$: in $M_r(B_1^{K_v}) \times M_r(B_1^{K_v})$ the tuple $((1,0),(0,1))$ is summable at level~$2$, whereas $\|(1,0)\|_\infty^r + \|(0,1)\|_\infty^r = 2 > 1$.
+Within the full subcategory $\Mod_{B_{1,r}^{K_v}}^{\qn}$ itself, however, finite coproducts exist and Theorem~\ref{thm:lp-phase}(ii) identifies the $n$-fold coproduct of $B_{1,r}^{K_v}$ with $M_r(B_{\ell^r}^n)$, where $\|\cdot\|_r$ emerges forcedly as the \emph{largest} $r$-quasinorm with $\|e_k\| \le 1$ (equivalently, the smallest $r$-convex unit ball containing $e_1,\dots,e_n$).
+\end{remark}
+
+\subsection{Monomial rigidity of \texorpdfstring{$\GL_n(B_{1,r}^{K_v})$}{GL\_n(B\_\{1,r\})} and the singular Euclidean line \texorpdfstring{$p = 2$}{p = 2}}
+In ordinary Arakelov geometry, a Hermitian vector bundle carries the unitary structure group $U_n(K_v)$ ($O(n)$ for $K_v = \R$, $U(n)$ for $K_v = \C$).
+For any finite-dimensional $r$-quasinormed $B_{1,r}^{K_v}$-module $M_r(B_V)$, let $\Aut^{\mathrm{cond}}_{B_{1,r}^{K_v}}(M_r(B_V))$ denote its internal condensed automorphism group (whose $S$-points for profinite $S$ are continuous $S$-families of $B_{1,r}^{K_v}$-module automorphisms), and define the general linear group of the free rank-$n$ $r$-quasinormed module by
+\[
+  \GL_n(B_{1,r}^{K_v}) \;:=\; \Aut^{\mathrm{cond}}_{B_{1,r}^{K_v}}\bigl(M_r(B_{\ell^r}^n)\bigr).
+\]
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.86\textwidth]{fig2_lp_phase_balls.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.25, 1.04) {Admissibility phase diagram};
+    \node[font=\footnotesize\bfseries] at (0.76, 1.04) {Nested balls $B_{\ell^r}^n \subset B_{\ell^1}^n \subset B_{\ell^2}^n$};
+    \node[anchor=east] at (0.025, 0.94) {$p$};
+    \node[anchor=north] at (0.47, 0.03) {$r$};
+    \node[fill=white, inner sep=1pt] at (0.37, 0.25) {Forbidden ($p < r$)};
+    \node[fill=white, inner sep=1pt] at (0.14, 0.86) {$S(K_v) \wr S_n$};
+    \node[anchor=south, fill=white, inner sep=1pt] at (0.255, 0.94) {$p = 2$};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.29, 0.85) {$U_n(K_v)$};
+    \node[rotate=44, fill=white, inner sep=1pt] at (0.33, 0.57) {Free line $p = r$};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.88, 0.82) {$U_n(K_v)$};
+    \node[anchor=north, fill=white, inner sep=1pt] at (0.83, 0.05) {$S(K_v) \wr S_n$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the $(r,p)$ phase diagram for $B_{1,r}^{K_v}$-modules ($0 < r \le 1$, $n \ge 2$). Below the diagonal wall $p = r$ (stippled), $\ell^p$-balls fail to be $B_{1,r}^{K_v}$-modules; on and above $p = r$ (hatched), the automorphism group is the monomial wreath product $S(K_v) \wr S_n$ everywhere except along the singular Euclidean line $p = 2$, where it jumps to $U_n(K_v)$. Right: the concentric inclusion $B_{\ell^r}^n \subset B_{\ell^1}^n \subset B_{\ell^2}^n$ with sharp distortion $n^{1/r - 1/2}$.}
+\label{fig:lp-phase-balls}
+\end{figure}
+
+\begin{theorem}[Monomial rigidity and the unique $p = 2$ jump]\label{thm:gln-rigidity}
+Let $K_v \in \{\R,\C\}$, $0 < r \le 1$, and $n \ge 1$.
+\begin{enumerate}
+  \item For every $0 < r \le 1$, the condensed automorphism group $\GL_n(B_{1,r}^{K_v})$ is represented by the compact monomial wreath product
+  \[
+    \GL_n(B_{1,r}^{K_v}) \;=\; S(K_v) \wr S_n \;=\; S(K_v)^n \rtimes S_n
+  \]
+  equipped with the subspace matrix topology (and $\Aut_{B_{1,r}^{K_v,\disc}}(M_r(B_{\ell^r}^n)^\disc) = S(K_v)^\disc \wr S_n$ discretely).
+  \item Across all admissible exponents $p \in [r,\infty]$ (for $n \ge 2$),
+  \[
+    \Aut^{\mathrm{cond}}_{B_{1,r}^{K_v}}\bigl(M_r(B_{\ell^p}^n)\bigr) \;=\;
+    \begin{cases}
+      S(K_v) \wr S_n & \text{if } p \in [r, \infty] \setminus \{2\},\\
+      U_n(K_v) & \text{if } p = 2.
+    \end{cases}
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any profinite set $S$, a continuous $S$-family of $B_{1,r}^{K_v}$-module automorphisms of $M_r(B_{\ell^p}^n)$ evaluates on the standard basis $e_1,\dots,e_n$ to a continuous map $S \to \GL_n(K_v)$ whose pointwise values lie in $\Isom_{K_v}(K_v^n,\|\cdot\|_p)$ by Lemma~\ref{lem:auto-linear}; conversely, any continuous map $S \to \Isom_{K_v}(K_v^n,\|\cdot\|_p)$ (with the matrix topology) induces a continuous $S$-family of automorphisms of $M_r(B_{\ell^p}^n)$.
+Thus $\Aut^{\mathrm{cond}}_{B_{1,r}^{K_v}}(M_r(B_{\ell^p}^n))$ is represented by the compact topological group $\Isom_{K_v}(K_v^n, \|\cdot\|_p)$ for every $p \in [r,\infty]$.
+Clearly $S(K_v) \wr S_n \subseteq \Isom_{K_v}(K_v^n, \|\cdot\|_p)$ for all $p$, and at $p = 2$ the linear isometries of the Euclidean inner product form $U_n(K_v)$.
+
+We give a direct, elementary proof of the reverse inclusion for all $p \in (0, 1]$ (which in particular covers $p = r$ for every $0 < r \le 1$ in part~(i), including $n = 1$ where $\|T(e_1)\|_p = 1$ directly forces $T(e_1) \in S(K_v)$).
+Let $T \in \Isom_{K_v}(K_v^n, \|\cdot\|_p)$ and set $u^{(j)} := T(e_j) \in K_v^n$ for $j = 1,\dots,n$.
+Then $\|u^{(j)}\|_p^p = \|e_j\|_p^p = 1$, and for all $i \neq j$,
+\[
+  \|u^{(i)} + u^{(j)}\|_p^p \;=\; \|e_i + e_j\|_p^p \;=\; 2,
+  \qquad
+  \|u^{(i)} - u^{(j)}\|_p^p \;=\; \|e_i - e_j\|_p^p \;=\; 2.
+\]
+We claim that the supports $\supp(u^{(j)}) := \{k \in \{1,\dots,n\} : u^{(j)}_k \neq 0\}$ are pairwise disjoint:
+\begin{itemize}
+  \item \emph{Case\ $0 < p < 1$.} For every coordinate $k$, $|u^{(i)}_k + u^{(j)}_k|_v^p \le |u^{(i)}_k|_v^p + |u^{(j)}_k|_v^p$. Summing over $k = 1,\dots,n$ yields $2 = \sum_k |u^{(i)}_k + u^{(j)}_k|_v^p \le \sum_k (|u^{(i)}_k|_v^p + |u^{(j)}_k|_v^p) = 1 + 1 = 2$, forcing coordinatewise equality $|u^{(i)}_k + u^{(j)}_k|_v^p = |u^{(i)}_k|_v^p + |u^{(j)}_k|_v^p$ for every $k$. By Lemma~\ref{lem:strict-subadd}(ii), $u^{(i)}_k = 0$ or $u^{(j)}_k = 0$ for every $k$.
+  \item \emph{Case\ $p = 1$.} For every coordinate $k$, $|u^{(i)}_k + u^{(j)}_k|_v + |u^{(i)}_k - u^{(j)}_k|_v \le 2(|u^{(i)}_k|_v + |u^{(j)}_k|_v)$. Summing over $k$ yields $2 + 2 = 2(1 + 1)$, forcing $|u^{(i)}_k + u^{(j)}_k|_v = |u^{(i)}_k - u^{(j)}_k|_v = |u^{(i)}_k|_v + |u^{(j)}_k|_v$ for every $k$. Squaring and substituting the parallelogram law $|a+b|_v^2 + |a-b|_v^2 = 2(|a|_v^2 + |b|_v^2)$ on $K_v \in \{\R,\C\}$ yields
+  \[
+    2\bigl(|u^{(i)}_k|_v + |u^{(j)}_k|_v\bigr)^2 \;=\; 2\bigl(|u^{(i)}_k|_v^2 + |u^{(j)}_k|_v^2\bigr)
+    \;\Longrightarrow\; 4|u^{(i)}_k|_v |u^{(j)}_k|_v \;=\; 0,
+  \]
+  so again $u^{(i)}_k = 0$ or $u^{(j)}_k = 0$ for every $k$.
+\end{itemize}
+Because $\|u^{(j)}\|_p = 1$, each $\supp(u^{(j)})$ is nonempty. Having $n$ nonempty pairwise-disjoint subsets of $\{1,\dots,n\}$ forces $\supp(u^{(j)}) = \{\sigma(j)\}$ for a unique permutation $\sigma \in S_n$.
+Then $1 = \|u^{(j)}\|_p^p = |u^{(j)}_{\sigma(j)}|_v^p$ implies $u^{(j)}_{\sigma(j)} \in S(K_v)$, so $T \in S(K_v) \wr S_n$.
+
+For the remaining exponents in~(ii): when $p \in (1,\infty) \setminus \{2\}$, Lamperti's characterization of $\ell^p$-isometries \cite[Theorem~3.1]{Lamperti1958} (and Banach \cite{Banach1932}) shows $\Isom_{K_v}(K_v^n, \|\cdot\|_p) = S(K_v) \wr S_n$; when $p = \infty$, the bilinear Banach-space duality $(K_v^n, \|\cdot\|_\infty)^* \cong (K_v^n, \|\cdot\|_1)$ transports every $\ell^\infty$-isometry via its transpose to an $\ell^1$-isometry, hence again into $S(K_v) \wr S_n$.
+\end{proof}
+
+\begin{remark}[Geometric meaning of the $p = 2$ singularity]\label{rem:p2-singularity}
+The Euclidean Hermitian metrics of Arakelov geometry are \emph{not} free modules over $B_{1,r}^{K_v}$ for $n \ge 2$: they sit strictly inside the admissible phase $p \ge r$ on the unique symmetry-enhanced line $p = 2$, separated from the free $\ell^r$-ball by the factor $n^{1/r - 1/2}$.
+In $\Gamma$-ring geometry, the passage from $M_r(B_{\ell^r}^n)$ to $M_r(B_{\ell^2}^n)$ is a genuine morphism of $B_{1,r}^{K_v}$-modules (by Theorem~\ref{thm:lp-phase}(iii), the identity map on $K_v^n$ is a contraction $B_{\ell^r}^n \hookrightarrow B_{\ell^2}^n$) that enlarges the automorphism group from the discrete-by-torus wreath product $S(K_v) \wr S_n$ to the full compact Lie group $U_n(K_v)$.
+\end{remark}
+
+\section{Barratt--Priddy--Quillen \texorpdfstring{$K$}{K}-Theory and Spherical \texorpdfstring{$\THH$}{THH} Retracts}\label{sec:ktheory-thh}
+
+\subsection{Free-module algebraic \texorpdfstring{$K$}{K}-theory of \texorpdfstring{$B_{1,r}^{K_v}$}{B\_\{1,r\}}}
+The monomial rigidity of Theorem~\ref{thm:gln-rigidity} computes the free-module algebraic $K$-theory of $B_{1,r}^{K_v}$ completely.
+Let $\Fcal_{\toptag}(B_{1,r}^{K_v})$ (resp.\ $\Fcal_{\disc}(B_{1,r}^{K_v})$) denote the topological (resp.\ discrete) symmetric bimonoidal (bipermutative) groupoid of finite-rank free $r$-quasinormed $B_{1,r}^{K_v}$-modules $M_r(B_{\ell^r}^n)$ ($n \ge 0$) and their $B_{1,r}^{K_v}$-module isomorphisms.
+Its additive symmetric monoidal product is the $r$-quasinormed coproduct
+\[
+  M_r(B_{\ell^r}^m) \oplus_r M_r(B_{\ell^r}^n) \;\cong\; M_r(B_{\ell^r}^{m+n}),
+  \qquad \|(x,y)\|_r^r \;=\; \|x\|_r^r + \|y\|_r^r,
+\]
+and its distributive multiplicative symmetric monoidal product is the projective $r$-quasinormed tensor product
+\[
+  M_r(B_{\ell^r}^m) \otimes_r M_r(B_{\ell^r}^n) \;\cong\; M_r(B_{\ell^r}^{mn}),
+  \qquad \Bigl\|\sum_{i,j} c_{ij}\, e_i \otimes e_j\Bigr\|_r^r \;=\; \sum_{i=1}^m \sum_{j=1}^n |c_{ij}|_v^r,
+\]
+acting on automorphisms by the Kronecker tensor product $(S(K_v) \wr S_m) \times (S(K_v) \wr S_n) \to S(K_v) \wr S_{mn}$ (which preserves $\ell^r$-isometries identically since $\|u \otimes w\|_r = \|u\|_r \|w\|_r$).
+Using Segal's infinite loop space machine \cite{Segal1974} (equivalently Quillen's $S^{-1}S$ group completion \cite{Grayson1976}) together with the multiplicative $K$-theory functor of Elmendorf--Mandell \cite{ElmendorfMandell2006}, define the free-module $K$-theory $E_\infty$-ring spectrum $K^{\free}_{\toptag}(B_{1,r}^{K_v})$ (resp.\ $K^{\free}_{\disc}(B_{1,r}^{K_v})$) as the $K$-theory spectrum of $\Fcal_{\toptag}(B_{1,r}^{K_v})$ (resp.\ $\Fcal_{\disc}(B_{1,r}^{K_v})$).
+
+\begin{theorem}[Barratt--Priddy--Quillen--Segal $K$-theory of $B_{1,r}^{K_v}$]\label{thm:bpq-ktheory}
+Let $K_v \in \{\R,\C\}$ and $0 < r \le 1$.
+\begin{enumerate}
+  \item As topological (resp.\ discrete) symmetric monoidal groupoids under $\oplus_r$,
+  \[
+    \Fcal_{\toptag}(B_{1,r}^{K_v}) \;\simeq\; \coprod_{n \ge 0} B\bigl(S(K_v) \wr S_n\bigr),
+    \qquad
+    \Fcal_{\disc}(B_{1,r}^{K_v}) \;\simeq\; \coprod_{n \ge 0} B\bigl(S(K_v)^\disc \wr S_n\bigr).
+  \]
+  \item Group completion yields canonical equivalences of connective $E_\infty$-ring spectra
+  \[
+    K^{\free}_{\toptag}(B_{1,r}^{K_v}) \;\simeq\; \Sigma^\infty_+\bigl(B S(K_v)\bigr),
+    \qquad
+    K^{\free}_{\disc}(B_{1,r}^{K_v}) \;\simeq\; \Sigma^\infty_+\bigl(B S(K_v)^\disc\bigr),
+  \]
+  independent of $r \in (0, 1]$.
+  \item In particular:
+  \begin{itemize}
+    \item For $K_v = \R$ (where $S(\R) = \mu_2$ is discrete, so $K^{\free}_{\toptag} = K^{\free}_{\disc}$),
+    \[
+      K^{\free}(B_{1,r}^{\R}) \;\simeq\; \Sigma^\infty_+(\R\mathbb{P}^\infty),
+      \qquad
+      K_0^{\free}(B_{1,r}^{\R}) \;\cong\; \Z,
+      \qquad
+      K_1^{\free}(B_{1,r}^{\R}) \;\cong\; \Z/2\Z \oplus \mu_2,
+    \]
+    where the first summand of $K_1$ is generated by the Hopf element $\eta \in \pi_1(\Sph)$ and the second by $-1 \in \mu_2 = \GL_1(B_{1,r}^{\R})$.
+    \item For $K_v = \C$, $K^{\free}_{\toptag}(B_{1,r}^{\C}) \simeq \Sigma^\infty_+(\C\mathbb{P}^\infty)$ has $K_0 = \Z$, $K_1 \cong \Z/2\Z$, and $K_2 \cong \Z/2\Z \oplus \Z$, whereas $K^{\free}_{\disc}(B_{1,r}^{\C}) \simeq \Sigma^\infty_+(B (S^1)^\disc)$ has $K_0 = \Z$ and $K_1 \cong \Z/2\Z \oplus (S^1)^\disc$.
+  \end{itemize}
+  \item The Euclidean base-change functor $M_r(B_{\ell^r}^n) \mapsto M_r(B_{\ell^2}^n)$, acting on automorphisms via the inclusions $S(K_v) \wr S_n \hookrightarrow U_n(K_v)$ into the bipermutative groupoid $\coprod_{n \ge 0} B U_n(K_v)$ (with orthogonal direct sum and Hilbert tensor product), induces canonical maps of connective $E_\infty$-ring spectra
+  \[
+    \Sigma^\infty_+(\R\mathbb{P}^\infty) \longrightarrow \ko,
+    \qquad
+    \Sigma^\infty_+(\C\mathbb{P}^\infty) \longrightarrow \ku,
+  \]
+  identifying $K_0 = \Z$ and mapping $K_1^{\free}(B_{1,r}^{\R}) \cong \Z/2\Z \oplus \mu_2 \twoheadrightarrow \pi_1(\ko) \cong \Z/2\Z$ via addition (identifying $\mu_2 \cong \Z/2\Z$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is immediate from Theorem~\ref{thm:gln-rigidity}(i): the skeleton of $\Fcal_{\toptag}(B_{1,r}^{K_v})$ has objects $n \in \N$, automorphism groups $S(K_v) \wr S_n$, and additive monoidal product the block inclusion $(S(K_v) \wr S_m) \times (S(K_v) \wr S_n) \hookrightarrow S(K_v) \wr S_{m+n}$.
+
+For~(ii), the classifying space $\coprod_{n \ge 0} B(G \wr S_n) \simeq \coprod_{n \ge 0} E S_n \times_{S_n} (BG)^n$ is the free $E_\infty$-space generated by the space $BG$ (for any well-pointed topological group $G$, here $S(K_v)$ or $S(K_v)^\disc$).
+By the Barratt--Priddy--Quillen--Segal theorem \cite[Section~3]{Segal1974} (see also \cite{Priddy1971} and \cite[Section~5]{May1974}), the group completion of $\coprod_{n \ge 0} E S_n \times_{S_n} X^n$ is $\Omega^\infty \Sigma^\infty_+(X)$, with delooping spectrum $\Sigma^\infty_+(X)$.
+Applying this to $X = B S(K_v)$ (resp.\ $B S(K_v)^\disc$) yields the underlying spectrum equivalence in~(ii).
+By Elmendorf--Mandell \cite[Theorem~1.1]{ElmendorfMandell2006}, the distributive tensor product $\otimes_r$ on $\Fcal_{\toptag}(B_{1,r}^{K_v})$ refines this equivalence to an equivalence of $E_\infty$-ring spectra, where the multiplication on $\Sigma^\infty_+(B S(K_v))$ is induced by the $E_\infty$-space (abelian topological group) multiplication on $B S(K_v)$.
+
+For~(iii), the unique map $B S(K_v) \to *$ has a section (choosing the basepoint), splitting $\Sigma^\infty_+(B S(K_v)) \simeq \Sph \vee \Sigma^\infty(B S(K_v))$ as spectra.
+Since $B S(K_v)$ is connected, the Hurewicz theorem in stable homotopy gives $\pi_0(\Sigma^\infty B S(K_v)) = 0$ and $\pi_1(\Sigma^\infty B S(K_v)) \cong H_1(B S(K_v); \Z) \cong \pi_1(B S(K_v))^{\mathrm{ab}}$.
+For $K_v = \R$, $B\mu_2 \simeq \R\mathbb{P}^\infty$ has $H_1(\R\mathbb{P}^\infty; \Z) \cong \mu_2$, while $\pi_0(\Sph) = \Z$ and $\pi_1(\Sph) = \Z/2\Z \cdot \eta$; this yields $K_0 = \Z$ and $K_1 \cong \Z/2\Z \oplus \mu_2$.
+For $K_v = \C$, $B S^1 \simeq \C\mathbb{P}^\infty$ is simply connected with $H_2(\C\mathbb{P}^\infty; \Z) \cong \Z$, so $\pi_1(\Sigma^\infty \C\mathbb{P}^\infty) = 0$ and $\pi_2(\Sigma^\infty \C\mathbb{P}^\infty) \cong \Z$, giving $K_1 \cong \pi_1(\Sph) \cong \Z/2\Z$ and $K_2 \cong \pi_2(\Sph) \oplus \Z \cong \Z/2\Z \oplus \Z$; discretely, $H_1(B (S^1)^\disc; \Z) \cong (S^1)^\disc$.
+
+For~(iv), the inclusions $S(K_v) \wr S_n \hookrightarrow U_n(K_v)$ intertwine block direct sum with orthogonal direct sum and Kronecker tensor product with the Hilbert tensor product, defining a strict morphism of bipermutative topological groupoids $\Fcal_{\toptag}(B_{1,r}^{K_v}) \to \coprod_{n \ge 0} B U_n(K_v)$.
+Applying multiplicative $K$-theory \cite{ElmendorfMandell2006} yields $E_\infty$-ring maps $\Sigma^\infty_+(B S(K_v)) \to \ko$ (for $K_v = \R$) and $\to \ku$ (for $K_v = \C$).
+For $K_v = \R$, both the transposition $(12) \in S_2 \hookrightarrow O(2)$ (representing $\eta$) and $-1 \in O(1)$ have determinant $-1$, so both generators of $K_1^{\free}(B_{1,r}^{\R}) \cong \Z/2\Z \oplus \mu_2$ map to the unique nonzero element of $\pi_1(\ko) \cong \pi_0(O) \cong \Z/2\Z$.
+\end{proof}
+
+\begin{remark}[Comparison with $K(\Sph) = \mathbb{A}(*)$, {$\fs[\mu_2]$}, and Durov--Anevski $K$-theory]\label{rem:bpq-vs-sphere}
+For $K_v = \R$, Theorem~\ref{thm:bpq-ktheory} shows that $K^{\free}(B_{1,r}^{\R})$ agrees with $K^{\free}(\fs[\mu_2]) \simeq \Sigma^\infty_+(\R\mathbb{P}^\infty)$ for all $0 < r \le 1$, including the boundary $r = 1$ where the residue retract $\pi_r$ disappears (compare Anevski's study of algebraic $K$-theory for the generalized schemes arising in Durov's compactification of $\Spec\,\Z$ \cite{Anevski2012,Durov2007}).
+Thus free-module $K$-theory cannot distinguish $r < 1$ from $r = 1$; to detect the sharp liquid phase transition at $r = 1$ (and to probe the interior $\fm_{v,r}$), we turn to topological Hochschild homology over $\Sph$.
+\end{remark}
+
+\subsection{The spherical \texorpdfstring{$\THH$}{THH} and cyclotomic retract for \texorpdfstring{$0 < r < 1$}{0 < r < 1}}
+To stabilize commutative $\Gamma$-rings without imposing any cofibrancy hypothesis on the non-special $\Gamma$-ring $B_{1,r}^{K_v,\disc}$, we use prolongation into symmetric spectra \cite{Lydakis1999,Schwede1999}.
+Evaluating a $\Gamma$-set $X \in \Gamma\text{-}\mathrm{Set}_*$ on the simplicial spheres $S^n = (S^1)^{\wedge n}$ yields a symmetric spectrum $P(X) = (X(S^n))_{n \ge 0} \in \Sp^\Sigma$.
+By Lydakis \cite{Lydakis1999} and Schwede \cite{Schwede1999}, $P \colon (\Gamma\text{-}\mathrm{Set}_*, \wedge_{\mathrm{Day}}) \to (\Sp^\Sigma, \wedge)$ is \emph{lax} symmetric monoidal, hence restricts along the full inclusion $\CAlg(\Epa) \hookrightarrow \CAlg(\Gamma\text{-}\mathrm{Set}_*, \wedge_{\mathrm{Day}})$ (Section~2.1) to a point-set functor
+\[
+  P \colon \CAlg(\Epa) \longrightarrow \Comm(\Sp^\Sigma)
+\]
+into strictly commutative symmetric ring spectra, with no cofibrancy requirement.
+For any discrete commutative monoid $G$, $P(\fs[G])_n = G_+ \wedge S^n$ is the flat suspension spectrum model of the spherical monoid ring $\Sph[G] := \Sigma^\infty_+(G)$.
+Moreover, every prolonged $\Gamma$-space $P(X)$ is semistable \cite[Section~4]{Schwede2008}, and localizing $\Comm(\Sp^\Sigma)$ at stable equivalences gives an equivalence $\Comm(\Sp^\Sigma)[W^{-1}] \simeq \CAlg(\Sp)$ with the $\infty$-category of $E_\infty$-ring spectra \cite{Shipley2004}.
+Writing $\Sigma^\infty := \gamma \circ P \colon \CAlg(\Epa) \to \CAlg(\Sp)$ for the composite with the localization functor $\gamma$, we obtain a well-defined functor sending $\fs[G]$ to $\Sph[G]$ and preserving all strict retracts in $\CAlg(\Epa)$.
+
+By Nikolaus--Scholze \cite[Section~IV.2 and Corollary~IV.2.3]{NikolausScholze2018}, topological Hochschild homology lifts to a functor $\THH \colon \CAlg(\Sp) \to \CAlg(\CycSp)$ into cyclotomic spectra, and for any discrete group $G$ there is a canonical equivalence in $\CycSp$ \cite{BokstedtHsiangMadsen1993,NikolausScholze2018} (and in $\CAlg(\CycSp)$ when $G$ is abelian)
+\[
+  \THH\bigl(\Sph[G]\bigr) \;\simeq\; \Sigma^\infty_+\bigl(L(BG)\bigr),
+\]
+where $L(BG) = \operatorname{Map}(S^1, BG)$ carries loop rotation and the $p$-th power Frobenius \cite[Section~IV.3]{NikolausScholze2018}.
+When $G$ is abelian, evaluation at $1 \in S^1$ together with multiplication on $BG$ splits the underlying space $L(BG) \simeq G \times BG$, so the underlying spectrum splits as $\Sigma^\infty_+(G \times BG)$ (while the $S^1$-action on the component $\{g\} \times BG$ retains the nontrivial monodromy $g$).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.86\textwidth]{fig3_thh_bpq_ktheory.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.24, 1.03) {Cyclotomic $\THH$ retract ($0 < r < 1$)};
+    \node[font=\footnotesize\bfseries] at (0.76, 1.03) {BPQ $K$-theory into $\ko$ / $\ku$};
+    \node[anchor=north, fill=white, inner sep=1pt] at (0.09, 0.31) {$\THH(\Sph[S(K_v)^\disc])$};
+    \node[anchor=south, fill=white, inner sep=1pt] at (0.18, 0.72) {$\THH(\Sigma^\infty \iota_r)$};
+    \node[anchor=north, fill=white, inner sep=1pt] at (0.20, 0.23) {$\THH(\Sigma^\infty \pi_r)$};
+    \node[anchor=north, fill=white, inner sep=1pt] at (0.37, 0.19) {$\THH(\Sigma^\infty B_{1,r}^{K_v,\disc})$};
+    \node[anchor=north, fill=white, inner sep=1pt] at (0.61, 0.04) {$\Sigma^\infty_+(B S(K_v))$};
+    \node[anchor=north, fill=white, inner sep=1pt] at (0.86, 0.04) {$\ko$ / $\ku$};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.97, 0.60) {$\beta$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: for $0 < r < 1$, prolongation of the archimedean residue retract splits $\THH(\Sph[S(K_v)^\disc]) \simeq \Sigma^\infty_+(L(B S(K_v)^\disc))$ as a cyclotomic direct summand of $\THH(\Sigma^\infty B_{1,r}^{K_v,\disc})$. Right: Barratt--Priddy--Quillen--Segal group completion of free $B_{1,r}^{K_v}$-modules produces $\Sigma^\infty_+(B S(K_v))$, mapping into $\ko$ and $\ku$ (with Bott periodicity $\beta$) via $S(K_v) \wr S_n \hookrightarrow U_n(K_v)$.}
+\label{fig:thh-bpq}
+\end{figure}
+
+\begin{theorem}[Cyclotomic $\THH$ retract over $\Sph$ for $0 < r < 1$]\label{thm:thh-retract}
+Let $K_v \in \{\R,\C\}$ and $0 < r < 1$.
+\begin{enumerate}
+  \item Applying $\Sigma^\infty = \gamma \circ P \colon \CAlg(\Epa) \to \CAlg(\Sp)$ to the residue retract of Theorem~\ref{thm:residue-retract}(ii) yields a retract of $E_\infty$-ring spectra
+  \[
+    \Sph\bigl[S(K_v)^\disc\bigr] \;\xrightarrow{\;\Sigma^\infty \iota_r\;}\; \Sigma^\infty B_{1,r}^{K_v,\disc} \;\xrightarrow{\;\Sigma^\infty \pi_r\;}\; \Sph\bigl[S(K_v)^\disc\bigr],
+    \qquad (\Sigma^\infty \pi_r) \circ (\Sigma^\infty \iota_r) \;\simeq\; \id.
+  \]
+  \item Consequently, $\THH(\Sph[S(K_v)^\disc]) \simeq \Sigma^\infty_+(L(B S(K_v)^\disc))$ splits off $\THH(\Sigma^\infty B_{1,r}^{K_v,\disc})$ as a retract in $\CAlg(\CycSp)$ (hence as a direct summand in $\Sp^{BS^1}$ with underlying spectrum $\Sigma^\infty_+(S(K_v)^\disc \times B S(K_v)^\disc)$).
+  The same retract splitting holds after applying $\TC^-$, $\TP$, and $\TC$.
+  \item For $K_v = \R$, the summand $\THH(\Sph[\mu_2]) \simeq \Sigma^\infty_+(L(\R\mathbb{P}^\infty))$ splits off $\THH(\Sigma^\infty B_{1,r}^{\R,\disc})$ in every degree, yielding direct summands
+  \[
+    \Z[\mu_2] \;\hookrightarrow\; \pi_0\THH\bigl(\Sigma^\infty B_{1,r}^{\R,\disc}\bigr),
+    \qquad
+    (\Z/2\Z)^4 \;\hookrightarrow\; \pi_1\THH\bigl(\Sigma^\infty B_{1,r}^{\R,\disc}\bigr),
+  \]
+  and integral homology summands $(\Z/2\Z)^2 \hookrightarrow H_{2k-1}\bigl(\THH(\Sigma^\infty B_{1,r}^{\R,\disc}); \Z\bigr)$ for every integer $k \ge 1$.
+  All of these odd-degree torsion summands vanish identically after base change $(-) \otimes_{\Sph} H\C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) follows directly from functoriality of $\Sigma^\infty = \gamma \circ P \colon \CAlg(\Epa) \to \CAlg(\Sp)$ applied to the strict retract $\pi_r \circ \iota_r = \id$ in Theorem~\ref{thm:residue-retract}(ii), together with $\Sigma^\infty \fs[G] \simeq \Sph[G]$.
+Part~(ii) follows because $\THH \colon \CAlg(\Sp) \to \CAlg(\CycSp)$ and the invariants $\TC^-, \TP, \TC \colon \CycSp \to \Sp$ are functors, hence preserve retracts; in the stable $\infty$-category $\Sp^{BS^1}$ (or $\Sp$), every retract $Y \to X \to Y$ splits as a direct summand $X \simeq Y \oplus \operatorname{fib}(X \to Y)$.
+
+For~(iii), take $K_v = \R$ so $S(\R)^\disc = \mu_2$ and $B\mu_2 \simeq \R\mathbb{P}^\infty$.
+Underlying the cyclotomic equivalence, $L(\R\mathbb{P}^\infty) \simeq \mu_2 \times \R\mathbb{P}^\infty = \R\mathbb{P}^\infty \sqcup \R\mathbb{P}^\infty$, so
+\[
+  \THH\bigl(\Sph[\mu_2]\bigr) \;\simeq\; \Sigma^\infty_+(\R\mathbb{P}^\infty) \oplus \Sigma^\infty_+(\R\mathbb{P}^\infty)
+\]
+as spectra.
+By the calculation in the proof of Theorem~\ref{thm:bpq-ktheory}(iii), $\pi_0(\Sigma^\infty_+ \R\mathbb{P}^\infty) \cong \Z$ and $\pi_1(\Sigma^\infty_+ \R\mathbb{P}^\infty) \cong \Z/2\Z \oplus \mu_2$, yielding $\Z[\mu_2]$ in $\pi_0$ and $(\Z/2\Z)^4$ in $\pi_1$.
+For integral homology, $H_*(\Sigma^\infty_+(\mu_2 \times \R\mathbb{P}^\infty); \Z)$ is isomorphic to $H_*(\R\mathbb{P}^\infty; \Z)^{\oplus 2}$, which equals $(\Z/2\Z)^2$ in every odd degree $2k - 1 \ge 1$.
+Because $H_*(\THH(\Sph[\mu_2]); \Z)$ splits as a direct summand of $H_*(\THH(\Sigma^\infty B_{1,r}^{\R,\disc}); \Z)$, each $(\Z/2\Z)^2$ embeds as a direct summand.
+Finally, smashing with $H\C$ over $\Sph$ computes $H_*(-; \C) = H_*(-; \Z) \otimes_\Z \C$, which annihilates every $2$-torsion group $(\Z/2\Z)^2$.
+\end{proof}
+
+\begin{remark}[Contrast with $r = 1$ and with $\C$-linearized $\HP_*$]\label{rem:thh-contrast}
+At $r = 1$, Theorem~\ref{thm:residue-retract}(iii) obstructs any $\Gamma$-ring retract $B_{1,1}^{K_v,\disc} \to \fs[S(K_v)^\disc]$, so the algebraic splitting of Theorem~\ref{thm:thh-retract} is a strictly liquid phenomenon ($0 < r < 1$).
+Moreover, Theorem~\ref{thm:thh-retract}(iii) demonstrates concretely what is lost when one passes from $\Gamma$-rings and $\Sph$-algebras to $\C$-linear Hochschild or periodic cyclic homology: over $\C$, $\mu_2 \times \R\mathbb{P}^\infty$ becomes rationally indistinguishable from the two-point space $\mu_2$, erasing the entire tower of odd-degree $\Z/2\Z$ classes in $\THH(\Sigma^\infty B_{1,r}^{\R,\disc})$.
+\end{remark}
+
+\subsection{Idempotent cleavage of \texorpdfstring{$\Sigma^\infty B_{1,r}^{K_v,\disc}$}{Sigma\^{}infty B\_\{1,r\}} and collapse at \texorpdfstring{$r = 1$}{r = 1}}
+The contrast between the liquid regime $0 < r < 1$ and the convex Durov--Connes--Consani ball $r = 1$ \cite{Durov2007,ConnesConsani2016} becomes even sharper when we determine the ring $\pi_0(\Sigma^\infty B_{1,r}^{K_v,\disc})$ and stabilize the open ball ideal directly: at $r = 1$, the filtered colimit $h K_v = \varinjlim_m B_{1,1}(2^m)$ stabilizes to an equivalence $\Sigma^\infty B_{1,1}^{K_v,\disc} \xrightarrow{\sim} H K_v$, whereas $0 < r < 1$ preserves the spherical boundary via a central idempotent.
+For $0 < r < 1$, define the open-ball $\Gamma$-ideal $\fm_{v,r}^\disc \subset B_{1,r}^{K_v,\disc}$ on $n_+ \in \Gamma^{\mathrm{op}}$ by
+\[
+  \fm_{v,r}^\disc\langle n \rangle \;:=\; \Bigl\{(x_1,\dots,x_n) \in K_v^n : \sum_{i=1}^n |x_i|_v^r \le 1 \text{ and } |x_i|_v < 1 \text{ for all } i\Bigr\}.
+\]
+By Lemma~\ref{lem:strict-subadd}(iii), $\fm_{v,r}^\disc$ is closed under all Segal structure maps $\alpha_*$ (and under multiplication by $B_{1,r}^{K_v,\disc}$), hence is a sub-$\Gamma$-set and $B_{1,r}^{K_v,\disc}$-ideal inside $\Gamma\text{-}\mathrm{Set}_*$.
+Let $h K_v \in \CAlg(\Epa)$ denote the Eilenberg--MacLane $\Gamma$-ring $(h K_v)\langle n \rangle := K_v^n$, whose stabilization $\Sigma^\infty(h K_v)$ is the Eilenberg--MacLane $E_\infty$-ring spectrum $H K_v \in \CAlg(\Sp)$.
+For $0 < r < 1$, write
+\[
+  R \;:=\; \Sigma^\infty B_{1,r}^{K_v,\disc} \in \CAlg(\Sp),
+  \qquad
+  I \;:=\; \Sigma^\infty \fm_{v,r}^\disc \in \Sp.
+\]
+Each element $x \in B_1^{K_v}$ determines a morphism $\Gamma^1 \to B_{1,r}^{K_v,\disc}$ ($1 \mapsto x$) and hence a homotopy class $[x] \in \pi_0(R)$; we view $\pi_r(x) \in S(K_v)^\disc_+$ inside $\Z[S(K_v)^\disc]$ by sending the basepoint $0 \mapsto 0$.
+Set $e := 2[\tfrac12] \in \pi_0(R)$ and $R_{\mathrm{bdry}} := R[(1-e)^{-1}] \in \CAlg(\Sp)$.
+For any $E_\infty$-ring spectrum $E \in \CAlg(\Sp)$, we write $K(E) := K(\mathrm{Perf}(E))$ for the connective algebraic $K$-theory spectrum of perfect $E$-modules \cite{BlumbergGepnerTabuada2013,Waldhausen1985} (distinct from the free-module $\Gamma$-ring $K$-theory $K^{\free}$ of Section~4.1, and satisfying $K(H K_v) \simeq K(K_v)$).
+
+\begin{theorem}[$r = 1$ collapse to $H K_v$ and $0 < r < 1$ idempotent cleavage]\label{thm:idempotent-cleavage}
+Let $K_v \in \{\R,\C\}$.
+\begin{enumerate}
+  \item At the convex boundary $r = 1$, the canonical inclusion $B_{1,1}^{K_v,\disc} \hookrightarrow h K_v$ in $\CAlg(\Epa)$ induces an equivalence of $E_\infty$-ring spectra
+  \[
+    \Sigma^\infty B_{1,1}^{K_v,\disc} \;\xrightarrow{\;\sim\;}\; H K_v.
+  \]
+  \item For every $0 < r < 1$, there is an exact levelwise wedge decomposition $B_{1,r}^{K_v,\disc} = \fs[S(K_v)^\disc] \vee \fm_{v,r}^\disc$ in $\Gamma\text{-}\mathrm{Set}_*$, yielding a spectrum splitting
+  \[
+    R \;\simeq\; \Sph\bigl[S(K_v)^\disc\bigr] \;\oplus\; I
+  \]
+  in $\Sp$, together with a commutative ring isomorphism
+  \[
+    \Phi \colon \pi_0(R) \;\xrightarrow{\;\sim\;}\; \Z\bigl[S(K_v)^\disc\bigr] \times K_v,
+    \qquad [x] \longmapsto \bigl(\pi_r(x),\, x\bigr).
+  \]
+  \item For every $0 < r < 1$, the class $e = 2[\tfrac12] \in \pi_0(R)$ satisfies $\Phi(e) = (0, 1)$, hence is a central idempotent cleaving $R$ in $\CAlg(\Sp)$ as
+  \[
+    \Sigma^\infty B_{1,r}^{K_v,\disc} \;\xrightarrow{\;\sim\;}\; R_{\mathrm{bdry}} \times H K_v,
+  \]
+  where $R_{\mathrm{bdry}}$ splits off $\Sph[S(K_v)^\disc]$ as an $E_\infty$-ring retract with $\pi_0(R_{\mathrm{bdry}}) \cong \Z[S(K_v)^\disc]$, while $R[e^{-1}] \xrightarrow{\sim} H K_v$ canonically.
+  Consequently, in $\CAlg(\CycSp)$ and in connective algebraic $K$-theory,
+  \[
+    \THH\bigl(\Sigma^\infty B_{1,r}^{K_v,\disc}\bigr) \;\simeq\; \THH(R_{\mathrm{bdry}}) \times \THH(H K_v),
+    \qquad
+    K\bigl(\Sigma^\infty B_{1,r}^{K_v,\disc}\bigr) \;\simeq\; K(R_{\mathrm{bdry}}) \times K(K_v).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), set $X := B_{1,1}^{K_v,\disc}$ and for each $m \ge 0$ let $B_{1,1}(2^m)\langle k \rangle := \{(x_1,\dots,x_k) \in K_v^k : \sum_{i=1}^k |x_i|_v \le 2^m\}$.
+Then $h K_v = \varinjlim_{m \ge 0} B_{1,1}(2^m)$ as a filtered union of $\Gamma$-sets, and scaling by $2^{-m}$ identifies each inclusion $B_{1,1}(2^m) \hookrightarrow B_{1,1}(2^{m+1})$ with the halving endomorphism $\mu_{1/2} \colon X \to X$, $x \mapsto x/2$.
+Because $\sum_{i=1}^k |x_i/2|_v + \sum_{i=1}^k |x_i/2|_v = \sum_{i=1}^k |x_i|_v \le 1$, the map $\Delta_{1/2}(x_1,\dots,x_k) := (x_1/2,\dots,x_k/2, x_1/2,\dots,x_k/2)$ defines a $\Gamma$-set morphism $\Delta_{1/2} \colon X \to X(2_+ \wedge -)$ satisfying $\delta_1 \circ \Delta_{1/2} = \delta_2 \circ \Delta_{1/2} = \mu_{1/2}$ and $\nabla \circ \Delta_{1/2} = \id_X$.
+For any $\Gamma$-set $Y$, choosing a projective cofibrant replacement $Q Y \xrightarrow{\sim} Y$ (whose simplicial degrees are wedges of representables $\Gamma^k$, for which $(S^n \vee S^n)^k / ((S^n)^k \vee (S^n)^k)$ is a wedge of smash products of at least two copies of $S^n$, hence $(2n-1)$-connected) shows that the canonical maps $P(Y) \vee P(Y) \to P(Y(2_+ \wedge -)) \xrightarrow{(\delta_1,\delta_2)} P(Y) \times P(Y)$ are stable equivalences of symmetric spectra under which $\nabla_*$ represents addition in $\Sp$ \cite{BousfieldFriedlander1978,Lydakis1999,Schwede1999}.
+Applying $\Sigma^\infty$ to $\Delta_{1/2}$ therefore gives $2 \cdot \Sigma^\infty(\mu_{1/2}) = \id_{\Sigma^\infty X}$ in $[\Sigma^\infty X, \Sigma^\infty X]$, so $\Sigma^\infty(\mu_{1/2})$ is a weak equivalence of spectra with inverse $2 \cdot \id$.
+Since prolongation and geometric realization commute with filtered colimits (and every $P(Y)$ is semistable \cite[Section~4]{Schwede2008}), passing to $\varinjlim_m$ gives $\Sigma^\infty X \xrightarrow{\sim} \varinjlim_m \Sigma^\infty B_{1,1}(2^m) \simeq \Sigma^\infty(h K_v) \simeq H K_v$; since $X \hookrightarrow h K_v$ is a morphism in $\CAlg(\Epa)$, this is an equivalence in $\CAlg(\Sp)$.
+
+For~(ii), let $0 < r < 1$. If $(x_1,\dots,x_n) \in B_{1,r}^{K_v,\disc}\langle n \rangle$ fails to lie in $\fm_{v,r}^\disc\langle n \rangle$, then some $|x_{i_0}|_v = 1$, whence $\sum_{i \neq i_0} |x_i|_v^r \le 1 - 1 = 0$ forces $x_i = 0$ for all $i \neq i_0$; thus $(x_1,\dots,x_n) \in \fs[S(K_v)^\disc]\langle n \rangle$, while $\fs[S(K_v)^\disc]\langle n \rangle \cap \fm_{v,r}^\disc\langle n \rangle = \{0\}$.
+Hence $B_{1,r}^{K_v,\disc} = \fs[S(K_v)^\disc] \vee \fm_{v,r}^\disc$ as $\Gamma$-sets.
+Because prolongation preserves levelwise wedges ($(Y_1 \vee Y_2)(S^n) = Y_1(S^n) \vee Y_2(S^n)$), we obtain $R \simeq \Sph[S(K_v)^\disc] \oplus I$ in $\Sp$.
+
+To compute $\pi_0(I)$, let $Y$ be any $\Gamma$-set with $Y\langle 0 \rangle = \{0\}$.
+Since prolongation preserves weak equivalences of pointed simplicial sets \cite{BousfieldFriedlander1978,Lydakis1999}, we have $|Y(S^n)| \simeq |Y(\Delta^n/\partial\Delta^n)|$ for all $n \ge 1$.
+For $n \ge 2$, the simplicial $n$-sphere $\Delta^n/\partial\Delta^n$ has simplices $0_+$ in degrees $q < n$, $1_+$ in degree $n$, and $(n+1)_+$ in degree $n+1$; thus $|Y(\Delta^n/\partial\Delta^n)|$ is $(n-1)$-connected and its normalized chain complex has $N_n = \Z[Y\langle 1 \rangle \setminus \{0\}]$ with boundary $\partial_{n+1}(x_0,\dots,x_n) = \sum_{j=0}^{n-1}(-1)^j([x_j] + [x_{j+1}] - [x_j+x_{j+1}])$ imposing precisely the $2$-term relations $[x+y] = [x] + [y]$ for $(x,y) \in Y\langle 2 \rangle$.
+By the Hurewicz theorem, $\pi_n(|Y(S^n)|) \cong H_n(|Y(\Delta^n/\partial\Delta^n)|;\Z) \cong H_1(|Y(S^1)|;\Z)$ for all $n \ge 2$; by naturality from $\Gamma^1 \to Y$ ($1 \mapsto x$), the stabilization maps send $[x] \mapsto [x]$ and are isomorphisms for $n \ge 2$, whence semistability \cite[Section~4]{Schwede2008} gives $\pi_0(\Sigma^\infty Y) \cong H_1(|Y(S^1)|;\Z)$, presented by generators $[x]$ ($x \in Y\langle 1 \rangle$) subject to $[0] = 0$ and $[x+y] = [x]+[y]$ for $(x,y) \in Y\langle 2 \rangle$.
+
+For $Y = \fm_{v,r}^\disc$, the homomorphism $\Phi_0 \colon \pi_0(I) \to (K_v,+)$, $[x] \mapsto x$, is well-defined and surjective.
+To prove injectivity, set $\delta := 2^{-1/r} \in (0,1)$, so $|y|_v, |z|_v \le \delta$ implies $|y|_v^r + |z|_v^r \le 1$ and hence $[y+z] = [y] + [z]$.
+Define $\Psi \colon K_v \to \pi_0(I)$ by choosing $M \ge 1$ with $|x/M|_v \le \delta/2$ and setting $\Psi(x) := M[x/M]$; well-definedness and additivity follow directly from additivity of $[\cdot]$ on $B_\delta^{K_v}$ (for $|z|_v \le \delta$, $|z/2|_v^r + |z/2|_v^r = 2^{1-r}|z|_v^r \le 2^{-r} < 1$ gives $\Psi(z) = 2[z/2] = [z]$).
+Moreover, for any $x \in B_1^{K_v,\circ}$ with $R_0 := |x|_v < 1$, choosing $\varepsilon \in (0, \tfrac12)$ with $\varepsilon^r \le 1 - R_0^r$ yields $(\varepsilon R_0)^r + ((1-\varepsilon)R_0)^r \le \varepsilon^r + R_0^r \le 1$, so $[x] = [\varepsilon x] + [(1-\varepsilon)x]$ in $\pi_0(I)$ with both norms strictly smaller than $R_0$; iterating finitely many times (since the same $\varepsilon$ works for all smaller radii) expresses $[x] = \sum_j [z_j]$ with $|z_j|_v \le \delta$ and $\sum_j z_j = x$, whence $\Psi(\Phi_0([x])) = \sum_j \Psi(z_j) = \sum_j [z_j] = [x]$.
+Thus $\Phi_0 \colon \pi_0(I) \xrightarrow{\sim} (K_v,+)$ is an isomorphism.
+Now the homomorphism $\Phi \colon \pi_0(R) \to \Z[S(K_v)^\disc] \times K_v$, $[x] \mapsto (\pi_r(x), x)$, respects all relations $[x+y] = [x]+[y]$ (by Theorem~\ref{thm:residue-retract}(ii) in the first slot) and multiplication $[x][y] = [xy]$, maps the summand $\pi_0(I)$ isomorphically onto $\{0\} \times K_v$, and induces the identity on the quotient $\Z[S(K_v)^\disc]$; hence $\Phi$ is a ring isomorphism.
+
+For~(iii), $e = 2[\tfrac12] \in \pi_0(R)$ satisfies $\Phi(e) = (0, 1)$, so $e$ and $1 - e$ are orthogonal central idempotents in $\pi_0(R)$.
+Forming the $E_\infty$-ring localizations $R[(1-e)^{-1}]$ and $R[e^{-1}]$ in $\CAlg(\Sp)$ \cite[Section~7.2.3, Proposition~7.2.3.27 and Section~7.5]{LurieHA}, the canonical map $R \to R[(1-e)^{-1}] \times R[e^{-1}]$ in $\CAlg(\Sp)$ induces the module isomorphism $\pi_*(R) \xrightarrow{\sim} \pi_*(R)[(1-e)^{-1}] \times \pi_*(R)[e^{-1}]$ on every homotopy group, hence is an equivalence in $\CAlg(\Sp)$.
+Since $\pi_0(\Sigma^\infty \pi_r)(e) = 0$ (so $\pi_0(\Sigma^\infty \pi_r)(1-e) = 1$ is invertible), $\Sigma^\infty \pi_r$ factors through $R_{\mathrm{bdry}} = R[(1-e)^{-1}]$, making $\Sph[S(K_v)^\disc]$ an $E_\infty$-ring retract of $R_{\mathrm{bdry}}$ with $\pi_0(R_{\mathrm{bdry}}) = \pi_0(R)[(1-e)^{-1}] \cong \Z[S(K_v)^\disc]$.
+
+To identify $R[e^{-1}]$, let $f := \Sigma^\infty(\mu_{1/2}) \colon I \to I$.
+Because multiplication by $[\tfrac12] \in \pi_0(R)$ on $R$ factors at the $\Gamma$-set level through $\fm_{v,r}^\disc \hookrightarrow B_{1,r}^{K_v,\disc}$ and restricts on $\fm_{v,r}^\disc$ to $\mu_{1/2}$, multiplication by $e = 2[\tfrac12]$ factors through $I$ and acts on $I$ as $2f$.
+Thus $R[e^{-1}] \simeq \operatorname{hocolim}(I \xrightarrow{2f} I \xrightarrow{2f} \dots)$.
+On every homotopy group $\pi_k$, since $2$ and $f_*$ commute, inverting $2f_*$ on the abelian group $\pi_k(I)$ coincides with inverting both $f_*$ and $2$: $\pi_k(I)[(2f_*)^{-1}] \cong (\pi_k(I)[f_*^{-1}])[\tfrac12]$.
+For each $m \ge 0$, define the scaled open-ball $\Gamma$-set
+\[
+  \fm_{v,r}(2^m)\langle k \rangle \;:=\; \Bigl\{(x_1,\dots,x_k) \in K_v^k : \sum_{i=1}^k |x_i|_v^r \le 2^{mr} \text{ and } |x_i|_v < 2^m \text{ for all } i\Bigr\}.
+\]
+Scaling by $2^{-m}$ identifies the sequential system $I \xrightarrow{f} I \xrightarrow{f} \dots$ with the filtered union $\varinjlim_m \Sigma^\infty \fm_{v,r}(2^m) \simeq \Sigma^\infty(h K_v) \simeq H K_v$, so $\pi_k(I)[f_*^{-1}] \cong \pi_k(H K_v)$ (equal to $K_v$ for $k = 0$ and $0$ for $k \neq 0$).
+Since $2$ is already invertible on $K_v$, the canonical $E_\infty$-ring map $R[e^{-1}] \to H K_v$ (induced by $B_{1,r}^{K_v,\disc} \hookrightarrow h K_v$, which sends $e \mapsto 1$) is an equivalence on all $\pi_k$, hence an equivalence in $\CAlg(\Sp)$.
+Finally, the orthogonal idempotent splitting $R \simeq R_{\mathrm{bdry}} \times H K_v$ yields $\mathrm{Perf}(R) \simeq \mathrm{Perf}(R_{\mathrm{bdry}}) \times \mathrm{Perf}(H K_v)$; by additivity of $K$ and $\THH$ \cite{BlumbergGepnerTabuada2013,NikolausScholze2018} (with $\CAlg(\CycSp) \to \Sp$ conservative and creating finite products) and $K(H K_v) \simeq K(K_v)$, we obtain the displayed splittings in $\CAlg(\CycSp)$ and connective algebraic $K$-theory.
+\end{proof}
+
+\begin{remark}[Structure of the boundary complement {$I[(1-e)^{-1}]$}]\label{rem:boundary-complement}
+Because $\pi_k(I)[f_*^{-1}] \cong \pi_k(H K_v) = 0$ for every $k \ge 1$, every element of $\pi_k(I)$ ($k \ge 1$) is annihilated by a power of $f_*$, hence by a power of $e = 2f_*$.
+Thus $1 - e = 1 - 2f_*$ acts automatically as an automorphism on $\pi_k(I)$ for all $k \ge 1$ (with local inverse $\sum_{j \ge 0} (2f_*)^j$), while $1 - e$ annihilates $\pi_0(I) = K_v$.
+Consequently, $\pi_0(I[(1-e)^{-1}]) = 0$ and $\pi_k(I[(1-e)^{-1}]) \cong \pi_k(I)$ for all $k \ge 1$: the complement $I[(1-e)^{-1}]$ in $R_{\mathrm{bdry}} \simeq \Sph[S(K_v)^\disc] \oplus I[(1-e)^{-1}]$ is $0$-connected (i.e., $1$-connective) and vanishes if and only if $\Sigma^\infty \fm_{v,r}^\disc \xrightarrow{\sim} H K_v$.
+\end{remark}
+
+We now resolve the structure of $I[(1-e)^{-1}]$ completely: it does \emph{not} vanish on the closed ball $B_{1,r}^{K_v,\disc}$, and is governed by the higher-arity $\ell^r$-sphere boundary where $\sum_{i=1}^k |x_i|_v^r = 1$ ($k \ge 2$).
+For $0 < r < 1$, define the \emph{strictly open} ideal $\fm_{v,r}^{< 1} \subset \fm_{v,r}^\disc$ by
+\[
+  \fm_{v,r}^{< 1}\langle k \rangle \;:=\; \Bigl\{(x_1,\dots,x_k) \in K_v^k : \sum_{i=1}^k |x_i|_v^r < 1\Bigr\},
+\]
+and the \emph{strictly open-interior liquid $\Gamma$-ring}
+\[
+  \mathring{B}_{1,r}^{K_v,\disc} \;:=\; \fs\bigl[S(K_v)^\disc\bigr] \vee \fm_{v,r}^{< 1} \;\subset\; B_{1,r}^{K_v,\disc},
+\]
+with levelwise quotient $\Gamma$-set $Q_{v,r} := B_{1,r}^{K_v,\disc} / \mathring{B}_{1,r}^{K_v,\disc} = \fm_{v,r}^\disc / \fm_{v,r}^{< 1}$ in $\Gamma\text{-}\mathrm{Set}_*$.
+For each $k \ge 2$, let
+\[
+  S_r^{(k)} \;:=\; \Bigl\{(x_1,\dots,x_k) \in (K_v^\times)^k : \sum_{i=1}^k |x_i|_v^r = 1\Bigr\}
+\]
+be the strictly supported $k$-fold $\ell^r$-unit sphere (with coordinate-permutation action of the symmetric group $\Sigma_k$), let $S_r^{(k),\free} \subset S_r^{(k)}$ be the subset of tuples with pairwise distinct entries (where $\Sigma_k$ acts freely), and define the pointed $\Gamma$-set $F_k \colon \Gamma^{\mathrm{op}} \to \mathrm{Set}_*$ on $T_+ \in \Gamma^{\mathrm{op}}$ by
+\[
+  F_k(T_+) \;:=\; \operatorname{Inj}\bigl(\{1,\dots,k\},\, T\bigr)_+ \;=\; \bigl(T_+^{\wedge k}\bigr) \big/ \Delta^{\mathrm{fat}}_k(T_+),
+\]
+where $\Delta^{\mathrm{fat}}_k(T_+) \subset T_+^{\wedge k}$ is the fat diagonal of $k$-tuples with at least two equal entries (and maps $\alpha \colon T_+ \to U_+$ act by postcomposition on injections, sending non-injective composites to the basepoint).
+For each $\Sigma_k$-orbit $\mathcal{O} \in S_r^{(k)} / \Sigma_k$, let $Q_{\mathcal{O}} \subset Q_{v,r}$ be the sub-$\Gamma$-set whose non-basepoint elements in $Q_{\mathcal{O}}(T_+)$ are maps $f \colon T \to K_v$ whose multiset of nonzero values represents $\mathcal{O}$.
+
+\begin{theorem}[Exact cleavage of $\mathring{B}_{1,r}^{K_v,\disc}$ and sphere-boundary obstruction of $B_{1,r}^{K_v,\disc}$]\label{thm:boundary-obstruction}
+Let $K_v \in \{\R,\C\}$ and $0 < r < 1$.
+\begin{enumerate}
+  \item The wedge $\mathring{B}_{1,r}^{K_v,\disc} = \fs[S(K_v)^\disc] \vee \fm_{v,r}^{< 1}$ is a commutative sub-$\Gamma$-ring of $B_{1,r}^{K_v,\disc}$ in $\CAlg(\Epa)$.
+  The inclusion $\fm_{v,r}^{< 1} \hookrightarrow h K_v$ induces an equivalence $\Sigma^\infty(\fm_{v,r}^{< 1}) \xrightarrow{\sim} H K_v$ in $\Sp$, and the central idempotent $e = 2[\tfrac12]$ yields a canonical equivalence in $\CAlg(\Sp)$,
+  \[
+    \Sigma^\infty \mathring{B}_{1,r}^{K_v,\disc} \;\xrightarrow{\;\sim\;}\; \Sph\bigl[S(K_v)^\disc\bigr] \times H K_v,
+  \]
+  and consequently, in $\CAlg(\CycSp)$ and in connective algebraic $K$-theory,
+  \[
+    \THH\bigl(\Sigma^\infty \mathring{B}_{1,r}^{K_v,\disc}\bigr) \;\simeq\; \Sigma^\infty_+\bigl(L(B S(K_v)^\disc)\bigr) \times \THH(H K_v),
+    \qquad
+    K\bigl(\Sigma^\infty \mathring{B}_{1,r}^{K_v,\disc}\bigr) \;\simeq\; K\bigl(\Sph[S(K_v)^\disc]\bigr) \times K(K_v).
+  \]
+  \item The higher-arity boundary quotient $Q_{v,r} = \fm_{v,r}^\disc / \fm_{v,r}^{< 1}$ decomposes levelwise as an exact wedge in $\Gamma\text{-}\mathrm{Set}_*$,
+  \[
+    Q_{v,r} \;=\; \bigvee_{k \ge 2} \bigvee_{\mathcal{O} \in S_r^{(k)} / \Sigma_k} Q_{\mathcal{O}},
+  \]
+  with $Q_{\mathcal{O}} \cong F_k$ for every free orbit $\mathcal{O} \in S_r^{(k),\free} / \Sigma_k$.
+  Moreover, $\fm_{v,r}^{< 1} \subset \fm_{v,r}^\disc$ is a $B_{1,r}^{K_v,\disc}$-ideal and the cofiber sequence $\Sigma^\infty(\fm_{v,r}^{< 1}) \to I \to \Sigma^\infty(Q_{v,r})$ splits canonically in $\Mod_R(\Sp)$, identifying the boundary complement of Theorem~\ref{thm:idempotent-cleavage}(iii) as
+  \[
+    I\bigl[(1-e)^{-1}\bigr] \;\xrightarrow{\;\sim\;}\; \Sigma^\infty(Q_{v,r}) \quad \text{in } \Mod_{R_{\mathrm{bdry}}}(\Sp),
+    \qquad
+    R_{\mathrm{bdry}} \;\simeq\; \Sph\bigl[S(K_v)^\disc\bigr] \;\oplus\; \Sigma^\infty(Q_{v,r}) \quad \text{in } \Sp.
+  \]
+  \item For $k = 2$, there is an equivalence $\Sigma^\infty(F_2) \simeq \Sigma \Sph$ in $\Sp$.
+  Consequently, $I[(1-e)^{-1}] \not\simeq 0$ and $R_{\mathrm{bdry}} \not\simeq \Sph[S(K_v)^\disc]$: the spectrum $\Sigma^\infty(Q_{v,r})$ contains $\bigoplus_{\mathcal{O} \in S_r^{(2),\free}/\Sigma_2} \Sigma \Sph$ as a direct summand, and $\pi_1(I[(1-e)^{-1}]) \cong \pi_1(\Sigma^\infty \fm_{v,r}^\disc)$ contains the uncountable free abelian group $\bigoplus_{\mathcal{O} \in S_r^{(2),\free}/\Sigma_2} \Z$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $\fm_{v,r}^{< 1}$ is closed under all Segal structure maps $\alpha_*$ by the $r$-triangle inequality, and closed under Day-convolution multiplication because $\sum_{i=1}^m |x_i|_v^r < 1$ and $\sum_{j=1}^n |y_j|_v^r < 1$ imply
+\[
+  \sum_{i=1}^m \sum_{j=1}^n |x_i y_j|_v^r \;=\; \Bigl(\sum_{i=1}^m |x_i|_v^r\Bigr)\Bigl(\sum_{j=1}^n |y_j|_v^r\Bigr) \;<\; 1,
+\]
+while multiplying by $\zeta \in S(K_v)$ preserves the $r$-sum.
+Hence $\mathring{B}_{1,r}^{K_v,\disc} = \fs[S(K_v)^\disc] \vee \fm_{v,r}^{< 1}$ is a sub-$\Gamma$-ring of $B_{1,r}^{K_v,\disc}$ in $\CAlg(\Epa)$.
+For each $\rho \in (0, 1)$, let
+\[
+  \fm_{v,r}(\le \rho)\langle k \rangle \;:=\; \Bigl\{(x_1,\dots,x_k) \in K_v^k : \sum_{i=1}^k |x_i|_v^r \le \rho^r\Bigr\};
+\]
+then $\fm_{v,r}^{< 1} = \varinjlim_{\rho \nearrow 1} \fm_{v,r}(\le \rho)$ as a filtered union of $\Gamma$-sets.
+Scaling by $\rho^{-1}$ gives an isomorphism $\sigma_\rho \colon \fm_{v,r}(\le \rho) \xrightarrow{\sim} B_{1,r}^{K_v,\disc}$, under which the inclusion $\iota_{\rho,\rho'} \colon \fm_{v,r}(\le \rho) \hookrightarrow \fm_{v,r}(\le \rho')$ ($0 < \rho < \rho' < 1$) corresponds to scalar multiplication $\mu_\theta \colon B_{1,r}^{K_v,\disc} \to B_{1,r}^{K_v,\disc}$ by $\theta := \rho / \rho' \in (0, 1)$.
+Because $\mu_\theta$ is a $B_{1,r}^{K_v,\disc}$-module endomorphism sending $1 \mapsto \theta$ and prolongation $P$ is lax symmetric monoidal, $\Sigma^\infty(\mu_\theta) \in \End_{\Mod_R(\Sp)}(R)$ is the $R$-module endomorphism given by multiplication by $[\theta] \in \pi_0(R)$, which satisfies $\Phi([\theta]) = (\pi_r(\theta), \theta) = (0, \theta)$ by Theorem~\ref{thm:idempotent-cleavage}(ii).
+Because $\Phi$ is a ring isomorphism, $(1 - e)[\theta] = 0$ in $\pi_0(R)$; after localizing at $1 - e$, $\Sigma^\infty(\mu_\theta)$ is multiplication by the image of $[\theta]$ in $\pi_0(R_{\mathrm{bdry}}) = \pi_0(R)[(1-e)^{-1}]$, which is $0$, hence nullhomotopic on $R_{\mathrm{bdry}}$, while on $R[e^{-1}] \simeq H K_v$ it acts as multiplication by the unit $\theta \in K_v^\times$.
+Since prolongation commutes with filtered colimits and every prolonged $\Gamma$-set is semistable \cite[Section~4]{Schwede2008}, passing to $\varinjlim_{\rho \nearrow 1}$ kills all homotopy groups $\pi_k(R_{\mathrm{bdry}})$ ($k \ge 0$) at every transition step; meanwhile, under the unscaled inclusions $\fm_{v,r}(\le \rho) \hookrightarrow h K_v$, the transition maps on the $K_v$-summand of $\pi_0$ are $\id_{K_v}$ (since $\rho' \cdot (\rho/\rho') = \rho$), while connectivity of prolonged $\Gamma$-sets gives $\pi_k = 0$ for $k < 0$.
+Thus the inclusion $\fm_{v,r}^{< 1} \hookrightarrow h K_v$ induces an equivalence $\Sigma^\infty(\fm_{v,r}^{< 1}) \xrightarrow{\sim} H K_v$ in $\Sp$.
+
+Set $R^\circ := \Sigma^\infty \mathring{B}_{1,r}^{K_v,\disc} \in \CAlg(\Sp)$ and let $\iota^\circ \colon \mathring{B}_{1,r}^{K_v,\disc} \hookrightarrow B_{1,r}^{K_v,\disc}$ be the inclusion.
+Since $\Sigma^\infty \iota^\circ$ induces the identity on $\pi_0(\Sph[S(K_v)^\disc])$ and an isomorphism $\pi_0(\Sigma^\infty \fm_{v,r}^{< 1}) \xrightarrow{\sim} \pi_0(I) \cong K_v$ (commuting with the inclusions into $h K_v$), the induced ring map $\pi_0(\Sigma^\infty \iota^\circ) \colon \pi_0(R^\circ) \xrightarrow{\sim} \pi_0(R)$ is an isomorphism onto $\Z[S(K_v)^\disc] \times K_v$; hence $e = 2[\tfrac12]$ is a central idempotent in $\pi_0(R^\circ)$, giving $R^\circ \xrightarrow{\sim} R^\circ[(1-e)^{-1}] \times R^\circ[e^{-1}]$ in $\CAlg(\Sp)$.
+Because $\fm_{v,r}^{< 1}$ is a $\mathring{B}_{1,r}^{K_v,\disc}$-ideal with quotient $\mathring{B}_{1,r}^{K_v,\disc}/\fm_{v,r}^{< 1} \cong \fs[S(K_v)^\disc]$ via $\pi_r^\circ := \pi_r|_{\mathring{B}_{1,r}^{K_v,\disc}}$, prolongation yields a cofiber sequence of $R^\circ$-modules $\Sigma^\infty(\fm_{v,r}^{< 1}) \to R^\circ \xrightarrow{\Sigma^\infty \pi_r^\circ} \Sph[S(K_v)^\disc]$.
+Inverting $1 - e$ in $\Mod_{R^\circ}(\Sp)$ kills $\Sigma^\infty(\fm_{v,r}^{< 1}) \simeq H K_v$ (as $1 - e$ acts as $0$ on $K_v$) and leaves $\Sph[S(K_v)^\disc]$ unchanged (as $\pi_r^\circ(\tfrac12) = 0$ implies $1 - e$ acts as $1$), so $\Sigma^\infty \pi_r^\circ$ induces an equivalence $R^\circ[(1-e)^{-1}] \xrightarrow{\sim} \Sph[S(K_v)^\disc]$ in $\CAlg(\Sp)$.
+Symmetrically, inverting $e$ kills $\Sph[S(K_v)^\disc]$ and preserves $\Sigma^\infty(\fm_{v,r}^{< 1}) \simeq H K_v$, so $\mathring{B}_{1,r}^{K_v,\disc} \hookrightarrow h K_v$ induces $R^\circ[e^{-1}] \xrightarrow{\sim} H K_v$ in $\CAlg(\Sp)$.
+Splitting $\THH$ and $K$-theory follows exactly as in Theorem~\ref{thm:idempotent-cleavage}(iii).
+
+For~(ii), every non-basepoint element $f \in Q_{v,r}(T_+)$ is a map $f \colon T \to K_v$ with $\sum_{t \in T} |f(t)|_v^r = 1$ and $|f(t)|_v < 1$ for all $t$, so its support $\supp(f) = \{t \in T : f(t) \neq 0\}$ has cardinality $k \ge 2$ and its multiset of nonzero values determines a unique orbit $\mathcal{O} \in S_r^{(k)} / \Sigma_k$.
+For any map $\alpha \colon T_+ \to U_+$ in $\Gamma^{\mathrm{op}}$, if $\alpha$ is injective on $\supp(f)$ and avoids $0$, then $\alpha_*(f)$ has the identical multiset of nonzero values (hence remains in $Q_{\mathcal{O}}(U_+)$).
+Otherwise, either $\alpha$ sends some $t_0 \in \supp(f)$ to $0$ (dropping $|f(t_0)|_v^r > 0$), or some fiber $\alpha^{-1}(u_0)$ contains at least two distinct indices $t_1, t_2 \in \supp(f)$, in which case the triangle inequality and Lemma~\ref{lem:strict-subadd}(i) (as in Lemma~\ref{lem:strict-subadd}(iii)) give $|(\alpha_* f)(u_0)|_v^r < \sum_{t \in \alpha^{-1}(u_0) \cap \supp(f)} |f(t)|_v^r$ even if three or more terms merge or cancel to~$0$; in either case $\sum_{u \in U} |(\alpha_* f)(u)|_v^r < 1$, so $\alpha_*(f) = 0$ in $Q_{v,r}(U_+)$.
+Thus $Q_{v,r} = \bigvee_{k \ge 2} \bigvee_{\mathcal{O} \in S_r^{(k)}/\Sigma_k} Q_{\mathcal{O}}$ in $\Gamma\text{-}\mathrm{Set}_*$.
+When $\mathcal{O} \in S_r^{(k),\free}/\Sigma_k$ is represented by $(x_1,\dots,x_k)$ with pairwise distinct entries, an element $f \in Q_{\mathcal{O}}(T_+)$ is uniquely specified by the injection sending $i \in \{1,\dots,k\}$ to the unique $t_i \in T$ with $f(t_i) = x_i$, yielding an isomorphism $Q_{\mathcal{O}} \cong F_k$ of $\Gamma$-sets.
+
+Furthermore, $\fm_{v,r}^{< 1}$ is a $B_{1,r}^{K_v,\disc}$-ideal inside $\fm_{v,r}^\disc$ (for $a \in B_{1,r}^{K_v,\disc}\langle m \rangle$ and $x \in \fm_{v,r}^{< 1}\langle k \rangle$, $\sum_{i,j} |a_j x_i|_v^r = (\sum_j |a_j|_v^r)(\sum_i |x_i|_v^r) < 1$), so $\fm_{v,r}^{< 1} \hookrightarrow \fm_{v,r}^\disc \twoheadrightarrow Q_{v,r}$ is a levelwise monomorphism and quotient of $B_{1,r}^{K_v,\disc}$-modules.
+Because geometric realization turns levelwise monomorphisms of pointed simplicial sets into cofibrations and $\Mod_R(\Sp) \to \Sp$ is conservative and preserves colimits, prolongation yields a cofiber sequence $\Sigma^\infty(\fm_{v,r}^{< 1}) \to I \to \Sigma^\infty(Q_{v,r})$ in $\Mod_R(\Sp)$.
+Applying the exact localization $(-)[(1-e)^{-1}] \colon \Mod_R(\Sp) \to \Mod_{R_{\mathrm{bdry}}}(\Sp)$ kills $(\Sigma^\infty \fm_{v,r}^{< 1})[(1-e)^{-1}] \simeq (H K_v)[(1-e)^{-1}] \simeq 0$.
+On the other hand, for every $(x_1,\dots,x_k) \in \fm_{v,r}^\disc\langle k \rangle$, we have $\sum_{i=1}^k |x_i/2|_v^r = 2^{-r}\sum_{i=1}^k |x_i|_v^r \le 2^{-r} < 1$, so multiplication by $\tfrac12$ sends all of $\fm_{v,r}^\disc$ into $\fm_{v,r}^{< 1}$ and therefore acts as strictly zero on $Q_{v,r}$.
+Hence $e = 2[\tfrac12]$ acts as $0$ (and $1 - e$ as $1$) on $\Sigma^\infty(Q_{v,r})$, giving $(\Sigma^\infty Q_{v,r})[(1-e)^{-1}] \simeq \Sigma^\infty(Q_{v,r})$ and an exact equivalence $I[(1-e)^{-1}] \xrightarrow{\sim} \Sigma^\infty(Q_{v,r})$ in $\Mod_{R_{\mathrm{bdry}}}(\Sp)$ (together with the canonical $R$-module splitting $I \simeq I[e^{-1}] \oplus I[(1-e)^{-1}] \simeq H K_v \oplus \Sigma^\infty(Q_{v,r})$).
+Finally, localizing the $R$-module cofiber sequence $I \to R \xrightarrow{\Sigma^\infty \pi_r} \Sph[S(K_v)^\disc]$ at $1 - e$ yields $I[(1-e)^{-1}] \to R_{\mathrm{bdry}} \to \Sph[S(K_v)^\disc]$, which splits in $\Sp$ via $\Sigma^\infty \iota_r$, giving $R_{\mathrm{bdry}} \simeq \Sph[S(K_v)^\disc] \oplus \Sigma^\infty(Q_{v,r})$ in $\Sp$.
+
+For~(iii), let $\mathrm{FW}_2 \subset \Gamma^2$ be the fat wedge $\mathrm{FW}_2(T_+) = T_+ \vee T_+$, so $(\Gamma^2/\mathrm{FW}_2)(T_+) = T_+ \wedge T_+$.
+The diagonal $\Delta \colon \Gamma^1 \hookrightarrow \Gamma^2/\mathrm{FW}_2$, $t \mapsto (t, t)$, is a monomorphism of $\Gamma$-sets with levelwise quotient $(\Gamma^2/\mathrm{FW}_2)/\Delta(\Gamma^1) \cong F_2$, giving a homotopy cofiber sequence
+\[
+  \Sigma^\infty(\Gamma^1) \;\longrightarrow\; \Sigma^\infty(\Gamma^2/\mathrm{FW}_2) \;\longrightarrow\; \Sigma^\infty(F_2)
+\]
+in $\Sp$.
+At level~$n$, $|(\Gamma^2/\mathrm{FW}_2)(S^n)| \cong S^n \wedge S^n \cong S^{2n}$ satisfies $\pi_{n+m}(S^{2n}) = 0$ whenever $n > m$, so semistability \cite[Section~4]{Schwede2008} gives $\Sigma^\infty(\Gamma^2/\mathrm{FW}_2) \simeq 0$.
+Since $\Sigma^\infty(\Gamma^1) \simeq \Sph$, the cofiber sequence yields $\Sigma^\infty(F_2) \simeq \Sigma \Sph$.
+Finally, $S_r^{(2),\free}/\Sigma_2$ is uncountable (containing, for instance, the explicit free pair $\{2^{-1/r}, -2^{-1/r}\}$ and all unordered pairs $\{t^{1/r}, -(1-t)^{1/r}\}$ for $t \in (0, 1)$, which represent pairwise distinct $\Sigma_2$-orbits since one entry is positive and the other negative).
+Because $\Sigma^\infty$ preserves finite wedges and filtered colimits (hence arbitrary wedges of $\Gamma$-sets), $\Sigma^\infty(Q_{v,r})$ splits off $\bigoplus_{\mathcal{O} \in S_r^{(2),\free}/\Sigma_2} \Sigma \Sph$, whence $\pi_1(I[(1-e)^{-1}]) \cong \pi_1(I)$ contains $\bigoplus_{\mathcal{O} \in S_r^{(2),\free}/\Sigma_2} \Z \neq 0$.
+\end{proof}
+
+\begin{remark}[Higher-arity partition complexes and Goodwillie duality on $S_r^{(k)}$]\label{rem:goodwillie-fk}
+The same partition-lattice calculation extends Theorem~\ref{thm:boundary-obstruction}(iii) to every arity $k \ge 2$: because $|(\Gamma^k/\mathrm{FW}_k)(S^n)| \cong S^{kn}$ stabilizes to $0$ and the fat diagonal $\Delta^{\mathrm{fat}}_k(S^n)$ is covered by the diagonals indexed by the partition lattice $\Pi_k \setminus \{\hat{0}\}$ (all of which vanish stably except the small diagonal $\Delta(S^n) \cong S^n$), the spectrum $\Sigma^\infty(F_k)$ is equivalent to the suspension spectrum of the $k$-th partition complex $\Sigma(|\overline{\Pi}_k|^\diamond)$ (where $\overline{\Pi}_k := \Pi_k \setminus \{\hat{0},\hat{1}\}$), that is, to the Spanier--Whitehead dual $\mathbb{D}(\partial_k(\id))$ of the $k$-th Goodwillie derivative $\partial_k(\id) \simeq \bigoplus_{(k-1)!}\Sigma^{1-k}\Sph$ of the identity functor on spaces \cite{AroneMahowald1999}, and hence satisfies $\Sigma^\infty(F_k) \simeq \bigoplus_{(k-1)!} \Sigma^{k-1} \Sph$.
+Thus every free $k$-tuple orbit on $S_r^{(k)}$ contributes $(k-1)!$ copies of $\Sigma^{k-1} \Sph$ to the boundary complement $I[(1-e)^{-1}]$ of the closed ball $B_{1,r}^{K_v,\disc}$, whereas restricting to the strictly open-interior $\Gamma$-ring $\mathring{B}_{1,r}^{K_v,\disc}$ strips away all higher-arity sphere-boundary shells cleanly.
+\end{remark}
+
+\section{Radial Periodic Orbits, Non-Collapsing Self-Products, and Waldhausen \texorpdfstring{$K$}{K}-Theory}\label{sec:radial-waldhausen}
+
+The boundary retract $\pi_r$ of Section~2 collapses the open ball $\fm_{v,r} = \{|x|_v < 1\}$ to $0$ and therefore captures only unit-sphere ($S(K_v)$) data.
+In this section we link three structures that probe beyond the unit sphere: the radial cyclic bar shells inside $\fm_{v,r}$, the non-collapsing self-product over $\Sph$ whose derived diagonal self-intersection is $\THH$, and the full Waldhausen $K$-theory of finite-dimensional $r$-quasinormed modules where radial rescaling recovers $K(K_v)$ and Arakelov degrees.
+
+\subsection{Radial cyclic bar homology and archimedean periodic orbits}
+Let $G_v^{\le 1} := \{x \in K_v : 0 < |x|_v \le 1\}$ be the nonzero multiplicative monoid of the unit ball.
+Under polar coordinates $(u, \zeta) \mapsto e^{-u}\zeta$, we have a canonical isomorphism of commutative topological (and discrete) monoids
+\[
+  G_v^{\le 1} \;\cong\; (\R_{\ge 0}, +) \times S(K_v),
+\]
+with group completion $(G_v^{\le 1})^{\mathrm{gp}} = K_v^\times \cong \R \times S(K_v)$.
+For any $\alpha \in \R_{>0}$, the \emph{radial Frobenius} $\Phi_\alpha \colon G_v^{\le 1} \xrightarrow{\sim} G_v^{\le 1}$ is the monoid automorphism $(u,\zeta) \mapsto (\alpha u, \zeta)$ (equivalently $x \mapsto |x|_v^{\alpha - 1} x$).
+Let $i_S \colon \fs[S(K_v)^\disc] \hookrightarrow \fs[G_v^{\le 1,\disc}]$ be the inclusion induced by $S(K_v) \hookrightarrow G_v^{\le 1}$, and let $p_{\mathrm{rad}} \colon (G_v^{\le 1,\disc})_+ \twoheadrightarrow S(K_v)^\disc_+$ be the pointed monoid surjection sending $(0,\zeta) \mapsto \zeta$ and $(u,\zeta) \mapsto 0$ for all $u > 0$ (well-defined because $t_1 t_2 = 1$ on $(0,1]$ if and only if $t_1 = t_2 = 1$).
+
+For any discrete commutative monoid $M$, recall that the cyclic bar construction $B^{\mathrm{cyc}}(M)$ has $k$-simplices $M^{k+1}$, face maps $d_i(m_0,\dots,m_k) = (m_0,\dots,m_i + m_{i+1},\dots,m_k)$ ($0 \le i < k$) and $d_k(m_0,\dots,m_k) = (m_k + m_0, m_1,\dots,m_{k-1})$, degeneracies inserting $0$, and cyclic operator rotating coordinates; its geometric realization carries a canonical $S^1$-action and satisfies $\THH(\Sph[M]) \simeq \Sigma^\infty_+(B^{\mathrm{cyc}}(M))$ in $\CycSp$ \cite{HesselholtMadsen1997,NikolausScholze2018}.
+For $M = \R_{\ge 0}^\disc$, total degree $\lambda = u_0 + \dots + u_k \in \R_{\ge 0}$ is preserved by all faces, degeneracies, and cyclic rotations, yielding an $S^1$-equivariant decomposition
+\[
+  B^{\mathrm{cyc}}\bigl(\R_{\ge 0}^\disc\bigr) \;=\; \coprod_{\lambda \in \R_{\ge 0}} B^{\mathrm{cyc}}_\lambda\bigl(\R_{\ge 0}^\disc\bigr),
+  \qquad B^{\mathrm{cyc}}_0\bigl(\R_{\ge 0}^\disc\bigr) \;=\; \{*\}.
+\]
+
+\begin{theorem}[Radial $\THH$ and archimedean periodic-orbit homotopy orbits]\label{thm:radial-thh}
+Let $K_v \in \{\R,\C\}$ and $0 < r < 1$.
+\begin{enumerate}
+  \item The map $j_r \colon \fs[G_v^{\le 1}] \to B_{1,r}^{K_v}$ induced by $G_v^{\le 1} \subset B_1^{K_v}$ is a monomorphism in $\CAlg(\Cond(\Epa))$ (a continuous bijection at level~$1$, not a topological embedding) whose discrete underlying morphism factors the residue retract of Theorem~\ref{thm:residue-retract}(ii) through the radial augmentation:
+  \[
+    \fs\bigl[S(K_v)^\disc\bigr] \;\xrightarrow{\;i_S\;}\; \fs\bigl[G_v^{\le 1,\disc}\bigr] \;\xrightarrow{\;j_r\;}\; B_{1,r}^{K_v,\disc} \;\xrightarrow{\;\pi_r\;}\; \fs\bigl[S(K_v)^\disc\bigr],
+    \qquad \pi_r \circ j_r \;=\; \fs[p_{\mathrm{rad}}].
+  \]
+  \item For every $\lambda > 0$, the inclusion $B^{\mathrm{cyc}}_\lambda(\R_{\ge 0}^\disc) \hookrightarrow B^{\mathrm{cyc}}_\lambda(\R^\disc) \cong B(\R^\disc)$ is an $S^1$-equivariant map inducing a weak homotopy equivalence of underlying spaces (where the $S^1$-action on $B(\R^\disc) = K(\R^\disc, 1)$ has basepoint monodromy $\lambda \in \R^\disc$).
+  \item Consequently, the coarse two-term splitting
+  \[
+    \THH\bigl(\Sph[G_v^{\le 1,\disc}]\bigr) \;\simeq\; \THH\bigl(\Sph[S(K_v)^\disc]\bigr) \;\oplus\; \operatorname{fib}\bigl(\THH(\Sph[p_{\mathrm{rad}}])\bigr)
+  \]
+  holds in $\CycSp$, while in $\Sp^{BS^1}$ the positive-degree fiber decomposes further over $\lambda > 0$ as
+  \[
+    \operatorname{fib}\bigl(\THH(\Sph[p_{\mathrm{rad}}])\bigr) \;\simeq\; \bigoplus_{\lambda \in \R_{>0}} \Sigma^\infty_+\Bigl(L\bigl(B S(K_v)^\disc\bigr) \times B^{\mathrm{cyc}}_\lambda\bigl(\R_{\ge 0}^\disc\bigr)\Bigr),
+  \]
+  with underlying radial summands $\Sigma^\infty_+(S(K_v)^\disc \times B(K_v^{\times,\disc}))$ and cyclotomic Frobenius $\varphi_p$ mapping the $\lambda$-summand into the $C_p$-Tate construction of the $(p\lambda)$-summand.
+  Under $\THH(\Sigma^\infty j_r)$, the $\lambda = 0$ summand maps isomorphically onto the boundary retract of Theorem~\ref{thm:thh-retract} while the entire $\lambda > 0$ fiber maps into $\operatorname{fib}(\THH(\Sigma^\infty \pi_r))$.
+  \item For every $\lambda > 0$, the $S^1$-homotopy quotient of the radial shell $\lambda$ is
+  \[
+    B^{\mathrm{cyc}}_\lambda\bigl(\R_{\ge 0}^\disc\bigr)_{hS^1} \;\simeq\; B\bigl(\R^\disc / \Z\lambda\bigr),
+  \]
+  whose fundamental group $\R^\disc/\Z\lambda$ is the discrete circle of period $\lambda$.
+  The radial Frobenius $\Phi_\alpha$ ($\alpha \in \R_{>0}$) sends the $\lambda$-shell isomorphically onto the $(\alpha\lambda)$-shell, inducing $\R^\disc/\Z\lambda \xrightarrow{\sim} \R^\disc/\Z(\alpha\lambda)$ on homotopy orbits, $\id$ on $H_0(B\R^\disc;\Z) = \Z$, and $\Lambda^k_{\Q}(\alpha \cdot \id)$ on $H_k(B\R^\disc;\Z) \cong \Lambda^k_{\Z}(\R^\disc) = \Lambda^k_{\Q}(\R^\disc)$ for every $k \ge 1$ (acting as literal scalar multiplication by $\alpha$ on $H_1 = \R^\disc$, and by $\alpha^k$ on $H_k$ for all $\alpha \in \Q_{>0}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $\{0\}$ is clopen in $(G_v^{\le 1})_+ = G_v^{\le 1} \sqcup \{0\}$ and $(u,\zeta) \mapsto e^{-u}\zeta$ is continuous on $\R_{\ge 0} \times S(K_v)$, so $j_r$ is continuous on every level (bijective at level~$1$, though not a homeomorphism since $0$ is a limit point of $G_v^{\le 1}$ in $B_1^{K_v}$) and preserves $\alpha_*$ and multiplication because tuples in $\fs[G_v^{\le 1}]\langle n \rangle$ have at most one nonzero coordinate.
+For $x = e^{-u}\zeta \in G_v^{\le 1}$, $|x|_v = e^{-u} = 1$ if and only if $u = 0$, giving $\pi_r \circ j_r = \fs[p_{\mathrm{rad}}]$.
+
+For~(ii), we build up from $\N$ to $\R_{\ge 0}$ by filtered colimits.
+First, for $M = \N$ and any integer $n \ge 1$, Hesselholt--Madsen \cite[Section~7.1]{HesselholtMadsen1997} show that $B^{\mathrm{cyc}}_n(\N) \simeq S^1$ with $S^1$-action of speed~$n$.
+Under the simplicial isomorphism $B^{\mathrm{cyc}}_n(\Z) \xrightarrow{\sim} B\Z$ dropping $u_0 = n - \sum_{i=1}^k u_i$, the $2$-simplices $(n-k, k-1, 1)$ ($2 \le k \le n$) impose $[(n-k,k)] = [(n-k+1,k-1)] + [(n-1,1)]$ in $\pi_1(B^{\mathrm{cyc}}_n(\N))$, so $\pi_1(B^{\mathrm{cyc}}_n(\N))$ is generated by $[(n-1,1)]$, which maps to the generator $[1] \in \Z = \pi_1(B\Z)$ while the $S^1$-orbit loop $[(0,n)]$ maps to $[n]$.
+Since both spaces are $K(\Z,1)$'s, $B^{\mathrm{cyc}}_n(\N) \hookrightarrow B^{\mathrm{cyc}}_n(\Z) \cong B\Z$ is an $S^1$-equivariant map inducing a weak equivalence of underlying spaces.
+
+Second, for $M = \Q_{\ge 0}^\disc$ and $q \in \Q_{>0}$, write $\Q_{\ge 0} = \varinjlim_m \frac{1}{m}\N$ over integers $m \ge 1$ with $mq \in \N_{\ge 1}$ ordered by divisibility.
+Scaling by $m$ identifies $B^{\mathrm{cyc}}_q(\frac{1}{m}\N) \hookrightarrow B^{\mathrm{cyc}}_q(\frac{1}{m}\Z)$ with $B^{\mathrm{cyc}}_{mq}(\N) \hookrightarrow B^{\mathrm{cyc}}_{mq}(\Z)$, a weak equivalence.
+Since filtered colimits preserve weak equivalences of simplicial sets, $B^{\mathrm{cyc}}_q(\Q_{\ge 0}^\disc) \xrightarrow{\sim} B^{\mathrm{cyc}}_q(\Q^\disc) \cong B(\Q^\disc)$.
+
+Third, let $V \subset \R$ be any finite-dimensional $\Q$-subspace containing $\lambda > 0$, of dimension $d \ge 1$.
+If $d = 1$ then $V = \Q\lambda$ and we are done.
+If $d \ge 2$, extend the inclusion $\ell \colon V \hookrightarrow \R$ to an $\R$-linear functional $\ell_{\R} \colon V \otimes_{\Q} \R \to \R$, and set $H_{\R} := \ell_{\R}^{-1}(1) \cong \R^{d-1}$, containing $p_0 := \ell(\lambda)^{-1}(\lambda \otimes 1)$.
+Choose an increasing chain of closed $(d-1)$-simplices $\Delta_1 \subset \operatorname{int}(\Delta_2) \subset \dots \subset H_{\R}$ with $p_0 \in \operatorname{int}(\Delta_1)$ and $\bigcup_{k=1}^\infty \Delta_k = H_{\R}$.
+Since $\{(v \otimes 1)/\ell(v) : v \in V,\, \ell(v) > 0\}$ is dense in $H_{\R}$, perturbing the $d$ vertices of each $\Delta_k$ inductively within $H_{\R}$ yields rational rays $(e_1^{(k)} \otimes 1)/\ell(e_1^{(k)}), \dots, (e_d^{(k)} \otimes 1)/\ell(e_d^{(k)})$ ($e_j^{(k)} \in V$, $\ell(e_j^{(k)}) > 0$) whose convex hulls $\widetilde{\Delta}_k$ satisfy $p_0 \in \operatorname{int}(\widetilde{\Delta}_1)$, $\Delta_k \subset \operatorname{int}(\widetilde{\Delta}_{k+1})$, and $\widetilde{\Delta}_k \subset \operatorname{int}(\widetilde{\Delta}_{k+1})$, whence $\bigcup_{k=1}^\infty \widetilde{\Delta}_k = H_{\R}$.
+Then $e_1^{(k)},\dots,e_d^{(k)}$ form a $\Q$-basis of $V$; an element $v = \sum_{j=1}^d c_j e_j^{(k)} \in V \setminus \{0\}$ with $\ell(v) > 0$ has $c_j \ge 0$ for all $j$ if and only if $(v \otimes 1)/\ell(v) \in \widetilde{\Delta}_k$.
+Hence the simplicial cones $C_k := \sum_{j=1}^d \Q_{\ge 0} e_j^{(k)} \cong (\Q_{\ge 0})^d$ form an exhaustive increasing chain $\bigcup_{k=1}^\infty C_k = V \cap \R_{\ge 0}$, with $\lambda = \sum_{j=1}^d c_{k,j} e_j^{(k)}$ ($c_{k,j} \in \Q_{>0}$).
+Because $B^{\mathrm{cyc}}$ preserves finite products of commutative monoids,
+\[
+  B^{\mathrm{cyc}}_\lambda(C_k) \;\cong\; \prod_{j=1}^d B^{\mathrm{cyc}}_{c_{k,j}}(\Q_{\ge 0}^\disc) \;\xrightarrow{\;\sim\;}\; \prod_{j=1}^d B(\Q^\disc) \;\cong\; B(V^\disc)
+\]
+for every $k$. Taking $\varinjlim_k$ gives $B^{\mathrm{cyc}}_\lambda(V \cap \R_{\ge 0}) \xrightarrow{\sim} B(V^\disc)$, and taking the filtered colimit over all finite-dimensional $\Q$-subspaces $V \subset \R$ containing $\lambda$ yields the $S^1$-equivariant weak equivalence $B^{\mathrm{cyc}}_\lambda(\R_{\ge 0}^\disc) \xrightarrow{\sim} B^{\mathrm{cyc}}_\lambda(\R^\disc) \cong B(\R^\disc)$.
+
+Part~(iii) follows from the retract $p_{\mathrm{rad}} \circ i_S = \id$ in $\CAlg(\Sp)$ (which induces the two-term splitting in $\CycSp$), the product decomposition $B^{\mathrm{cyc}}(G_v^{\le 1,\disc}) \cong B^{\mathrm{cyc}}(S(K_v)^\disc) \times B^{\mathrm{cyc}}(\R_{\ge 0}^\disc)$ in $\Sp^{BS^1}$, the fact that the $p$-fold diagonal on edgewise subdivision multiplies total degree $\lambda$ by $p$, and $S(K_v)^\disc \times \R^\disc \cong K_v^{\times,\disc}$ on underlying spaces.
+
+For~(iv), consider the Borel fibration $F := B^{\mathrm{cyc}}_\lambda(\R_{\ge 0}^\disc) \to F_{hS^1} \to BS^1$.
+By~(ii), $F \simeq K(\R^\disc, 1)$ and the connecting map $\partial \colon \pi_2(BS^1) = \Z \to \pi_1(F) = \R^\disc$ sends $1 \mapsto \pm\lambda$ (as the cyclic loop $t_1 s_0(\lambda) = (0,\lambda)$ in $B^{\mathrm{cyc}}_\lambda(\R^\disc)$ represents $\lambda \in \pi_1(B\R^\disc)$).
+Because $\lambda > 0$, $\partial$ is injective with image $\Z\lambda$, so the homotopy long exact sequence yields $\pi_k(F_{hS^1}) = 0$ for all $k \ge 2$ and $\pi_1(F_{hS^1}) \cong \R^\disc/\Z\lambda$; hence $F_{hS^1} \simeq B(\R^\disc/\Z\lambda)$.
+Finally, $\Phi_\alpha(u) = \alpha u$ preserves finite sums and multiplies total degree by $\alpha$, sending the $\lambda$-shell onto the $(\alpha\lambda)$-shell; because $\R^\disc$ is torsion-free and uniquely divisible, the natural Pontryagin ring isomorphism $H_*(B\R^\disc;\Z) \cong \Lambda^*_{\Z}(\R^\disc)$ \cite[Theorem~V.6.4]{Brown1982} satisfies $\Lambda^k_{\Z}(\R^\disc) = \Lambda^k_{\Q}(\R^\disc)$ for every $k \ge 1$ and transports $\Phi_\alpha$ to $\Lambda^k_{\Q}(\alpha \cdot \id)$ (with $\Phi_\alpha = \id$ on $H_0 = \Z$).
+\end{proof}
+
+\subsection{Non-collapsing self-products over \texorpdfstring{$\Sph$}{S} and the derived diagonal}
+Over $\Z$, the tensor product $H\Z \otimes_{H\Z} H\Z \simeq H\Z$ collapses, obstructing a naive arithmetic self-product surface; over the sphere spectrum $\Sph$, the situation reverses at both finite primes ($H\Z \wedge_{\Sph} H\Z$ carries dual Steenrod operations) and archimedean places ($0 < r < 1$).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.84\textwidth]{fig4_radial_selfprod_waldhausen.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[font=\footnotesize\bfseries] at (0.25, 1.03) {Radial periodic-orbit tower ($\lambda > 0$)};
+    \node[font=\footnotesize\bfseries] at (0.76, 1.03) {Self-product $\Delta$ and Waldhausen poset};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.31, 0.08) {$\lambda = 0$: $\THH(\Sph[S(K_v)^\disc])$};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.35, 0.30) {$B(\R^\disc/\Z\lambda)$};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.41, 0.65) {$\Phi_\alpha \colon \lambda \mapsto \alpha\lambda$};
+    \node[anchor=south, fill=white, inner sep=1pt] at (0.87, 0.91) {$S(K_v) \times S(K_v)$};
+    \node[anchor=east, fill=white, inner sep=1pt] at (0.61, 0.72) {$\Delta$};
+    \node[anchor=west, fill=white, inner sep=1pt] at (0.85, 0.34) {$(U_q \downarrow F_\bullet)$};
+    \node[anchor=north, fill=white, inner sep=1pt] at (0.76, 0.01) {$K(K_v)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the $\lambda = 0$ unit-sphere retract below the radial periodic-orbit tower $B^{\mathrm{cyc}}_\lambda(\R_{\ge 0}^\disc)_{hS^1} \simeq B(\R^\disc/\Z\lambda)$ ($\lambda > 0$), swept upward by the radial Frobenius $\Phi_\alpha \colon \lambda \mapsto \alpha\lambda$. Right: the non-collapsing boundary self-product $S(K_v) \times S(K_v)$ with diagonal $\Delta$ (whose derived self-intersection is $\THH$) above the directed poset of $r$-quasinorms contracting to $K(K_v)$.}
+\label{fig:radial-selfprod-waldhausen}
+\end{figure}
+
+\begin{theorem}[Non-collapsing self-product and derived diagonal]\label{thm:self-product}
+Let $K_v \in \{\R,\C\}$ and $0 < r < 1$.
+\begin{enumerate}
+  \item In $\CAlg(\Epa)$, applying Day convolution $\otimes_{\Epa}$ to the retract of Theorem~\ref{thm:residue-retract}(ii) yields a strict retract
+  \[
+    \fs\bigl[S(K_v)^\disc \times S(K_v)^\disc\bigr]
+    \;\xrightarrow{\;\iota_r \otimes \iota_r\;}\;
+    B_{1,r}^{K_v,\disc} \otimes_{\Epa} B_{1,r}^{K_v,\disc}
+    \;\xrightarrow{\;\pi_r \otimes \pi_r\;}\;
+    \fs\bigl[S(K_v)^\disc \times S(K_v)^\disc\bigr],
+  \]
+  intertwining the diagonal multiplication $m \colon B_{1,r}^{K_v,\disc} \otimes_{\Epa} B_{1,r}^{K_v,\disc} \to B_{1,r}^{K_v,\disc}$ with $\fs[\mu]$ (where $\mu(u,w) = uw$). In particular, $m$ is not an isomorphism.
+  \item In $\CAlg(\Sp)$, applying the coproduct $(-)\wedge_{\Sph}(-)$ to the retract of Theorem~\ref{thm:thh-retract}(i) yields an $E_\infty$-ring retract
+  \[
+    \Sph\bigl[S(K_v)^\disc \times S(K_v)^\disc\bigr]
+    \;\longrightarrow\;
+    \Sigma^\infty B_{1,r}^{K_v,\disc} \wedge_{\Sph} \Sigma^\infty B_{1,r}^{K_v,\disc}
+    \;\longrightarrow\;
+    \Sph\bigl[S(K_v)^\disc \times S(K_v)^\disc\bigr],
+  \]
+  intertwining the $E_\infty$-multiplication $m_{\Sph}$ with $\Sph[\mu]$. Hence $m_{\Sph}$ is not an equivalence (on $\pi_0$, $\Z[S(K_v)^\disc \times S(K_v)^\disc]$ splits off $\pi_0(\Sigma^\infty B_{1,r}^{K_v,\disc} \wedge_{\Sph} \Sigma^\infty B_{1,r}^{K_v,\disc})$, and $\Z[\mu]$ has nontrivial kernel generated by $[(u,u^{-1})] - [(1,1)]$ for $u \in S(K_v)^\disc$, arising from the anti-diagonal kernel $\{(u,u^{-1})\} \cong S(K_v)^\disc$ of $\mu$).
+  \item As a retract of underlying $E_\infty$-ring spectra in $\CAlg(\Sp)$, under the canonical identification $\THH(R) \simeq R \otimes_{R \wedge_{\Sph} R} R$, the retract of Theorem~\ref{thm:thh-retract} is the derived self-intersection $\Delta \cap^{\mathbb{L}} \Delta$ of the boundary diagonal $\Sph[S(K_v)^\disc \times S(K_v)^\disc] \to \Sph[S(K_v)^\disc]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $\fs[G]\langle n \rangle = G_+ \wedge n_+$ is the free $\Gamma$-set on $G_+$, so $\fs[G] \wedge_{\mathrm{Day}} \fs[H] \cong \fs[G \times H]$ is already taut and equals $\fs[G] \otimes_{\Epa} \fs[H]$.
+Functoriality of $\otimes_{\Epa}$ on $\pi_r \circ \iota_r = \id$ gives the retract; because $\pi_r$ is a ring homomorphism, $\pi_r \circ m = \fs[\mu] \circ (\pi_r \otimes \pi_r)$.
+Since $\mu \colon S(K_v)^\disc \times S(K_v)^\disc \to S(K_v)^\disc$ is not injective ($S(K_v)$ has cardinality $\ge 2$), $\fs[\mu]$ is not an isomorphism, hence neither is $m$.
+Part~(ii) follows identically from functoriality of $\wedge_{\Sph}$ in $\CAlg(\Sp)$ applied to Theorem~\ref{thm:thh-retract}(i), noting $\Sph[G] \wedge_{\Sph} \Sph[H] \simeq \Sph[G \times H]$.
+Part~(iii) is the standard characterization of $\THH(R)$ as the derived tensor product $R \otimes_{R \wedge_{\Sph} R} R$ applied to the retract of commutative $\Sph$-algebras in~(ii).
+\end{proof}
+
+\subsection{Boundary obstruction on \texorpdfstring{$K^{\free}$}{K\^{}free} and full Waldhausen \texorpdfstring{$K$}{K}-theory}
+We next explain precisely why free-module $K$-theory cannot see Borel's odd-degree real regulators, and how passing to the full Waldhausen category of finite-dimensional $r$-quasinormed modules resolves this obstruction.
+
+\begin{proposition}[Rational boundary obstruction on $K^{\free}$]\label{prop:kfree-obstruction}
+Let $K_v \in \{\R,\C\}$ and $0 < r \le 1$.
+\begin{enumerate}
+  \item For every integer $m \ge 1$, the odd-degree rational free-module $K$-groups vanish:
+  \[
+    K_{2m-1}^{\free,\toptag}(B_{1,r}^{K_v}) \otimes_{\Z} \Q \;=\; 0.
+  \]
+  (For $K_v = \R$, $K_{k}^{\free}(B_{1,r}^{\R}) \otimes_{\Z} \Q = 0$ for all $k \ge 1$.)
+  \item The logarithmic volume homomorphism $\log|\det|_v \colon \GL_n(K_v) \to \R$ vanishes identically on $\GL_n(B_{1,r}^{K_v}) = S(K_v) \wr S_n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:bpq-ktheory}(ii) and Serre's finiteness theorem for stable homotopy groups, $K_k^{\free,\toptag}(B_{1,r}^{K_v}) \otimes_{\Z} \Q \cong H_k(B S(K_v); \Q)$.
+For $K_v = \R$, $H_k(\R\mathbb{P}^\infty; \Q) = 0$ for all $k \ge 1$; for $K_v = \C$, $H_{2m-1}(\C\mathbb{P}^\infty; \Q) = 0$ for all $m \ge 1$.
+Part~(ii) is immediate because every monomial matrix in $S(K_v) \wr S_n$ has $|\det|_v = 1$.
+\end{proof}
+
+To restore radial rescaling and generic-fiber $K$-theory, let $\Ccal_r := \Mod_{B_{1,r}^{K_v}}^{\qn,\mathrm{fd}}$ be the full subcategory of $\Mod_{B_{1,r}^{K_v}}^{\qn}$ spanned by finite-dimensional $r$-quasinormed $B_{1,r}^{K_v}$-modules $M_r(B_V)$ (morphisms are $K_v$-linear contractions by Lemma~\ref{lem:auto-linear}).
+Declare a morphism $i \colon M_r(B_A) \to M_r(B_B)$ in $\Ccal_r$ to be a \emph{cofibration} ($\co$) if its linear extension $i \colon A \hookrightarrow B$ is an \emph{isometric embedding} ($\|i(a)\|_B = \|a\|_A$ for all $a \in A$).
+Consider two classes of weak equivalences in $\Ccal_r$:
+\begin{itemize}
+  \item $\isom$: isomorphisms in $\Ccal_r$ (i.e., $K_v$-linear isometries);
+  \item $w$: contractions $S \colon M_r(B_V) \to M_r(B_W)$ whose linear extension $\widetilde{S} \colon V \to W$ is a $K_v$-linear isomorphism.
+\end{itemize}
+
+Given a cofibration $i \colon M_r(B_A) \hookrightarrow M_r(B_B)$ and any morphism $f \colon M_r(B_A) \to M_r(B_{A'})$ in $\Ccal_r$, form the algebraic pushout vector space $W' := (B \oplus A') / \{(i(a), -f(a)) : a \in A\}$ and define the pushout functional
+\begin{equation}\label{eq:pushout-rquasinorm}
+  \|[b, a']\|_{W'} \;:=\; \Bigl(\inf_{a \in A}\bigl(\|b + i(a)\|_B^r + \|a' - f(a)\|_{A'}^r\bigr)\Bigr)^{1/r}.
+\end{equation}
+
+\begin{lemma}[Equivalence of $r$-quasinorms and Waldhausen pushout structure]\label{lem:pushout-waldhausen}
+Let $0 < r \le 1$.
+\begin{enumerate}
+  \item On any finite-dimensional $K_v$-vector space $V$, all $r$-quasinorms are equivalent; in particular, closed $r$-quasinorm balls in $V$ are compact in the unique Hausdorff vector-space topology.
+  \item For any cofibration $i \colon M_r(B_A) \hookrightarrow M_r(B_B)$ and morphism $f \colon M_r(B_A) \to M_r(B_{A'})$ in $\Ccal_r$, the functional \eqref{eq:pushout-rquasinorm} defines an $r$-quasinorm on $W'$ such that $M_r(B_{W'})$ is the categorical pushout $M_r(B_B) \sqcup_{M_r(B_A)} M_r(B_{A'})$ in $\Ccal_r$ and $i' \colon M_r(B_{A'}) \to M_r(B_{W'})$, $a' \mapsto [0, a']$, is an exact isometric embedding (cofibration).
+  \item Both $(\Ccal_r, \co, \isom)$ and $(\Ccal_r, \co, w)$ are Waldhausen categories in the sense of \cite{Waldhausen1985}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), if $V = 0$ the claim is trivial; otherwise choose a basis $e_1,\dots,e_n$ of $V$ with $\ell^r$-quasinorm $\|\cdot\|_r$.
+For any $r$-quasinorm $\|\cdot\|$ on $V$, the $r$-triangle inequality gives $\|x\|^r \le (\max_k \|e_k\|^r)\|x\|_r^r$ for all $x \in V$.
+Hence $|\|x\|^r - \|y\|^r| \le \|x - y\|^r \le (\max_k \|e_k\|^r)\|x - y\|_r^r$, so $x \mapsto \|x\|^r$ is continuous on the compact unit sphere $\{x \in V : \|x\|_r = 1\}$, where it is strictly positive and attains a positive minimum $m > 0$; homogeneity gives $m\|x\|_r^r \le \|x\|^r$, proving equivalence and compactness of closed balls.
+
+For~(ii), well-definedness of \eqref{eq:pushout-rquasinorm} on equivalence classes follows by shifting $a \mapsto a + a_0$, and $K_v$-homogeneity follows by scaling $a \mapsto \lambda a$.
+For positivity, the function $\psi(a) := \|b + i(a)\|_B^r + \|a' - f(a)\|_{A'}^r$ satisfies $|\psi(a_1) - \psi(a_2)| \le 2\|a_1 - a_2\|_A^r$ (hence is continuous for $d_A$) and obeys $\|b + i(a)\|_B^r \ge \|a\|_A^r - \|b\|_B^r$, so by compactness of closed balls in $A$ from~(i), $\psi$ is coercive and attains its infimum at some $a_* \in A$.
+Hence $\|[b, a']\|_{W'} = 0$ forces $b = -i(a_*)$ and $a' = f(a_*)$, i.e., $[b,a'] = 0$.
+For the $r$-triangle inequality, for any $a_1, a_2 \in A$,
+\[
+  \|[b_1 + b_2, a'_1 + a'_2]\|_{W'}^r
+  \;\le\; \bigl(\|b_1 + i(a_1)\|_B^r + \|a'_1 - f(a_1)\|_{A'}^r\bigr) + \bigl(\|b_2 + i(a_2)\|_B^r + \|a'_2 - f(a_2)\|_{A'}^r\bigr);
+\]
+taking the infimum independently over $a_1, a_2 \in A$ gives the $r$-triangle inequality for $\|\cdot\|_{W'}$.
+To verify the pushout universal property, $b \mapsto [b,0]$ is a contraction (take $a = 0$), and for any contractions $g \colon B \to Z$ and $h \colon A' \to Z$ satisfying $g \circ i = h \circ f$, the unique linear map $\phi([b,a']) = g(b) + h(a')$ obeys $\|\phi([b,a'])\|_Z^r = \|g(b+i(a)) + h(a' - f(a))\|_Z^r \le \|b+i(a)\|_B^r + \|a'-f(a)\|_{A'}^r$ for all $a \in A$, hence $\|\phi([b,a'])\|_Z \le \|[b,a']\|_{W'}$.
+For exact isometry of $i'$, taking $a = 0$ gives $\|[0,a']\|_{W'}^r \le \|a'\|_{A'}^r$; conversely, for every $a \in A$, contractivity $\|f(a)\|_{A'} \le \|a\|_A = \|i(a)\|_B$ and the $r$-triangle inequality on $A'$ give
+\[
+  \|a'\|_{A'}^r \;=\; \|(a' - f(a)) + f(a)\|_{A'}^r \;\le\; \|a' - f(a)\|_{A'}^r + \|f(a)\|_{A'}^r \;\le\; \|a' - f(a)\|_{A'}^r + \|i(a)\|_B^r;
+\]
+taking $\inf_{a \in A}$ gives $\|a'\|_{A'}^r \le \|[0,a']\|_{W'}^r$, so $i'$ is an exact isometry.
+
+For~(iii), zero objects ($0 \hookrightarrow B$) and isometries are cofibrations, cofibrations are closed under composition and cobase change by~(ii), and the gluing axiom holds for $\isom$ by functoriality of the infimum formula \eqref{eq:pushout-rquasinorm} and for $w$ because the forgetful functor $U \colon \Ccal_r \to \Vect_{K_v}^{\mathrm{fd}}$ sends pushouts along cofibrations to vector-space pushouts along injections.
+\end{proof}
+
+\begin{theorem}[Waldhausen $K$-theory of $r$-quasinormed modules and non-split radial $K_1$]\label{thm:waldhausen-k}
+Let $K_v \in \{\R,\C\}$ and $0 < r \le 1$.
+\begin{enumerate}
+  \item The forgetful exact functor $U \colon (\Ccal_r, \co, w) \to (\Vect_{K_v}^{\mathrm{fd}}, \mathrm{inj}, \mathrm{iso})$ induces a weak homotopy equivalence of connective algebraic $K$-theory spectra
+  \[
+    K\bigl(\Mod_{B_{1,r}^{K_v}}^{\qn,\mathrm{fd}},\, w\bigr) \;\xrightarrow{\;\sim\;}\; K(K_v).
+  \]
+  \item Equipping $\Fcal_{\disc}(B_{1,r}^{K_v})$ with the split Waldhausen structure under $\oplus_r$ yields a sequence of exact functors inducing maps of $K$-theory spectra
+  \[
+    K^{\free}_{\disc}(B_{1,r}^{K_v}) \;\longrightarrow\; K(\Ccal_r, \isom) \;\longrightarrow\; K(\Ccal_r, w) \;\simeq\; K(K_v).
+  \]
+  While the composite $K_1^{\free,\disc}(B_{1,r}^{K_v}) \cong \Z/2\Z \oplus S(K_v)^\disc \to K_1(K_v) = K_v^\times$ has image $S(K_v)$ and radial cokernel $K_v^\times / S(K_v) \cong (\R,+)$, the full isometric Waldhausen category satisfies
+  \[
+    K_0(\Ccal_r, \isom) \;\xrightarrow{\;\sim\;}\; K_0(K_v) \;=\; \Z,
+    \qquad
+    K_1(\Ccal_r, \isom) \;\twoheadrightarrow\; K_1(K_v) \;=\; K_v^\times,
+  \]
+  with the entire radial factor $\R_{>0} \subset K_v^\times$ realized by non-split skew isometric extensions in $\isom\, S_2\Ccal_r$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), by Waldhausen's delooping $\Omega|w S_\bullet \Ccal| \simeq \Omega^\infty K(\Ccal, w)$ \cite[Section~1.3]{Waldhausen1985} and the realization lemma for bisimplicial sets, it suffices to show that for every simplicial degree $q \ge 0$, the induced functor $U_q \colon w S_q \Ccal_r \to \mathrm{iso}\, S_q \Vect_{K_v}^{\mathrm{fd}}$ is a weak homotopy equivalence of nerves.
+Fix any object $F_\bullet = (0 \hookrightarrow V_1 \hookrightarrow \dots \hookrightarrow V_q)$ in $\mathrm{iso}\, S_q \Vect_{K_v}^{\mathrm{fd}}$.
+Because every cofibration in $\Ccal_r$ is an isometric embedding and every quotient $V_j/V_i$ carries the unique quotient $r$-quasinorm (the $A' = 0$ case of Lemma~\ref{lem:pushout-waldhausen}(ii)), an object of the comma category $(U_q \downarrow F_\bullet)$ is determined up to unique isomorphism by a single $r$-quasinorm $\|\cdot\|$ on $V_q$.
+Since $U_q$ is faithful, a morphism $\|\cdot\|_1 \to \|\cdot\|_2$ in $(U_q \downarrow F_\bullet)$ exists (and is unique) if and only if $\|v\|_2 \le \|v\|_1$ for all $v \in V_q$.
+Thus $(U_q \downarrow F_\bullet)$ is equivalent to the poset $\mathcal{P}_r(V_q)$ of $r$-quasinorms on $V_q$ ordered by $\le^{\mathrm{op}}$.
+
+If $V_q = 0$, then $\mathcal{P}_r(0) = \{*\}$ is trivially contractible.
+Otherwise $\mathcal{P}_r(V_q) \neq \varnothing$ (choosing a basis gives $\|\cdot\|_r \in \mathcal{P}_r(V_q)$), and by Lemma~\ref{lem:pushout-waldhausen}(i) any two $r$-quasinorms $\|\cdot\|_1, \|\cdot\|_2 \in \mathcal{P}_r(V_q)$ satisfy $\|v\|_1 \le C\|v\|_2$ for some $C \ge 1$.
+Setting $\|v\|_3 := C^{-1}\|v\|_1 \in \mathcal{P}_r(V_q)$ yields both $\|v\|_3 \le \|v\|_1$ and $\|v\|_3 \le \|v\|_2$, so $\mathcal{P}_r(V_q)$ is a nonempty directed poset and hence has contractible nerve $B(U_q \downarrow F_\bullet) \simeq *$.
+By Quillen's Theorem~A \cite[Section~1]{Quillen1973}, $U_q$ is a weak homotopy equivalence for every $q \ge 0$, proving $K(\Ccal_r, w) \xrightarrow{\sim} K(K_v)$.
+
+For~(ii), under the split Waldhausen structure on $\Fcal_{\disc}(B_{1,r}^{K_v})$, Waldhausen $K$-theory agrees with Segal's group completion $K^{\free}_{\disc}(B_{1,r}^{K_v})$ \cite[Section~1.8]{Waldhausen1985}, and the exact inclusions of $\Fcal_{\disc}(B_{1,r}^{K_v})$ into $(\Ccal_r, \co, \isom)$ and $(\Ccal_r, \co, w)$ yield the displayed maps.
+On $K_1^{\free,\disc}$, $\det \colon S(K_v)^\disc \wr S_n \to K_v^\times$ has exact image $S(K_v)$ and cokernel $K_v^\times/S(K_v) \cong (\R,+)$.
+
+For $K_0(\Ccal_r,\isom)$, every $1$-dimensional $r$-quasinormed space $(L,\|\cdot\|)$ is isometric to $M_r(B_1^{K_v})$ (pick $e \in L \setminus \{0\}$ and map $a \mapsto a\|e\|^{-1}e$).
+For any $n$-dimensional $(V,\|\cdot\|)$ ($n \ge 2$), choosing a $1$-dimensional subspace $L \subset V$ yields a cofibration-quotient sequence $0 \to M_r(B_L) \hookrightarrow M_r(B_V) \twoheadrightarrow M_r(B_{V/L}) \to 0$ in $(\Ccal_r,\co,\isom)$, so $[M_r(B_V)] = [M_r(B_1^{K_v})] + [M_r(B_{V/L})]$; induction on $n$ gives $[M_r(B_V)] = n[M_r(B_1^{K_v})]$, proving $K_0(\Ccal_r,\isom) \xrightarrow{\sim} \Z$.
+
+For surjectivity of $K_1(\Ccal_r,\isom) \to K_1(K_v) = K_v^\times$, fix any $\theta \in (0, 1]$ and consider the skew embedding $i_\theta \colon M_r(B_1^{K_v}) \hookrightarrow M_r(B_{\ell^r}^2)$, $s \mapsto (1+\theta^r)^{-1/r}(s, \theta s)$, and map $q_\theta \colon M_r(B_{\ell^r}^2) \twoheadrightarrow M_r(B_1^{K_v})$, $(x,y) \mapsto y - \theta x$.
+Clearly $\|i_\theta(s)\|_r^r = (1+\theta^r)^{-1}(1+\theta^r)|s|_v^r = |s|_v^r$, so $i_\theta$ is an exact isometry.
+Moreover, for every $(x,y) \in K_v^2$,
+\[
+  \inf_{t \in K_v}\bigl(|x + t|_v^r + |y + \theta t|_v^r\bigr) \;=\; |y - \theta x|_v^r,
+\]
+with the upper bound attained at $t = -x$ and the lower bound following from $|y - \theta x|_v^r = |(y + \theta t) - \theta(x + t)|_v^r \le |y + \theta t|_v^r + \theta^r|x + t|_v^r \le |y + \theta t|_v^r + |x + t|_v^r$ (since $0 < \theta \le 1$).
+Thus $\sigma_\theta := (M_r(B_1^{K_v}) \xrightarrow{i_\theta} M_r(B_{\ell^r}^2) \xrightarrow{q_\theta} M_r(B_1^{K_v}))$ and the standard split sequence $\sigma_0$ ($i_0(s)=(s,0)$, $q_0(x,y)=y$) are two $2$-simplices in $\isom\, S_2\Ccal_r$ with identical boundary $(d_0, d_1, d_2) = (M_r(B_1^{K_v}), M_r(B_{\ell^r}^2), M_r(B_1^{K_v}))$; gluing them along $\partial\Delta^2$ yields a class $[\sigma_\theta] - [\sigma_0] \in \pi_2(|\isom\, S_\bullet \Ccal_r|) = K_1(\Ccal_r,\isom)$.
+Under $U$, the matrix
+\[
+  M_\theta \;:=\; \begin{pmatrix} (1+\theta^r)^{-1/r} & 0 \\ \theta(1+\theta^r)^{-1/r} & 1 \end{pmatrix} \in \GL_2(K_v)
+\]
+gives an isomorphism $(\id, M_\theta, \id) \colon U(\sigma_0) \xrightarrow{\sim} U(\sigma_\theta)$ in $\mathrm{iso}\, S_2 \Vect_{K_v}^{\mathrm{fd}}$, so $U_*([\sigma_\theta] - [\sigma_0]) = \det(M_\theta)^{\pm 1} = (1+\theta^r)^{\mp 1/r} \in K_1(K_v) = K_v^\times$.
+As $\theta$ varies over $(0,1]$, $(1+\theta^r)^{1/r}$ sweeps $(1, 2^{1/r}]$, which multiplicatively generates all of $\R_{>0}$.
+Combined with $S(K_v)$ from $K_1^{\free,\disc}$, the map $K_1(\Ccal_r,\isom) \to K_1(K_v)$ is surjective.
+\end{proof}
+
+\begin{remark}[Local unframed $K_0$ versus global Arakelov degrees]\label{rem:framed-arakelov}
+Theorem~\ref{thm:waldhausen-k}(ii) highlights a striking contrast: locally in $\Ccal_r$, every rescaled $1$-dimensional ball $M_r(B_{|x|_v}^{K_v})$ is isometric to $M_r(B_1^{K_v})$ (via $v \mapsto xv$), so $K_0(\Ccal_r,\isom) = \Z$ carries no nontrivial radii, while the radial factor $\R_{>0}$ emerges instead inside $K_1(\Ccal_r,\isom)$ via non-split skew extensions $\sigma_\theta$ (even though every automorphism in $\Ccal_r$ has $|\det|_v = 1$).
+Arakelov degrees $\log|x|_v$ appear in degree~$0$ only for \emph{framed} or global objects equipped with a $K$-rational lattice $\Lambda \subset V$ breaking the scaling isometry $v \mapsto xv$---precisely the global adelic Picard group of Section~6.1.
+\end{remark}
+
+\section{Global \texorpdfstring{$r$}{r}-Quasinormed Bundles, Waldhausen \texorpdfstring{$K(\Ocal_K)$}{K(O\_K)}, and the \texorpdfstring{$p = 2$}{p = 2} Arakelov Defect}\label{sec:global-k}
+
+\subsection{Global liquid adelic rings and free-local vector bundles}
+Let $K$ be a number field with ring of integers $\Ocal_K$, finite places $M_K^{\mathrm{fin}}$, archimedean places $M_K^\infty$, and ad\`ele ring $\A_K$.
+Extending the archimedean gluing constructions of Durov \cite{Durov2007} and Connes--Consani \cite{ConnesConsani2016,ConnesConsani2021} to the condensed liquid regime $0 < r \le 1$, define the global compact-adelic liquid $\Gamma$-ring
+\[
+  \Ocal_{\A_K, r} \;:=\; \prod_{\mathfrak{p} \in M_K^{\mathrm{fin}}} \Ocal_{K,\mathfrak{p}} \;\times\; \prod_{v \in M_K^\infty} B_{1,r}^{K_v} \;\in\; \CAlg\bigl(\Cond(\Epa)\bigr),
+\]
+glued to $K$ along $\A_K$ to form the condensed compactified curve $\Xcal_{K,r}^{\mathrm{cond}} := \Spec(K) \sqcup_{\Spec(\A_K)} \Spec(\Ocal_{\A_K,r})$.
+By Theorem~\ref{thm:gln-rigidity}(i), the moduli groupoid $\mathbf{Bun}_n^{\ell^r}(\Xcal_{K,r}^{\mathrm{cond}})$ of rank-$n$ \emph{free-local} (or \emph{$\ell^r$-Arakelov}) vector bundles on $\Xcal_{K,r}^{\mathrm{cond}}$---gluing $K^n$ over $\Spec(K)$ to $\prod_{\mathfrak{p}} \Ocal_{K,\mathfrak{p}}^n \times \prod_{v \mid \infty} M_r(B_{\ell^r}^n)$ along $\A_K^n$---has coarse set of isomorphism classes
+\begin{equation}\label{eq:adelic-lr-bundles}
+  \Bun_n^{\ell^r}\bigl(\Xcal_{K,r}^{\mathrm{cond}}\bigr) \;=\; \GL_n(K) \Big\backslash \GL_n(\A_K) \Big/ \Bigl(\prod_{\mathfrak{p} \in M_K^{\mathrm{fin}}} \GL_n(\Ocal_{K,\mathfrak{p}}) \times \prod_{v \in M_K^\infty} \bigl(S(K_v) \wr S_n\bigr)\Bigr).
+\end{equation}
+In rank $n = 1$, we have $S(K_v) \wr S_1 = S(K_v) = U_1(K_v)$, so \eqref{eq:adelic-lr-bundles} recovers the Arakelov Picard group $\widehat{\operatorname{Pic}}(\overline{\Spec \Ocal_K}) = C_K / \Ocal_{\A_K}^\times$ \cite{GilletSoule1990}.
+For $n \ge 2$, the forgetful map of moduli groupoids from $\mathbf{Bun}_n^{\ell^r}(\Xcal_{K,r}^{\mathrm{cond}})$ to classical Hermitian Arakelov bundles $\mathbf{Bun}_n^{\mathrm{Herm}}(\overline{\Spec \Ocal_K})$ (replacing $S(K_v) \wr S_n$ by $U_n(K_v)$) has compact homogeneous fiber $\prod_{v \mid \infty} U_n(K_v) / (S(K_v) \wr S_n)$, which parameterizes unordered orthonormal frames modulo phases at each archimedean place (a choice of $\ell^r$-axes inside each Hermitian fiber).
+On the coarse double-coset sets \eqref{eq:adelic-lr-bundles}, the fiber over a Hermitian bundle $[g]$ is the quotient of this homogeneous space by the finite automorphism group $\Gamma_g := \GL_n(K) \cap g K_{\mathrm{Herm}} g^{-1}$, where $K_{\mathrm{Herm}} := \prod_{\mathfrak{p}} \GL_n(\Ocal_{K,\mathfrak{p}}) \times \prod_{v \mid \infty} U_n(K_v)$.
+
+\subsection{Global Waldhausen \texorpdfstring{$K(\Ocal_K)$}{K(O\_K)} and the \texorpdfstring{$p = 2$}{p = 2} Arakelov defect}
+We now lift the local Waldhausen category $\Ccal_r$ of Section~5.3 globally to $\Xcal_{K,r}^{\mathrm{cond}}$, defining $\Ccal_{K,r} := \Bun_r(\Xcal_{K,r}^{\mathrm{cond}})$ as the category of \emph{global $r$-quasinormed bundles}:
+\begin{itemize}
+  \item \emph{Objects:} pairs $\overline{\Lambda} = (\Lambda, (\|\cdot\|_v)_{v \in M_K^\infty})$, where $\Lambda \in \Proj^{\mathrm{fg}}(\Ocal_K)$ is a finitely generated projective $\Ocal_K$-module and each $\|\cdot\|_v$ is an $r$-quasinorm on $\Lambda_v := \Lambda \otimes_{\Ocal_K} K_v$ (equivalently, gluing $\Lambda \otimes_{\Ocal_K} K$ to $\prod_{\mathfrak{p}} \Lambda_{\mathfrak{p}} \times \prod_{v \mid \infty} M_r(B_{\Lambda_v})$ along $\A_K$).
+  \item \emph{Morphisms:} $\Ocal_K$-linear maps $f \colon \Lambda \to \Lambda'$ such that $f_v := f \otimes \id_{K_v}$ is a contraction at every $v \in M_K^\infty$ (by Lemma~\ref{lem:auto-linear}, equivalently morphisms of $B_{1,r}^{K_v}$-modules at every $v \mid \infty$).
+  \item \emph{Cofibrations ($\co$):} morphisms $i \colon \overline{\Lambda}_A \to \overline{\Lambda}_B$ such that $i \colon \Lambda_A \hookrightarrow \Lambda_B$ is an admissible monomorphism in $\Proj^{\mathrm{fg}}(\Ocal_K)$ (injective with torsion-free, hence projective, cokernel $\Lambda_B/i(\Lambda_A)$) and $i_v \colon \Lambda_{A,v} \hookrightarrow \Lambda_{B,v}$ is an exact isometry at every $v \in M_K^\infty$.
+\end{itemize}
+We consider two classes of weak equivalences in $\Ccal_{K,r}$: global isometries ($\isom$, i.e., isomorphisms in $\Ccal_{K,r}$) and metric-forgetting algebraic isomorphisms ($w_{\alg}$, i.e., morphisms $f$ whose underlying $\Ocal_K$-module map is an isomorphism).
+
+For any nonzero fractional ideal $\mathfrak{a} \subset K$ and any weight tuple $a = (a_v)_{v \in M_K^\infty} \in \R_{>0}^{M_K^\infty}$, write $\overline{\mathfrak{a}}(a) \in \Ccal_{K,r}$ for $\mathfrak{a}$ equipped with the rescaled archimedean metric $a_v|\cdot|_v$ on $\mathfrak{a} \otimes_{\Ocal_K} K_v \xrightarrow{\sim} K_v$.
+
+\begin{theorem}[Global Waldhausen $K(\Ocal_K)$ and metric collapse of isometric $K_0$]\label{thm:global-waldhausen}
+Let $K$ be a number field and $0 < r \le 1$.
+\begin{enumerate}
+  \item Both $(\Ccal_{K,r}, \co, \isom)$ and $(\Ccal_{K,r}, \co, w_{\alg})$ are Waldhausen categories.
+  \item The metric-forgetting exact functor $U_{\alg} \colon (\Ccal_{K,r}, \co, w_{\alg}) \to (\Proj^{\mathrm{fg}}(\Ocal_K), \mathrm{adm}, \mathrm{iso})$ induces a weak homotopy equivalence of connective algebraic $K$-theory spectra
+  \[
+    K\bigl(\Bun_r(\Xcal_{K,r}^{\mathrm{cond}}),\, w_{\alg}\bigr) \;\xrightarrow{\;\sim\;}\; K(\Ocal_K).
+  \]
+  \item Even with global $\Ocal_K$-lattices present, isometric Waldhausen $K_0$ collapses all archimedean metric data onto the classical Grothendieck group:
+  \[
+    K_0\bigl(\Bun_r(\Xcal_{K,r}^{\mathrm{cond}}),\, \isom\bigr) \;\xrightarrow{\;\sim\;}\; K_0(\Ocal_K) \;=\; \Z \oplus \Cl(K).
+  \]
+  In particular, the continuous Arakelov degree $\widehat{\deg} \colon \widehat{\operatorname{Pic}}(\overline{\Spec \Ocal_K}) \to \R$ does not descend to $K_0(\Bun_r(\Xcal_{K,r}^{\mathrm{cond}}), \isom)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), zero-object maps ($0 \hookrightarrow \overline{\Lambda}$) and isometries are cofibrations, and cofibrations are closed under composition since $\Proj^{\mathrm{fg}}(\Ocal_K)$ is closed under extensions and isometries compose.
+Given a cofibration $i \colon \overline{\Lambda}_A \hookrightarrow \overline{\Lambda}_B$ and any morphism $f \colon \overline{\Lambda}_A \to \overline{\Lambda}_{A'}$ in $\Ccal_{K,r}$, form the $\Ocal_K$-module pushout $\Lambda_{W'} := (\Lambda_B \oplus \Lambda_{A'}) / \{(i(a), -f(a)) : a \in \Lambda_A\}$.
+Injectivity of $i$ implies $i' \colon \Lambda_{A'} \hookrightarrow \Lambda_{W'}$ is injective with cokernel $\Lambda_B / i(\Lambda_A) \in \Proj^{\mathrm{fg}}(\Ocal_K)$, so $\Lambda_{W'} \cong \Lambda_{A'} \oplus (\Lambda_B/i(\Lambda_A)) \in \Proj^{\mathrm{fg}}(\Ocal_K)$ and $i'$ is algebraically admissible.
+At each $v \in M_K^\infty$, tensoring with $K_v$ preserves pushouts, so equipping $\Lambda_{W',v}$ with the pushout $r$-quasinorm \eqref{eq:pushout-rquasinorm} makes $i'_v$ an exact isometry and $\overline{\Lambda}_{W'}$ the categorical pushout in $\Ccal_{K,r}$ by Lemma~\ref{lem:pushout-waldhausen}(ii).
+Gluing holds for $\isom$ by functoriality of \eqref{eq:pushout-rquasinorm} at every $v \in M_K^\infty$, and for $w_{\alg}$ because $U_{\alg}$ preserves pushouts along cofibrations.
+
+For~(ii), fix $q \ge 0$ and any flag $F_\bullet = (0 \hookrightarrow \Lambda_1 \hookrightarrow \dots \hookrightarrow \Lambda_q)$ in $\mathrm{iso}\, S_q \Proj^{\mathrm{fg}}(\Ocal_K)$.
+Because $K_v$ is flat over the domain $\Ocal_K$, we have $(\Lambda_j/\Lambda_i) \otimes_{\Ocal_K} K_v \cong \Lambda_{j,v}/\Lambda_{i,v}$.
+For any nested subspaces $A \subset B \subset C$ with a single $r$-quasinorm on $C$, the induced map $B/A \hookrightarrow C/A$ is an exact isometry, $(C/A)/(B/A) \cong C/B$ isometrically, and any contraction on $C$ induces contractions on all subquotients $B/A$.
+Since $U_{\alg,q}$ is faithful and each cofibration is isometric at every $v \in M_K^\infty$, the comma category $(U_{\alg,q} \downarrow F_\bullet)$ is equivalent to the finite product poset $\prod_{v \in M_K^\infty} \mathcal{P}_r(\Lambda_{q,v})$.
+Each factor is nonempty and directed (Lemma~\ref{lem:pushout-waldhausen}(i)), so their finite product is nonempty and directed and hence has contractible nerve.
+Quillen's Theorem~A \cite[Section~1]{Quillen1973} and Waldhausen's delooping and comparison with Quillen $K$-theory \cite[Sections~1.3 and~1.9]{Waldhausen1985} give $K(\Ccal_{K,r}, w_{\alg}) \xrightarrow{\sim} K(\Ocal_K)$.
+
+For~(iii), let $\mathfrak{a} \subset K$ be any nonzero fractional ideal, $a \in \R_{>0}^{M_K^\infty}$ any weight tuple, and $c \in (1, 2^{1/r}]^{M_K^\infty}$.
+Set $\theta_v := (c_v^r - 1)^{1/r} \in (0, 1]$ for each $v \in M_K^\infty$, and consider $\overline{\Lambda}_B := \overline{\mathfrak{a}}(a) \oplus_r \overline{\mathfrak{a}}(a\theta)$ (underlying $\Ocal_K$-module $\mathfrak{a} \oplus \mathfrak{a}$, norm $(a_v^r|x|_v^r + a_v^r\theta_v^r|y|_v^r)^{1/r}$ at $v$).
+The standard split sequence gives $[\overline{\Lambda}_B] = [\overline{\mathfrak{a}}(a)] + [\overline{\mathfrak{a}}(a\theta)]$ in $K_0(\Ccal_{K,r}, \isom)$.
+On the other hand, consider the split exact diagonal sequence $0 \to \mathfrak{a} \xrightarrow{x \mapsto (x,x)} \mathfrak{a} \oplus \mathfrak{a} \xrightarrow{q} \mathfrak{a} \to 0$, where $q(x,y) := y - x$.
+At every $v \in M_K^\infty$, the restricted norm on the diagonal satisfies $\|(x,x)\|_v = a_v(1 + \theta_v^r)^{1/r}|x|_v = a_v c_v |x|_v$, identifying the subobject isometrically with $\overline{\mathfrak{a}}(ac)$.
+Every coset $[(x,y)] \in K_v^2/K_v(1,1)$ equals $[(0, y-x)]$ with $q(x,y) = y - x = q(0, y-x)$, and on $[(0,y)]$ the quotient norm satisfies
+\[
+  \inf_{t \in K_v}\bigl(a_v^r|t|_v^r + a_v^r\theta_v^r|y + t|_v^r\bigr)
+  \;=\; a_v^r \inf_{t \in K_v}\bigl(|t|_v^r + |\theta_v y + \theta_v t|_v^r\bigr)
+  \;=\; (a_v\theta_v)^r |y|_v^r
+\]
+by the skew-quotient identity proved in Theorem~\ref{thm:waldhausen-k}(ii) (applied to $(0, \theta_v y)$ with slope $\theta_v \in (0,1]$), identifying the quotient isometrically with $\overline{\mathfrak{a}}(a\theta)$.
+Thus $[\overline{\Lambda}_B] = [\overline{\mathfrak{a}}(ac)] + [\overline{\mathfrak{a}}(a\theta)]$ in $K_0(\Ccal_{K,r},\isom)$.
+Canceling $[\overline{\mathfrak{a}}(a\theta)]$ yields $[\overline{\mathfrak{a}}(ac)] = [\overline{\mathfrak{a}}(a)]$ for all $a \in \R_{>0}^{M_K^\infty}$ and $c \in (1, 2^{1/r}]^{M_K^\infty}$.
+Applying this identity to $ad^{-1}$ gives $[\overline{\mathfrak{a}}(acd^{-1})] = [\overline{\mathfrak{a}}(a)]$ for all $c, d \in (1, 2^{1/r}]^{M_K^\infty}$.
+The ratio set $(2^{-1/r}, 2^{1/r})^{M_K^\infty}$ is an open neighborhood of $1$ in $\R_{>0}^{M_K^\infty}$ and hence multiplicatively generates the entire group $\R_{>0}^{M_K^\infty}$ (for any $a$, pick $N \ge 1$ with $a_v^{1/N} \in (2^{-1/r}, 2^{1/r})$ for all $v$ and factor $a^{1/N} = cd^{-1}$), proving $[\overline{\mathfrak{a}}(a)] = [\overline{\mathfrak{a}}(1)]$ for every $a \in \R_{>0}^{M_K^\infty}$.
+
+Next, for any $\alpha \in K^\times$, multiplication by $\alpha$ gives an $\Ocal_K$-isomorphism $\mathfrak{a} \xrightarrow{\sim} \alpha\mathfrak{a}$ satisfying $|\alpha x|_v = |\alpha|_v|x|_v$ at every $v \in M_K^\infty$, hence an exact isometry $\overline{\mathfrak{a}}(|\alpha|) \xrightarrow{\sim} \overline{\alpha\mathfrak{a}}(1)$ in $\Ccal_{K,r}$ (where $|\alpha| := (|\alpha|_v)_{v \in M_K^\infty}$).
+By metric invariance, $[\overline{\alpha\mathfrak{a}}(1)] = [\overline{\mathfrak{a}}(|\alpha|)] = [\overline{\mathfrak{a}}(1)]$, so $[\overline{\mathfrak{a}}(1)]$ depends only on the ideal class $[\mathfrak{a}] \in \Cl(K)$.
+Note also that every $r$-quasinorm on the $1$-dimensional $K_v$-vector space $\mathfrak{a} \otimes_{\Ocal_K} K_v \cong K_v$ has the form $a_v|\cdot|_v$ ($a_v := \|1\|_v > 0$).
+For any nonzero fractional ideals $\mathfrak{a}, \mathfrak{b}$, transporting the norm of $\overline{\mathfrak{a}}(1) \oplus_r \overline{\mathfrak{b}}(1)$ along the Steinitz isomorphism $\mathfrak{a} \oplus \mathfrak{b} \xrightarrow{\sim} \Ocal_K \oplus \mathfrak{a}\mathfrak{b}$ and filtering by $\Ocal_K \hookrightarrow \Ocal_K \oplus \mathfrak{a}\mathfrak{b} \twoheadrightarrow \mathfrak{a}\mathfrak{b}$ yields the Steinitz relation $[\overline{\mathfrak{a}}(1)] + [\overline{\mathfrak{b}}(1)] = [\overline{\Ocal}_K(a')] + [\overline{\mathfrak{a}\mathfrak{b}}(b')] = [\overline{\Ocal}_K(1)] + [\overline{\mathfrak{a}\mathfrak{b}}(1)]$.
+
+We may therefore define a group homomorphism $\psi \colon \Z \oplus \Cl(K) \to K_0(\Ccal_{K,r},\isom)$ by $\psi(n, [\mathfrak{a}]) := (n - 1)[\overline{\Ocal}_K(1)] + [\overline{\mathfrak{a}}(1)]$ (well-defined on $\Cl(K)$, additive by the Steinitz relation, with $\psi(0,[\Ocal_K]) = 0$).
+Clearly $U_{\alg,*} \circ \psi = \id$.
+Conversely, for any $\overline{\Lambda} \in \Ccal_{K,r}$ of rank $n \ge 1$ (rank~$0$ being trivial), since $\Ocal_K$ is a Dedekind domain, $\Lambda$ admits a filtration $0 = \Lambda_0 \subset \Lambda_1 \subset \dots \subset \Lambda_n = \Lambda$ with nonzero fractional-ideal quotients $\Lambda_j/\Lambda_{j-1} \cong \mathfrak{a}_j$; endowing each step with restricted and quotient $r$-quasinorms and iterating the Steinitz relation yields
+\[
+  [\overline{\Lambda}] \;=\; \sum_{j=1}^n [\overline{\mathfrak{a}}_j(a_j)] \;=\; \sum_{j=1}^n [\overline{\mathfrak{a}}_j(1)] \;=\; (n - 1)[\overline{\Ocal}_K(1)] + [\overline{\mathfrak{a}_1\cdots\mathfrak{a}_n}(1)] \;=\; \psi\bigl(U_{\alg,*}([\overline{\Lambda}])\bigr).
+\]
+Thus $U_{\alg,*} \colon K_0(\Ccal_{K,r},\isom) \xrightarrow{\sim} K_0(\Ocal_K) = \Z \oplus \Cl(K)$ is an isomorphism.
+\end{proof}
+
+Why did the diagonal sequence on $(\Ocal_K^2, \|\cdot\|_r)$ destroy Arakelov degree in Theorem~\ref{thm:global-waldhausen}(iii), whereas classical Hermitian Arakelov $K_0$ preserves $\widehat{\deg}$?
+For any $p \in [r,\infty]$, equip $\Ocal_K^2$ at each archimedean place $v \in M_K^\infty$ with the $\ell^p$-quasinorm $\|\cdot\|_{p,v}$, and consider the canonical diagonal short exact sequence $0 \to \Ocal_K(1,1) \hookrightarrow \Ocal_K^2 \twoheadrightarrow \Ocal_K \to 0$ with restricted sublattice norm on $\Ocal_K(1,1)$ and quotient norm
+\[
+  \|[(0,1)]\|_{p,v}^{\mathrm{quot}} \;:=\; \inf_{t \in K_v} \|(t, 1+t)\|_{p,v}
+\]
+on the generator $[(0,1)]$ of the quotient.
+Define the \emph{multiplicative diagonal Arakelov defect} at $v$ by $d_p := \|(1,1)\|_{p,v} \cdot \|[(0,1)]\|_{p,v}^{\mathrm{quot}}$.
+Evaluating $d_p$ across the entire admissible phase $p \in [r,\infty]$ gives a sharp second characterization of the Euclidean line $p = 2$.
+
+\begin{theorem}[Exact $p = 2$ characterization of Arakelov-degree additivity]\label{thm:p2-arakelov-defect}
+Let $K$ be a number field, $0 < r \le 1$, and $p \in [r, \infty]$.
+At every archimedean place $v \in M_K^\infty$, the multiplicative diagonal Arakelov defect $d_p$ is given identically by
+\[
+  d_p \;=\;
+  \begin{cases}
+    2^{1/p} & \text{if } r \le p \le 1,\\
+    2^{\frac{2}{p} - 1} & \text{if } 1 \le p < \infty,\\
+    \tfrac{1}{2} & \text{if } p = \infty.
+  \end{cases}
+\]
+Consequently, $d_p = 1$ (equivalently, the logarithmic defect $\log d_p$ vanishes) if and only if $p = 2$.
+\end{theorem}
+
+\begin{proof}
+Clearly $\|(1,1)\|_{p,v} = 2^{1/p}$ for $p < \infty$ and $\|(1,1)\|_{\infty,v} = 1$.
+We evaluate $\|[(0,1)]\|_{p,v}^{\mathrm{quot}} = \inf_{t \in K_v}\|(t, 1+t)\|_{p,v}$ in the three regimes:
+\begin{itemize}
+  \item \emph{Case\ $r \le p \le 1$.} Taking $x = 0$, $y = 1$, $\theta = 1$, and exponent $p \in (0,1]$ in the skew-quotient identity of Theorem~\ref{thm:waldhausen-k}(ii) gives $\inf_{t \in K_v}(|t|_v^p + |1+t|_v^p) = 1$, so $\|[(0,1)]\|_{p,v}^{\mathrm{quot}} = 1$ and $d_p = 2^{1/p} \ge 2 > 1$.
+  \item \emph{Case\ $1 \le p < \infty$.} Setting $t = -\tfrac{1}{2}$ yields $|-\tfrac{1}{2}|_v^p + |\tfrac{1}{2}|_v^p = 2^{1-p}$. Conversely, for any $t \in K_v$, $1 = |(1+t) - t|_v \le |t|_v + |1+t|_v$; by convexity of $s \mapsto s^p$ on $\R_{\ge 0}$,
+  \[
+    2^{1-p} \;\le\; 2^{1-p}\bigl(|t|_v + |1+t|_v\bigr)^p \;\le\; |t|_v^p + |1+t|_v^p.
+  \]
+  Hence $\|[(0,1)]\|_{p,v}^{\mathrm{quot}} = 2^{1/p - 1}$ and $d_p = 2^{1/p} \cdot 2^{1/p - 1} = 2^{2/p - 1}$, which equals $1$ if and only if $2/p - 1 = 0$, i.e., $p = 2$.
+  \item \emph{Case\ $p = \infty$.} Setting $t = -\tfrac{1}{2}$ gives $\max(|-\tfrac{1}{2}|_v, |\tfrac{1}{2}|_v) = \tfrac{1}{2}$, while for any $t \in K_v$, $1 \le |t|_v + |1+t|_v \le 2\max(|t|_v, |1+t|_v)$, giving $\|[(0,1)]\|_{\infty,v}^{\mathrm{quot}} = \tfrac{1}{2}$ and $d_\infty = \tfrac{1}{2} \neq 1$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Dual uniqueness of the Euclidean line $p = 2$ and Gillet--Soul\'e $\widehat{K}_0$]\label{rem:dual-p2}
+Combining Theorem~\ref{thm:gln-rigidity}(ii) with Theorem~\ref{thm:p2-arakelov-defect} shows that the singular Euclidean line $p = 2$ inside the $B_{1,r}^{K_v}$-module phase diagram (Figure~\ref{fig:lp-phase-balls}) is simultaneously isolated by two independent rigidities: it is the unique exponent where $\Aut^{\mathrm{cond}}_{B_{1,r}^{K_v}}(M_r(B_{\ell^p}^n))$ jumps from $S(K_v) \wr S_n$ to $U_n(K_v)$, and it is the unique exponent where the logarithmic diagonal Arakelov defect $\log d_p$ vanishes (i.e., $d_p = 1$) on isometric short exact sequences.
+Indeed, for weighted Hermitian ($p = 2$) norms $\sqrt{a^2|x|^2 + b^2|y|^2}$ on $\Ocal_K^2$, the diagonal sublattice norm $\sqrt{a^2 + b^2}$ and quotient norm $ab/\sqrt{a^2 + b^2}$ multiply to $ab$ identically (recovering additivity of $\widehat{\deg}$ in Gillet--Soul\'e's Hermitian arithmetic $K$-theory $\widehat{K}_0(\overline{\Spec \Ocal_K}) \cong \Z \oplus \widehat{\operatorname{Pic}}(\overline{\Spec \Ocal_K})$ \cite[Section~6]{GilletSoule1990CC}; see also \cite{GilletSoule1990}), whereas for every $p \neq 2$ the nonzero secondary defect $\log d_p$ obstructs additivity of $\widehat{\deg}$ on isometric short exact sequences (and inside $\Ccal_{K,r}$, where $p = r \le 1$ is present, collapses isometric $K_0$ completely onto $\Z \oplus \Cl(K)$ by Theorem~\ref{thm:global-waldhausen}(iii)).
+\end{remark}
+
+\subsection{Global adelic monoid \texorpdfstring{$\THH$}{THH} and effective Arakelov divisor orbits}
+We next unify the finite-prime cyclic orbits $B(\Z/n\Z)$ of Hesselholt--Madsen \cite{HesselholtMadsen1997} and our archimedean radial orbits $B(\R^\disc/\Z\lambda)$ of Theorem~\ref{thm:radial-thh} inside a single global $S^1$-equivariant spectrum over $\Sph$.
+Let
+\[
+  J_K^{\le 1} \;:=\; \bigl\{x = (x_w)_{w \in M_K} \in \A_K^\times : |x_w|_w \le 1 \text{ for all } w \in M_K\bigr\} \;\subset\; \A_K^\times
+\]
+be the multiplicative monoid of integral id\`eles.
+Choosing a uniformizer $\varpi_{\mathfrak{p}} \in \Ocal_{K,\mathfrak{p}}$ at every finite prime $\mathfrak{p} \in M_K^{\mathrm{fin}}$ and polar coordinates $e^{-u_v}\zeta_v$ at every archimedean place $v \in M_K^\infty$ gives an isomorphism of commutative discrete monoids
+\[
+  J_K^{\le 1,\disc} \;\cong\; \Div^+_{\mathrm{Ar}}(K)^\disc \times \Ocal_{\A_K}^{\times,\disc},
+\]
+where $\Ocal_{\A_K}^\times := \prod_{\mathfrak{p} \in M_K^{\mathrm{fin}}} \Ocal_{K,\mathfrak{p}}^\times \times \prod_{v \in M_K^\infty} S(K_v)$ is the adelic unit group and
+\[
+  \Div^+_{\mathrm{Ar}}(K) \;:=\; \Bigl(\bigoplus_{\mathfrak{p} \in M_K^{\mathrm{fin}}} \N\Bigr) \times \Bigl(\prod_{v \in M_K^\infty} \R_{\ge 0}\Bigr)
+\]
+is the additive monoid of \emph{effective Arakelov divisors} $D = \sum_{\mathfrak{p}} n_{\mathfrak{p}}\mathfrak{p} + \sum_{v \mid \infty} u_v v$ ($n_{\mathfrak{p}} \in \N$ almost all zero, $u_v \in \R_{\ge 0}$).
+For each $D \in \Div^+_{\mathrm{Ar}}(K)$, let $S_D := \{\mathfrak{p} \in M_K^{\mathrm{fin}} : n_{\mathfrak{p}} > 0\}$ (a finite set) and $T_D := \{v \in M_K^\infty : u_v > 0\}$ denote its finite and archimedean supports, and write $B^{\mathrm{cyc}}_D(\Div^+_{\mathrm{Ar}}(K)^\disc)$ for the degree-$D$ cyclic bar component.
+Let $p_{\mathrm{Ar}} \colon (J_K^{\le 1,\disc})_+ \twoheadrightarrow (\Ocal_{\A_K}^{\times,\disc})_+$ be the augmentation sending $D = 0$ identically to $\Ocal_{\A_K}^{\times,\disc}$ and all $D \neq 0$ to $0$.
+
+\begin{theorem}[Global adelic periodic-orbit decomposition over $\Div^+_{\mathrm{Ar}}(K)$]\label{thm:global-adelic-orbits}
+Let $K$ be a number field.
+\begin{enumerate}
+  \item In $\CycSp$, the augmentation $p_{\mathrm{Ar}}$ induces a canonical coarse two-term splitting
+  \[
+    \THH\bigl(\Sph[J_K^{\le 1,\disc}]\bigr) \;\simeq\; \THH\bigl(\Sph[\Ocal_{\A_K}^{\times,\disc}]\bigr) \;\oplus\; \operatorname{fib}\bigl(\THH(\Sph[p_{\mathrm{Ar}}])\bigr).
+  \]
+  In $\Sp^{BS^1}$, the positive-divisor fiber carries a canonical $\Div^+_{\mathrm{Ar}}(K)$-grading; upon choosing uniformizers $(\varpi_{\mathfrak{p}})_{\mathfrak{p} \in M_K^{\mathrm{fin}}}$, it decomposes over all nonzero effective Arakelov divisors as
+  \[
+    \operatorname{fib}\bigl(\THH(\Sph[p_{\mathrm{Ar}}])\bigr) \;\simeq\; \bigoplus_{D \in \Div^+_{\mathrm{Ar}}(K) \setminus \{0\}} \Sigma^\infty_+\Bigl(L\bigl(B\Ocal_{\A_K}^{\times,\disc}\bigr) \times B^{\mathrm{cyc}}_D\bigl(\Div^+_{\mathrm{Ar}}(K)^\disc\bigr)\Bigr).
+  \]
+  \item For every nonzero effective Arakelov divisor $D = \sum_{\mathfrak{p} \in S_D} n_{\mathfrak{p}}\mathfrak{p} + \sum_{v \in T_D} u_v v \in \Div^+_{\mathrm{Ar}}(K) \setminus \{0\}$, the natural inclusion induces an $S^1$-equivariant weak equivalence
+  \[
+    B^{\mathrm{cyc}}_D\bigl(\Div^+_{\mathrm{Ar}}(K)^\disc\bigr) \;\xrightarrow{\;\sim\;}\; B^{\mathrm{cyc}}_D\bigl(\Z^{S_D} \times (\R^\disc)^{T_D}\bigr) \;\cong\; B\bigl(\Z^{S_D} \times (\R^\disc)^{T_D}\bigr),
+  \]
+  where $S^1$ acts on $B(\Z^{S_D} \times (\R^\disc)^{T_D})$ with basepoint monodromy $D$, and the $S^1$-homotopy quotient is the global periodic-orbit classifying space
+  \[
+    B^{\mathrm{cyc}}_D\bigl(\Div^+_{\mathrm{Ar}}(K)^\disc\bigr)_{hS^1} \;\simeq\; B\Bigl(\bigl(\Z^{S_D} \times (\R^\disc)^{T_D}\bigr) \big/ \Z \cdot D\Bigr),
+  \]
+  specializing to Hesselholt--Madsen's $B(\Z/n\Z)$ for $D = n\mathfrak{p}$ and to Theorem~\ref{thm:radial-thh}(iv)'s $B(\R^\disc/\Z u)$ for $D = u \cdot v$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) follows identically to Theorem~\ref{thm:radial-thh}(iii): $\Sph[p_{\mathrm{Ar}}]$ splits the unit inclusion $\Sph[\Ocal_{\A_K}^{\times,\disc}] \hookrightarrow \Sph[J_K^{\le 1,\disc}]$ in $\CAlg(\Sp)$, yielding the canonical two-term retract in $\CycSp$.
+Under the chosen uniformizers $(\varpi_{\mathfrak{p}})$, the monoid isomorphism $J_K^{\le 1,\disc} \cong \Ocal_{\A_K}^{\times,\disc} \times \Div^+_{\mathrm{Ar}}(K)^\disc$ yields an $S^1$-equivariant weak equivalence $B^{\mathrm{cyc}}(J_K^{\le 1,\disc}) \simeq L(B\Ocal_{\A_K}^{\times,\disc}) \times B^{\mathrm{cyc}}(\Div^+_{\mathrm{Ar}}(K)^\disc)$, which splits in $\Sp^{BS^1}$ by total divisor $D \in \Div^+_{\mathrm{Ar}}(K)$ (with $B^{\mathrm{cyc}}_0(\Div^+_{\mathrm{Ar}}(K)^\disc) = \{*\}$).
+
+For~(ii), write $\bigoplus_{\mathfrak{p} \in M_K^{\mathrm{fin}}} \N = \varinjlim_S \N^S$ as the filtered colimit over finite subsets $S \subset M_K^{\mathrm{fin}}$ containing $S_D$.
+Because $M_K^\infty$ is finite and $B^{\mathrm{cyc}}$ preserves both finite products and filtered colimits, for every $D \neq 0$ we have
+\[
+  B^{\mathrm{cyc}}_D\bigl(\Div^+_{\mathrm{Ar}}(K)^\disc\bigr)
+  \;\cong\; \prod_{\mathfrak{p} \in S_D} B^{\mathrm{cyc}}_{n_{\mathfrak{p}}}(\N) \;\times\; \prod_{v \in T_D} B^{\mathrm{cyc}}_{u_v}\bigl(\R_{\ge 0}^\disc\bigr)
+\]
+(all zero-degree factors $\mathfrak{p} \notin S_D$ and $v \notin T_D$ being points $\{*\}$).
+By Hesselholt--Madsen \cite[Section~7.1]{HesselholtMadsen1997} on each finite prime $\mathfrak{p} \in S_D$ and Theorem~\ref{thm:radial-thh}(ii) on each archimedean place $v \in T_D$, the product inclusion into $B^{\mathrm{cyc}}_D(\Z^{S_D} \times (\R^\disc)^{T_D}) \cong B(\Z^{S_D} \times (\R^\disc)^{T_D})$ is an $S^1$-equivariant map inducing a weak equivalence of underlying spaces, under which the cyclic basepoint orbit $(0, D)$ traces $+D$ simultaneously in every coordinate, giving basepoint monodromy $\partial(1) = \pm D \in \Z^{S_D} \times (\R^\disc)^{T_D}$.
+Because $\Z^{S_D} \times (\R^\disc)^{T_D}$ is torsion-free and $D \neq 0$, the connecting map $\partial \colon \pi_2(BS^1) = \Z \to \Z^{S_D} \times (\R^\disc)^{T_D}$ is injective with image $\Z \cdot D$, so the homotopy long exact sequence of the Borel fibration yields $B^{\mathrm{cyc}}_D(\Div^+_{\mathrm{Ar}}(K)^\disc)_{hS^1} \simeq B((\Z^{S_D} \times (\R^\disc)^{T_D}) / \Z \cdot D)$.
+\end{proof}
+
+\subsection{The \texorpdfstring{$p = 2$}{p = 2} pushout obstruction and discrete two-chart \texorpdfstring{$\THH$}{THH}}
+We conclude our global analysis by recording two sharp structural obstructions that pinpoint the exact boundary between discrete $\Gamma$-ring algebra and non-discrete condensed geometry.
+
+First, while Theorem~\ref{thm:p2-arakelov-defect} isolates $p = 2$ as the unique exponent where the diagonal Arakelov defect vanishes (preserving $\widehat{\deg}$ on isometric short exact sequences), the isometric Waldhausen pushout of Lemma~\ref{lem:pushout-waldhausen}(ii) relies critically on the $r$-triangle inequality ($0 < r \le 1$) and breaks at $p = 2$.
+Second, for a number field $K$, $0 < r < 1$, and any finite set of places $S = S_{\mathrm{fin}} \cup M_K^\infty$ containing all archimedean places, write $\A_{K,S} := \prod_{\mathfrak{p} \in S_{\mathrm{fin}}} K_{\mathfrak{p}} \times \prod_{v \in M_K^\infty} K_v$, and form the discrete two-chart adelic $\THH$ pullback in $\CycSp$:
+\[
+  \THH\bigl(\Xcal_{K,S,r}^{\circ,\disc}\bigr)
+  \;:=\;
+  \THH(H K) \;\times_{\THH(H \A_{K,S})}\; \THH\Bigl(\prod_{\mathfrak{p} \in S_{\mathrm{fin}}} H\Ocal_{K,\mathfrak{p}} \;\times\; \prod_{v \in M_K^\infty} \Sigma^\infty \mathring{B}_{1,r}^{K_v,\disc}\Bigr),
+\]
+together with the purely algebraic finite-place pullback
+\[
+  \THH^{\mathrm{fin}}_{K,S}
+  \;:=\;
+  \THH(H K) \;\times_{\THH(H \A_{K,S})}\; \Bigl(\prod_{\mathfrak{p} \in S_{\mathrm{fin}}} \THH(H\Ocal_{K,\mathfrak{p}}) \;\times\; \prod_{v \in M_K^\infty} \THH(H K_v)\Bigr).
+\]
+
+\begin{theorem}[$p = 2$ pushout obstruction and discrete two-chart $\THH$ decoupling]\label{thm:two-chart-p2-dichotomy}
+Let $K$ be a number field, $K_v \in \{\R,\C\}$, and $0 < r < 1$.
+\begin{enumerate}
+  \item Equipping the algebraic pushout $(K_v \oplus_2 K_v) / \{(a, -a) : a \in K_v\}$ of $\id_{K_v}$ along $\id_{K_v}$ with the Hilbert-space quotient norm (the $p = 2$ analogue of \eqref{eq:pushout-rquasinorm}) yields
+  \[
+    \inf_{a \in K_v}\bigl(|a|_v^2 + |c - a|_v^2\bigr) \;=\; \frac{1}{2}\,|c|_v^2 \qquad (c \in K_v),
+  \]
+  so the induced map $c \mapsto [0, c]$ contracts every nonzero vector by $2^{-1/2}$ and fails to be an isometry.
+  Moreover, in the category of finite-dimensional Hilbert spaces over $K_v$ and linear contractions, even the categorical binary coproduct $K_v \sqcup K_v$ (pushout along $0 \hookrightarrow K_v$) does not exist.
+  \item For every finite set of places $S = S_{\mathrm{fin}} \cup M_K^\infty$, there is a canonical equivalence in $\CycSp$,
+  \[
+    \THH\bigl(\Xcal_{K,S,r}^{\circ,\disc}\bigr)
+    \;\xrightarrow{\;\sim\;}\;
+    \THH^{\mathrm{fin}}_{K,S} \;\oplus\; \bigoplus_{v \in M_K^\infty} \Sigma^\infty_+\Bigl(L\bigl(B S(K_v)^\disc\bigr)\Bigr),
+  \]
+  under which each real place $v$ contributes a cyclotomic direct summand $\Sigma^\infty_+(L(\R\mathbb{P}^\infty))$ (with underlying spectrum $\Sigma^\infty_+(\mu_2 \times \R\mathbb{P}^\infty)$), while the discrete boundary factors $\Sph[S(K_v)^\disc]$ map to $0$ in $H K_v$ and decouple from $K^\times$ in the pullback.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), for any $c, a \in K_v$ the triangle inequality $|c|_v \le |a|_v + |c - a|_v$ and the algebraic identity $(|a|_v + |c - a|_v)^2 + (|a|_v - |c - a|_v)^2 = 2(|a|_v^2 + |c - a|_v^2)$ give $|a|_v^2 + |c - a|_v^2 \ge \tfrac12 |c|_v^2$, with equality achieved at $a = c/2$.
+Hence $\|(0, c)\|_{\mathrm{quot}} = 2^{-1/2} |c|_v < |c|_v$ for every $c \neq 0$, showing that the $p = 2$ quotient-of-direct-sum formula fails to preserve isometries.
+For the nonexistence of the coproduct $K_v \sqcup K_v$, suppose $(W, \|\cdot\|_W)$ with linear contractions $j_1, j_2 \colon K_v \to W$ were universal for pairs of contractions into Hilbert spaces.
+Testing universality against the pairs $(1, 1) \colon K_v \times K_v \to K_v$ and $(1, -1) \colon K_v \times K_v \to K_v$ produces contractions $\phi_\pm \colon W \to K_v$ sending $j_1(1) \pm j_2(1) \mapsto 2$, forcing $\|j_1(1) + j_2(1)\|_W \ge 2$ and $\|j_1(1) - j_2(1)\|_W \ge 2$.
+By the parallelogram law on the Hilbert space $W$ and $\|j_i(1)\|_W \le 1$, this yields the contradiction
+\[
+  4 \;\ge\; 2\|j_1(1)\|_W^2 + 2\|j_2(1)\|_W^2 \;=\; \|j_1(1) + j_2(1)\|_W^2 + \|j_1(1) - j_2(1)\|_W^2 \;\ge\; 2^2 + 2^2 \;=\; 8.
+\]
+
+For~(ii), by Theorem~\ref{thm:boundary-obstruction}(i), for each $v \in M_K^\infty$ we have $\Sigma^\infty \mathring{B}_{1,r}^{K_v,\disc} \xrightarrow{\sim} \Sph[S(K_v)^\disc] \times H K_v$ in $\CAlg(\Sp)$, under which the localization map $\mathring{B}_{1,r}^{K_v,\disc} \hookrightarrow h K_v$ becomes the second projection $\mathrm{pr}_2 \colon \Sph[S(K_v)^\disc] \times H K_v \to H K_v$.
+Because $\THH$ preserves finite products of $E_\infty$-ring spectra in $\CAlg(\CycSp)$ and the induced map on $\THH$ annihilates the factor $\prod_{v \in M_K^\infty} \THH(\Sph[S(K_v)^\disc])$ into $\THH(H \A_{K,S})$, the fiber product in $\CycSp$ splits canonically as the direct sum of $\THH^{\mathrm{fin}}_{K,S}$ and $\prod_{v \in M_K^\infty} \THH(\Sph[S(K_v)^\disc]) \simeq \bigoplus_{v \in M_K^\infty} \Sigma^\infty_+(L(B S(K_v)^\disc))$ (since $M_K^\infty$ is finite and $\CycSp$ is stable).
+\end{proof}
+
+\begin{remark}[Why both $0 < r < 1$ and condensed topology are indispensable]\label{rem:why-condensed-indispensable}
+Theorems~\ref{thm:idempotent-cleavage}, \ref{thm:boundary-obstruction}, and~\ref{thm:two-chart-p2-dichotomy} expose an exact trichotomy for archimedean $\Gamma$-rings.
+At the convex boundary $r = 1$, discrete stabilization collapses completely to $H K_v$.
+In the discrete liquid regime $0 < r < 1$, stabilization preserves spherical boundary torsion ($\Sigma^\infty \mathring{B}_{1,r}^{K_v,\disc} \simeq \Sph[S(K_v)^\disc] \times H K_v$, with the closed ball adding $\Sigma^\infty Q_{v,r}$), but the discrete wedge split $B_{1,r}^{K_v,\disc} = \fs[S(K_v)^\disc] \vee \fm_{v,r}^\disc$ decouples $S(K_v)$ from $K_v$ in the two-chart pullback.
+In the condensed category $\Cond(\Epa)$ equipped with the Euclidean topology, by contrast, $S(K_v) = \partial \fm_{v,r}$ is not clopen in $B_{1,r}^{K_v}$ (the same topological connectedness obstruction that killed continuous residue retracts in Theorem~\ref{thm:residue-retract}(iv)), so the discrete wedge decomposition $B_{1,r}^{K_v} = \fs[S(K_v)] \vee \fm_{v,r}$ cannot occur in $\Cond(\Epa)$, obstructing this direct-product decoupling at the $\Gamma$-ring level.
+\end{remark}
+
+\subsection{Three concrete open problems}
+Staying strictly inside $\Gamma$-rings and $\Sph$-algebras isolates three sharp mathematical problems that do not reduce to classical $\C$-linear analysis:
+
+\begin{enumerate}
+  \item \emph{Hermitian ($p = 2$) arithmetic $K$-theory fiber and Borel regulators.}
+  Theorem~\ref{thm:p2-arakelov-defect} and Theorem~\ref{thm:two-chart-p2-dichotomy}(i) show that $p = 2$ uniquely restores additivity of $\widehat{\deg}$ (and Gillet--Soul\'e's $\widehat{K}_0$) while obstructing general isometric pushouts and coproducts.
+  Working directly with exact sequences of Hermitian vector bundles (as in Gillet--Soul\'e's arithmetic $K$-theory, bypassing general isometric pushouts, and comparing the discrete versus continuous metric topologies on $\GL_n(K_v)/U_n(K_v)$) to relate higher relative arithmetic $K$-groups over $K(\Ocal_K)$ to Borel's odd-degree regulators $K_{2m-1}(\Ocal_K) \to \R$ remains open.
+
+  \item \emph{Non-discrete condensed stabilization $\Sigma^\infty_{\mathrm{cond}}(B_{1,r}^{K_v})$ and condensed $\THH$.}
+  Theorem~\ref{thm:boundary-obstruction} completely resolves the discrete boundary complement $I[(1-e)^{-1}] \simeq \Sigma^\infty(Q_{v,r}) \not\simeq 0$ and the open-interior cleavage $\Sigma^\infty \mathring{B}_{1,r}^{K_v,\disc} \xrightarrow{\sim} \Sph[S(K_v)^\disc] \times H K_v$.
+  Constructing the non-discrete condensed stabilization $\Sigma^\infty_{\mathrm{cond}}(B_{1,r}^{K_v})$ in condensed spectra (where $S(K_v)$ remains topologically glued to $\fm_{v,r}$ by Remark~\ref{rem:why-condensed-indispensable}) and computing its condensed $\THH^{\mathrm{cond}}(B_{1,r}^{K_v})$ as $r \nearrow 1$ remains open.
+
+  \item \emph{Coupled global condensed $\THH$ and $\TC$ of $\Xcal_{K,r}^{\mathrm{cond}}$.}
+  Theorem~\ref{thm:global-adelic-orbits} unifies finite and archimedean periodic orbits on $J_K^{\le 1}$ over $\Div^+_{\mathrm{Ar}}(K)$, while Theorem~\ref{thm:two-chart-p2-dichotomy}(ii) shows that the naive discrete two-chart pullback decouples the archimedean boundary from $K^\times$.
+  Forming the non-discrete condensed two-chart pullback for $\THH^{\mathrm{cond}}(\Xcal_{K,r}^{\mathrm{cond}})$ (coupling Hesselholt--Madsen's $\THH(\Ocal_{K,\mathfrak{p}})$, the radial orbits $B(\R^\disc/\Z\lambda)$, and the non-split archimedean extension of $S(K_v)$ by $K_v$) and testing whether its $S^1$-Tate cohomology carries a global arithmetic trace formula over $\Sph$ remains open.
+\end{enumerate}
+
+\appendix
+
+\section{Lean~4 Machine Verification}\label{app:lean}
+
+The core quantitative analytic inequalities, residue-retract criteria, $p \ge r$ phase-transition bounds, disjoint-support rigidity criteria, distortion bounds, wedge-cleavage, $\varepsilon$-peeling, $r = 1$ halving, higher-arity sphere-boundary, radial degree-scaling, exact \texttt{sInf} pushout and skew-quotient $r$-quasinorm, pointwise directedness, and $p = 2$ Arakelov-defect/pushout-obstruction theorems of Sections~2--6 are machine-checked in Lean~4 (Mathlib) in the standalone file \texttt{LiquidGammaModules.lean} (33~theorems, zero \texttt{sorry}s, zero custom axioms, depending only on four standard Mathlib imports; available at \url{https://github.com/hokoridani/gammagoblinz}).
+Table~\ref{tab:lean-verified} records the exact correspondence between the paper's statements and the machine-checked declarations.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Paper statement} & \textbf{Lean~4 theorem (\texttt{LiquidGammaModules})} & \textbf{Verified scope} \\
+\midrule
+Lemma~\ref{lem:strict-subadd}(i) & \texttt{rpow\_add\_lt\_of\_pos} & Strict $(a+b)^r < a^r + b^r$ ($r < 1$) \\
+Lemma~\ref{lem:strict-subadd}(ii) & \texttt{complex\_rpow\_norm\_add\_eq\_iff} & Equality iff $x = 0 \vee y = 0$ on $\C$ \\
+Lemma~\ref{lem:strict-subadd}(iii) & \texttt{arch\_residue\_ideal\_sum\_lt\_one} & Closure of $\fm_{v,r}$ under summable tuples \\
+Theorem~\ref{thm:residue-retract}(iii) & \texttt{arch\_residue\_fails\_at\_one} & $(\tfrac12,\tfrac12) \mapsto 1$ obstruction at $r = 1$ \\
+Theorem~\ref{thm:lp-phase}(i) ($\Leftarrow$) & \texttt{lp\_ball\_admissible\_r\_le\_p\_le\_one} & $r$-triangle inequality ($0 < r \le p \le 1$) \\
+Theorem~\ref{thm:lp-phase}(i) ($\Leftarrow$) & \texttt{lp\_ball\_admissible\_ge\_one} & $r$-triangle inequality ($0 < r \le 1 \le p$) \\
+Theorem~\ref{thm:lp-phase}(i) ($\Rightarrow$) & \texttt{lp\_ball\_fails\_below\_r} & Counterexample $2^{-1/r}(e_1,e_2)$ ($p < r$) \\
+Theorem~\ref{thm:gln-rigidity}(i) & \texttt{disjoint\_support\_of\_lr\_isometry} & Disjoint supports for $0 < r < 1$ \\
+Theorem~\ref{thm:gln-rigidity}(i) & \texttt{complex\_r1\_parallelogram\_disjoint} & Parallelogram disjointness on $\C$ ($r = 1$) \\
+Theorem~\ref{thm:gln-rigidity}(i) & \texttt{disjoint\_support\_of\_l1\_isometry} & Disjoint supports on $\C^n$ ($r = 1$) \\
+Theorem~\ref{thm:lp-phase}(iii) & \texttt{l2\_le\_lr\_norm} & Lower bound $\|x\|_2 \le \|x\|_r$ ($0 < r \le 1$) \\
+Theorem~\ref{thm:lp-phase}(iii) & \texttt{lr\_le\_distortion\_l2} & H\"older bound $\|x\|_r \le n^{1/r - 1/2}\|x\|_2$ \\
+Theorem~\ref{thm:lp-phase}(iii) & \texttt{distortion\_all\_ones\_exact} & Exactness of $n^{1/r - 1/2}$ on $(1,\dots,1)$ \\
+Theorem~\ref{thm:idempotent-cleavage}(i) & \texttt{r1\_halving\_double\_summable} & Halving diagonal $\Delta_{1/2}$ at $r = 1$ \\
+Theorem~\ref{thm:idempotent-cleavage}(ii) & \texttt{open\_ball\_wedge\_dichotomy} & Exact wedge $B_{1,r} = \fs[S] \vee \fm_{v,r}$ \\
+Theorem~\ref{thm:idempotent-cleavage}(ii) & \texttt{open\_ball\_eps\_split} & $\varepsilon$-peeling $(\varepsilon R)^r + ((1-\varepsilon)R)^r \le 1$ \\
+Theorem~\ref{thm:idempotent-cleavage}(ii) & \texttt{small\_ball\_additive\_closure} & Additivity on small ball $B_{2^{-1/r}}$ \\
+Theorem~\ref{thm:boundary-obstruction}(i) & \texttt{strict\_open\_ball\_mul\_closed} & Multiplicative closure of $\fm_{v,r}^{< 1}$ \\
+Theorem~\ref{thm:boundary-obstruction}(ii) & \texttt{sphere\_boundary\_drop\_or\_merge\_strict} & Strict $r$-sum drop on $S_r^{(k)}$ \\
+Theorem~\ref{thm:boundary-obstruction}(iii) & \texttt{free\_two\_tuple\_exists} & Free pair $(2^{-1/r}, -2^{-1/r}) \in S_r^{(2),\free}$ \\
+Theorem~\ref{thm:radial-thh}(i) & \texttt{radial\_unit\_mul\_eq\_one\_iff} & $t_1 t_2 = 1 \iff t_1 = t_2 = 1$ on $(0,1]$ \\
+Theorem~\ref{thm:radial-thh}(iv) & \texttt{radial\_frob\_sum} & Degree scaling $\sum \alpha u_i = \alpha \sum u_i$ \\
+Lemma~\ref{lem:pushout-waldhausen}(ii) & \texttt{pushout\_sInf\_isometry} & Exact \texttt{sInf} isometry $A' \hookrightarrow B \sqcup_A A'$ \\
+Lemma~\ref{lem:pushout-waldhausen}(ii) & \texttt{pushout\_sInf\_triangle} & Exact \texttt{sInf} $r$-triangle inequality \\
+Lemma~\ref{lem:pushout-waldhausen}(i) & \texttt{rquasinorm\_le\_max\_basis\_lr} & Basis $\ell^r$ upper bound for $r$-quasinorms \\
+Theorem~\ref{thm:waldhausen-k}(i) & \texttt{rquasinorm\_directed\_common\_lower} & Pointwise directedness $C^{-1}n_1 \le \min(n_1,n_2)$ \\
+Theorem~\ref{thm:waldhausen-k}(ii) & \texttt{skew\_quotient\_sInf\_eq} & Exact skew quotient $\inf(|x+t|^r+|y+\theta t|^r)$ \\
+Theorem~\ref{thm:p2-arakelov-defect} & \texttt{lp\_diag\_quotient\_sInf\_eq\_ge\_one} & Diagonal $\ell^p$ quotient $\inf(|t|^p+|1+t|^p)=2^{1-p}$ \\
+Theorem~\ref{thm:p2-arakelov-defect} & \texttt{linf\_diag\_quotient\_sInf\_eq} & Diagonal $\ell^\infty$ quotient $\inf\max(|t|,|1+t|)=\tfrac12$ \\
+Theorem~\ref{thm:p2-arakelov-defect} & \texttt{arakelov\_defect\_eq\_one\_iff\_two} & Multiplicative defect $d_p = 1 \iff p = 2$ \\
+Theorem~\ref{thm:two-chart-p2-dichotomy}(i) & \texttt{p2\_pushout\_fails\_isometry} & Hilbert pushout $\inf(|a|^2+|c-a|^2) = \tfrac12|c|^2$ \\
+\bottomrule
+\end{tabular}
+\caption{Lean~4 verification ledger for \texttt{LiquidGammaModules.lean} (31~theorems above plus the helpers \texttt{rpow\_add\_le\_of\_nonneg} and \texttt{pow\_sum\_ge\_two\_rpow}). External homotopy-theoretic and Banach-space results (Barratt--Priddy--Quillen--Segal completion, Elmendorf--Mandell multiplicative $K$-theory, Lamperti's $\ell^p$-isometry theorem, Shipley--Schwede localization, Lurie's idempotent splitting, Arone--Mahowald Goodwillie derivatives, Quillen's Theorem~A, and B\"okstedt--Hsiang--Madsen / Nikolaus--Scholze cyclotomic $\THH$) are cited from the published literature.}
+\label{tab:lean-verified}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Anevski2012}
+S.~Anevski, \emph{On the algebraic $K$-theory of $\overline{\Spec\,\Z}^N$}, arXiv:1207.3890, 2012.
+
+\bibitem{AroneMahowald1999}
+G.~Arone and M.~Mahowald, \emph{The Goodwillie tower of the identity functor and the unstable periodic homotopy of spheres}, Invent. Math. \textbf{135} (1999), no.~3, 743--788.
+
+\bibitem{Banach1932}
+S.~Banach, \emph{Th\'eorie des op\'erations lin\'eaires}, Monografje Matematyczne, Vol.~1, Warsaw, 1932.
+
+\bibitem{BlumbergGepnerTabuada2013}
+A.~J.~Blumberg, D.~Gepner, and G.~Tabuada, \emph{A universal characterization of higher algebraic $K$-theory}, Geom. Topol. \textbf{17} (2013), no.~2, 733--838.
+
+\bibitem{BokstedtHsiangMadsen1993}
+M.~B\"okstedt, W.~C.~Hsiang, and I.~Madsen, \emph{The cyclotomic trace and algebraic $K$-theory of spaces}, Invent. Math. \textbf{111} (1993), no.~3, 465--539.
+
+\bibitem{BousfieldFriedlander1978}
+A.~K.~Bousfield and E.~M.~Friedlander, \emph{Homotopy theory of $\Gamma$-spaces, spectra, and bisimplicial sets}, in \emph{Geometric Applications of Homotopy Theory II}, Lecture Notes in Math., Vol.~658, Springer, Berlin, 1978, pp.~80--130.
+
+\bibitem{Brown1982}
+K.~S.~Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics, Vol.~87, Springer-Verlag, New York, 1982.
+
+\bibitem{ClausenScholze2019}
+D.~Clausen and P.~Scholze, \emph{Lectures on Condensed Mathematics}, Lecture notes, University of Bonn, 2019.
+
+\bibitem{ClausenScholze2020}
+D.~Clausen and P.~Scholze, \emph{Lectures on Analytic Geometry}, Lecture notes, University of Bonn, 2020.
+
+\bibitem{ConnesConsani2016}
+A.~Connes and C.~Consani, \emph{Absolute algebra and Segal's $\Gamma$-rings: au dessous de $\overline{\Spec(\Z)}$}, J.~Number Theory \textbf{162} (2016), 518--551.
+
+\bibitem{ConnesConsani2021}
+A.~Connes and C.~Consani, \emph{On absolute algebraic geometry, the affine case}, Adv. Math. \textbf{390} (2021), 107909.
+
+\bibitem{Durov2007}
+N.~Durov, \emph{New Approach to Arakelov Geometry}, Ph.D. thesis, Universit\"at Bonn, 2007, arXiv:0704.2030.
+
+\bibitem{ElmendorfMandell2006}
+A.~D.~Elmendorf and M.~A.~Mandell, \emph{Rings, modules, and algebras in infinite loop space theory}, Adv. Math. \textbf{205} (2006), no.~1, 163--228.
+
+\bibitem{GilletSoule1990}
+H.~Gillet and C.~Soul\'e, \emph{Arithmetic intersection theory}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{72} (1990), 93--174.
+
+\bibitem{GilletSoule1990CC}
+H.~Gillet and C.~Soul\'e, \emph{Characteristic classes for algebraic vector bundles with Hermitian metric. II}, Ann. of Math. (2) \textbf{131} (1990), no.~2, 205--238.
+
+\bibitem{Grayson1976}
+D.~Grayson, \emph{Higher algebraic $K$-theory: II (after Daniel Quillen)}, in \emph{Algebraic $K$-Theory}, Lecture Notes in Math., Vol.~551, Springer, Berlin, 1976, pp.~217--240.
+
+\bibitem{HesselholtMadsen1997}
+L.~Hesselholt and I.~Madsen, \emph{On the $K$-theory of finite algebras over Witt vectors of perfect fields}, Topology \textbf{36} (1997), no.~1, 29--101.
+
+\bibitem{Lamperti1958}
+J.~Lamperti, \emph{On the isometries of certain function-spaces}, Pacific J.~Math. \textbf{8} (1958), no.~3, 459--466.
+
+\bibitem{LurieHA}
+J.~Lurie, \emph{Higher Algebra}, September 2017, available at \url{https://www.math.ias.edu/~lurie/papers/HA.pdf}.
+
+\bibitem{Lydakis1999}
+M.~Lydakis, \emph{Smash products and $\Gamma$-spaces}, Math. Proc. Cambridge Philos. Soc. \textbf{126} (1999), no.~2, 311--328.
+
+\bibitem{May1974}
+J.~P.~May, \emph{$E_\infty$ spaces, group completions, and permutative categories}, in \emph{New Developments in Topology}, London Math. Soc. Lecture Note Ser., Vol.~11, Cambridge Univ. Press, 1974, pp.~61--93.
+
+\bibitem{NikolausScholze2018}
+T.~Nikolaus and P.~Scholze, \emph{On topological cyclic homology}, Acta Math. \textbf{221} (2018), no.~2, 203--409.
+
+\bibitem{Priddy1971}
+S.~B.~Priddy, \emph{On $\Omega^\infty S^\infty$ and the infinite symmetric group}, in \emph{Algebraic Topology}, Proc. Sympos. Pure Math., Vol.~22, Amer. Math. Soc., 1971, pp.~217--220.
+
+\bibitem{Quillen1973}
+D.~Quillen, \emph{Higher algebraic $K$-theory: I}, in \emph{Algebraic $K$-Theory, I: Higher $K$-Theories}, Lecture Notes in Math., Vol.~341, Springer, Berlin, 1973, pp.~85--147.
+
+\bibitem{Schwede1999}
+S.~Schwede, \emph{Stable homotopical algebra and $\Gamma$-spaces}, Math. Proc. Cambridge Philos. Soc. \textbf{126} (1999), no.~2, 329--356.
+
+\bibitem{Schwede2008}
+S.~Schwede, \emph{On the homotopy groups of symmetric spectra}, Geom. Topol. \textbf{12} (2008), no.~3, 1313--1344.
+
+\bibitem{Segal1974}
+G.~Segal, \emph{Categories and cohomology theories}, Topology \textbf{13} (1974), 293--312.
+
+\bibitem{Shipley2004}
+B.~Shipley, \emph{A convenient model category for commutative ring spectra}, in \emph{Homotopy Theory: Relations with Algebraic Geometry, Group Cohomology, and Algebraic $K$-Theory}, Contemp. Math., Vol.~346, Amer. Math. Soc., 2004, pp.~473--483.
+
+\bibitem{ToenVaquie2009}
+B.~To\"en and M.~Vaqui\'e, \emph{Au-dessous de $\Spec\,\Z$}, J.~$K$-Theory \textbf{3} (2009), no.~3, 437--500.
+
+\bibitem{Waldhausen1985}
+F.~Waldhausen, \emph{Algebraic $K$-theory of spaces}, in \emph{Algebraic and Geometric Topology}, Lecture Notes in Math., Vol.~1126, Springer, Berlin, 1985, pp.~318--419.
+
+\end{thebibliography}
+
+\end{document}
