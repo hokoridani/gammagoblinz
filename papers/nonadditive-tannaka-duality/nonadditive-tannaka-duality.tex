@@ -275,13 +275,20 @@ First, because classical algebraic Tannaka duality works over an additive field 
 both places the construction of a motivic Galois group behind the abelian motivic $t$-structure and
 forgets archimedean Hodge metrics, compact real forms, and integral adelic lattices; working
 cocompletely over $hB_1^{\C}$ and $h\Ocal_{\A_K}$ recovers integral lattices and unitary
-positivity directly from the base ring without waiting for a $t$-structure. Second, arithmetic
-symmetry groups such as Langlands' conjectured global group $\mathcal{L}_K$ are locally compact
-topological groups combining profinite Galois groups $G_K$ with compact Lie groups ($SU(2)$,
-$U(n)$) and archimedean Weil groups $W_{\R}$, and therefore do not sit inside purely
-pro-algebraic Tannaka theory; placing profinite $G_K$ over $\fs$, compact and locally compact
-groups over $hB_1^{\C}$, and algebraic $G_{\C}$ over $h\C$ gathers all three into one condensed
-Tannakian category.
+positivity directly from the base ring without waiting for a $t$-structure. Second, arithmetic symmetry groups such as the global Weil group $W_K$ and Arthur's
+conjectured global Langlands group $\mathcal{L}_K$ are locally compact topological groups
+combining profinite $G_K$ with compact Lie groups ($SU(2)$, $U(n)$) and the non-compact
+norm line $\R_{>0}$. Classical algebraic Tannaka duality over $\C$ complexifies compact
+factors (sending $SU(2)$ to $\SL_2(\C)$) and inflates $\R_{>0}$ into the pro-algebraic torus
+$\Spec(\C[\R_{\mathrm{disc}}])$, while compact unitary Tannaka--Krein on finite-dimensional
+representations collapses $\R_{>0}$ into its Bohr compactification $b(\R_{>0})$. Inside
+$\Cpa$, placing profinite $G_K$ over $\fs$, compact and locally compact groups over
+$hB_1^{\C}$ (including the regular Hilbert ball $hB_1^{L^2(\R_{>0})}$ to exclude
+discontinuous characters of $\R_{\mathrm{disc}}$), and algebraic $G_{\C}$ over $h\C$
+unconditionally reconstructs $W_K^{\mathrm{cond}}$ and every Arthur-type compact extension
+with boundedness characterized as $hB_1^{\C}$-descent (Proposition~\ref{prop:weil-arthur-descent}),
+and yields a conditional reconstruction of Arthur's locally compact $\mathcal{L}_K^{\mathrm{cond}}$
+from a categorified automorphic tensor category (Theorem~\ref{thm:conditional-langlands-group}).
 
 \subsection{Notation and conventions}
 \label{subsec:notation}
@@ -301,11 +308,12 @@ Day convolution $\wedge$ \cite{Day1970,Lydakis1999}, representables $\Gamma^k :=
 and monoidal unit $\fs := \Gamma^1$, informally ``$h\F_1$''); it is \emph{taut} (a partially
 additive set, forming the reflective subcategory $\Epa \subset \Gamma\text{-}\Set_*$) if every
 Segal map $\sigma_n = (X(p_1), \dots, X(p_n)) \colon X\bra n \to X\bra 1^n$ is injective.
-We set $\Cpa := \Cond(\Epa) = \Sh(\ProFin, \Epa)$ with taut reflection
-$(-)^\ddagger_{\mathrm{cond}} \colon \Cond(\Gamma\text{-}\Set_*) \to \Cpa$, localized tensor
-product $X \otimes_{\mathrm{cond}} Y := (X \wedge_{\mathrm{cond}} Y)^\ddagger_{\mathrm{cond}}$,
-unit $\fs$, and internal hom $\iHom_{\Cpa}(Y, Z)$ (which stays in $\Cpa$ whenever $Z \in \Cpa$,
-making $(\Cpa, \otimes_{\mathrm{cond}}, \fs)$ locally presentable and closed symmetric monoidal
+
+We set $\Cpa := \Cond(\Epa) = \Sh(\ProFin, \Epa)$. Applying the taut reflection
+$(-)^\ddagger_{\mathrm{cond}} \colon \Cond(\Gamma\text{-}\Set_*) \to \Cpa$ yields the localized
+tensor product $X \otimes_{\mathrm{cond}} Y := (X \wedge_{\mathrm{cond}} Y)^\ddagger_{\mathrm{cond}}$,
+with unit $\fs$ and internal hom $\iHom_{\Cpa}(Y, Z)$ (remaining in $\Cpa$ whenever $Z \in \Cpa$,
+so $(\Cpa, \otimes_{\mathrm{cond}}, \fs)$ is locally presentable and closed symmetric monoidal
 \cite[Theorem~2.1.2]{Hokoridani2026Curves}). For discrete $\Epa$, we write $\otimes_{\mathrm{taut}}$
 for the taut tensor product $(X \wedge Y)^\ddagger$.
 
@@ -316,7 +324,7 @@ $\fs[M]\bra n := \bigvee_{i=1}^n M_+$ (adjoining a disjoint zero $0$); for a \em
 commutative monoid $M_0$ (already carrying a multiplicative zero $0$), we write $\fs_0[M_0]$ for
 the pointed monoid $\Gamma$-ring with $\fs_0[M_0]\bra n := \bigvee_{i=1}^n M_0$ (sharing the
 basepoint $0$, so $\fs[M] = \fs_0[M_+]$). In particular $\mu_n \subset \C^\times$ is the group
-of $n$-th roots of unity, $\fs[\mu_2]$ has level-$1$ set $\{0, 1, -1\}$, and $W(B_n) := \mu_2 \wr S_n$
+of $n$-th roots of unity, $\fs[\mu_2]$ (informally ``$h\F_{1^2}$'') has level-$1$ set $\{0, 1, -1\}$, and $W(B_n) := \mu_2 \wr S_n$
 is the hyperoctahedral wreath product. For $K_v \in \{\R, \C\}$ and a normed $K_v$-vector space
 $V$, the unit-ball $\Gamma$-module $hB_1^V \in \Cpa$ has
 $(hB_1^V)\bra n := \{(v_1, \dots, v_n) \in V^n : \sum_{i=1}^n \|v_i\| \le 1\}$ equipped with the
@@ -547,8 +555,10 @@ $\QCoh(\Spec A^\bullet) := \lim_{\Delta} \Mod_{A^\bullet}$ (cartesian modules $M
 equipped with a cocycle descent isomorphism over $A^1$); for a scheme $X$ in $\Tdisj$ (a Zariski
 sheaf glued from an affine open cover $\{U_i = \Spec A_i\}$), $\QCoh(X)$ is the enriched limit
 of $\Mod_{A_i}$ over the affine open site of $X$ (in particular $\QCoh(\coprod_i \Spec B_i) := \prod_i \Mod_{B_i}$,
-never $\Mod_{\prod_i B_i}$, which differs natively when rings fail to be idempotent-splitting
-\cite[Definition~3.1.1]{Hokoridani2026Curves}). Note that while filtered colimits of finite free
+never $\Mod_{\prod_i B_i}$; even for the idempotent-splitting ring $\Gamma^2 = \fs \times \fs$,
+the wedge $\fs \vee \fs$ and product $\fs \times \fs$ are non-isomorphic $\Gamma^2$-modules with
+identical localizations on the two idempotent opens, so
+$\Mod_{\fs \times \fs}(\Epa) \not\simeq \Mod_{\fs}(\Epa) \times \Mod_{\fs}(\Epa)$). Note that while filtered colimits of finite free
 wedges $\bigvee^m A$ preserve equalizers in $\Cpa$, base change along a finite free map need not
 preserve finite products (already $\fs \to \fs[\mu_2] = \fs \vee \fs$ sends
 $\fs \times \fs = \Gamma^2$ to $\Gamma^2 \vee \Gamma^2$, with $7 \ne 9$ level-$1$ elements);
@@ -560,7 +570,11 @@ and antipode $S_H \colon H \to H$ in $\CAlg(\Cpa)$ (a cogroup object for $\otime
 in $\CAlg(\Cpa)$, rather than an object of $\Cond(\mathrm{HopfAlg})$). Its \emph{classifying stack} $[\ast/G]$
 ($G := \Spec H$) is presented by the bar construction $[n] \mapsto \Spec(H^{\otimes_{\mathrm{cond}} n})$,
 and $\Comod_H(\Cpa)$ denotes the $\Cpa$-enriched symmetric monoidal category of right $H$-comodules
-$(X, \rho \colon X \to X \otimes_{\mathrm{cond}} H)$ in $\Cpa$.
+$(X, \rho \colon X \to X \otimes_{\mathrm{cond}} H)$ in $\Cpa$. More generally, a \emph{native group scheme}
+over a base $S \in \CAlg(\Cpa)$ is a group object $G$ in the category of native schemes over
+$\Spec(S)$ inside $\Tdisj$ (so every native Hopf $S$-algebra $H$ defines an affine native group
+scheme $\Spec(H)$), and a \emph{native algebraic group} over $S$ is a native group scheme of
+finite presentation over $\Spec(S)$ (glued from finitely many finitely presented affines $\Spec(A_i)$).
 
 Let $\PP^1_{\fs} := U_0 \sqcup_{U_{0\infty}} U_\infty$ in $\Tdisj$ be the absolute projective line
 glued from $U_0 := \Spec(\fs[x])$ and $U_\infty := \Spec(\fs[x^{-1}])$ along
@@ -1044,18 +1058,121 @@ $h(A) \otimes_{\mathrm{cond}} h(B) \cong h(A \otimes_{\Z} B)$ holds by tautness
 each isomorphism without case-by-case analysis.
 \end{proof}
 
-\begin{remark}[Non-affineness of the full torus normalizer $N_\Psi$]
-\label{rem:npsi-nonaffine}
-Whereas the finite Tits extended Weyl group $\widetilde{W} = N_\Psi(\fs[\mu_2])$ is represented by
-the native Hopf algebra $\Gamma^{|\widetilde{W}|}$, the full torus normalizer
-$N_\Psi = \coprod_{w \in W} \Spec(\fs[\mu_2][X^*])$ (for a root datum $\Psi$ with character
-lattice $X^*$ and Weyl group $W$ acting nontrivially on $X^*$) is a \emph{non-affine} group
-scheme in $\Tdisj$ rather than $\Spec(H)$ for a single native Hopf algebra in $\CAlg(\Cpa)$.
-Indeed, already for $\Gm \rtimes (\Z/2)^{\const}$, neither $\fs[\Z] \otimes_{\mathrm{taut}} \Gamma^2 = \bigvee_{\Z} \Gamma^2$
-nor $\fs[\Z] \times \fs[\Z]$ admits a comultiplication sending $t \mapsto (t_1 t_2, t_1 t_2^{-1})$
-across the two Weyl cosets, because $\otimes_{\mathrm{taut}}$ distributes over wedges rather than
-products and every level-$1$ element of $\bigvee_{\Z} \Gamma^2$ lies in a single degree summand.
-\end{remark}
+Tits' vision of interpreting Weyl groups of Chevalley groups as rational points over a
+``field with one element'' \cite{Tits1957}---together with his extended Weyl groups
+$\widetilde{W}$ \cite{Tits1966} and subsequent $\F_{1^2}$- and blueprint-model realizations
+\cite{ConnesConsani2010,Lorscheid2018}---takes a particularly sharp form in $\CAlg(\Cpa)$.
+Let $\Psi = (X^*, \Phi, X_*, \Phi^\vee)$ be a split reductive root datum with Weyl group $W$,
+Tits extended Weyl group $\widetilde{W}$, torus normalizer
+$N_\Psi := \coprod_{w \in W} \Spec(\fs[\mu_2][X^*])$ over $\fs[\mu_2]$ (with
+$\GL_{n,\fs} := \coprod_{w \in S_n} \Spec(\fs[\Z^n])$ over $\fs$), and product algebra
+$R_\Psi := \prod_{w \in W} \fs[\mu_2][X^*] \in \CAlg(\Cpa)$. For $n \ge 2$, let
+$H_{\SL_n}^{\mathrm{Tits}} \in \CAlg(\Epa)$ be the commutative taut $\Gamma$-ring over
+$\fs[\mu_2]$ corepresenting $n \times n$ matrices $(x_{ij})$ whose rows $(x_{i1}, \dots, x_{in})$
+and columns $(x_{1j}, \dots, x_{nj})$ lie in $A\bra n$ and whose $n!$ signed determinant
+monomials $(\operatorname{sgn}(\sigma)\prod_{i=1}^n x_{i,\sigma(i)})_{\sigma \in S_n}$ lie in
+$A\bra{n!}$ with fold $1$ (a finite colimit in $\CAlg(\Epa)$ built from $\fs[\mu_2][x_{ij}]$ and
+$\Gamma^n$); for $n = 2$, let $H_{\SL_2}^{\mathrm{det}} \in \CAlg(\Epa)$ omit row/column
+summability and impose only $(ad, -bc) \in A\bra 2$ with fold $1$, and set
+$J := \left(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\right) \in \widetilde{W}(\SL_2)$.
+
+\begin{proposition}[The $\mathbb{G}_a$-obstruction, native torus normalizers, and Tits--Weyl models]
+\label{prop:tits-dream-obstructions}
+With notation as above:
+\begin{enumerate}
+\item \emph{Nonexistence of $\mathbb{G}_a$ below addition:} Neither $\fs[t]$ nor $\fs[\mu_2][t]$
+admits a native Hopf comultiplication in $(\CAlg(\Epa), \otimes_{\mathrm{taut}})$ with counit
+$\varepsilon(t) = 0$. Moreover, for every nonzero commutative ring $R$,
+$\Hom_{\CAlg(\Epa)}(hR, \fs) = \Hom_{\CAlg(\Epa)}(hR, \fs[\mu_2]) = \emptyset$; in particular,
+classical Chevalley group schemes $\Spec(h\Ocal(G_\Psi))$ have no $\fs$- or $\fs[\mu_2]$-points.
+\item \emph{Native torus normalizers, split-site representability, and $\otimes_{\mathrm{cond}}$-Hopf failure:}
+The torus normalizer $N_\Psi$ is a native algebraic group over $\fs[\mu_2]$ (with $\GL_{n,\fs}$
+descending to $\fs$) satisfying $\GL_{n,\fs}(\fs) = S_n$, $\GL_{n,\fs}(\fs[\mu_2]) = W(B_n)$,
+and $N_\Psi(\fs[\mu_2]) = \widetilde{W}$ (with $\widetilde{W}/T(\mu_2) \cong W$). Inside the
+split site $\Aff_+^{\mathrm{split}}$ of $\Tdisj$, $N_\Psi$ is represented by the
+idempotent-splitting product algebra $\Spec(R_\Psi)$. By contrast, on all of $\CAlg(\Cpa)$:
+\textup{(a)} $\coprod_{w \in W} \Spec(\fs[\mu_2][X^*]) \not\cong \Spec(R_\Psi)$ whenever $|W| \ge 2$;
+\textup{(b)} whenever $W$ acts nontrivially on $X^*$, $R_\Psi$ carries no native Hopf
+comultiplication $R_\Psi \to R_\Psi \otimes_{\mathrm{cond}} R_\Psi$ for $\otimes_{\mathrm{cond}}$
+(its comultiplication exists only in the idempotent-splitting coproduct
+$L_{\mathrm{split}}(R_\Psi \otimes_{\mathrm{cond}} R_\Psi)$); and
+\textup{(c)} $\QCoh(N_\Psi) = \prod_{w \in W} \Mod_{\fs[\mu_2][X^*]} \not\simeq \Mod_{R_\Psi}$.
+\item \emph{Affine native Tits--Weyl schemes and the Hadamard obstruction:} For every $n \ge 2$
+and every commutative ring $R$,
+\[
+  \Hom_{\fs[\mu_2]\text{-}\CAlg}(H_{\SL_n}^{\mathrm{Tits}}, hR) \;\cong\; \SL_n(R),
+  \qquad
+  \Hom_{\fs[\mu_2]\text{-}\CAlg}(H_{\SL_n}^{\mathrm{Tits}}, \fs[\mu_2]) \;\cong\; \widetilde{W}(\SL_n),
+\]
+and for $n = 2$, $SU(2) \subset \Hom_{\fs[\mu_2]\text{-}\CAlg}(H_{\SL_2}^{\mathrm{det}}, hB_1^{\C})$.
+Nevertheless, $H_{\SL_2}^{\mathrm{Tits}}$ carries no native Hopf comultiplication in
+$(\CAlg(\Epa), \otimes_{\mathrm{taut}})$ lifting matrix multiplication on
+$\widetilde{W}(\SL_2) \cong \Z/4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), every nonzero level-$1$ element of
+$\fs[\mu_2][t] \otimes_{\mathrm{taut}} \fs[\mu_2][t] \cong \fs[\mu_2][t_1, t_2]$ is a single
+signed monomial $\pm t_1^a t_2^b$ ($a, b \ge 0$). Left counitality $(\varepsilon \otimes \mathrm{id})\Delta(t) = t$
+for $\varepsilon(t) = 0$ forces $a = 0$ and $\Delta(t) = t_2$, contradicting right counitality
+$(\mathrm{id} \otimes \varepsilon)\Delta(t) = t_1$ (and identically over $\fs$). For any nonzero
+$R \in \CRing$, $(1, 1) \in (hR)\bra 2$, whereas $(1, 1) \notin \fs\bra 2$ and
+$(1, 1) \notin \fs[\mu_2]\bra 2$, so no $\Gamma$-ring morphism $hR \to \fs$ or
+$hR \to \fs[\mu_2]$ exists.
+
+For~(ii), evaluating $N_\Psi$ on connected bases
+yields $\GL_{n,\fs}(\fs) = S_n$, $\GL_{n,\fs}(\fs[\mu_2]) = \mu_2 \wr S_n = W(B_n)$, and
+$N_\Psi(\fs[\mu_2]) = \widetilde{W}$. Because $\fs[\mu_2][X^*]$ has only trivial idempotents
+$\{0, 1\}$, $R_\Psi = \prod_{w \in W} \fs[\mu_2][X^*]$ is idempotent-splitting; on any
+idempotent-splitting test ring $T \in \CAlg(\Cpa)^{\mathrm{split}}$, the image of the orthogonal
+idempotents $\{e_w\}_{w \in W}$ splits $T \cong \prod_{w \in W} T[e_w^{-1}]$, yielding
+\[
+  \Hom_{\CAlg(\Cpa)}(R_\Psi, T)
+  \;\cong\;
+  \Big(\coprod_{w \in W} \Spec(\fs[\mu_2][X^*])\Big)(T).
+\]
+On non-split rings, however, testing $T = \Gamma^2 \vee \Gamma^2 = \Gamma^2 \otimes_{\mathrm{taut}} \fs[\mu_2]$
+against two cosets gives $4$ points of $\Spec(\fs[\mu_2]) \sqcup \Spec(\fs[\mu_2])$ (independent
+signs on $D(e_1)$ and $D(e_2)$) but only $2$ points of $\Spec(\fs[\mu_2] \times \fs[\mu_2])$
+(since $(1, -1) \notin T$), proving~(a); likewise $\fs \vee \fs$ and $\fs \times \fs$ give
+distinct $\Gamma^2$-modules with identical localizations, proving~(c).
+
+For~(b) and~(iii), observe the following rank-$1$ factorization property: for any pointed monoid
+$\Gamma$-ring $A_0 = \fs_0[M_0]$ (such as $\fs[\mu_2]$ or $\fs[\mu_2][X^*]$), every element of
+$A_0\bra m$ has at most one nonzero coordinate. Setting $B := A_0 \times A_0$, any level-$1$
+element of $B \wedge B$ is represented by $(x, y, \alpha)$ with
+$x = (x^{(1)}, x^{(2)}) \in A_0\bra m^2$, $y = (y^{(1)}, y^{(2)}) \in A_0\bra n^2$, and
+$\alpha \colon \bra m \wedge \bra n \to \bra 1$ (indicator $1_S$ of a subset
+$S \subseteq \{1,\dots,m\} \times \{1,\dots,n\}$). If $x^{(r)}$ has unique nonzero coordinate
+$a_r$ in slot $i_r$ and $y^{(s)}$ has unique nonzero coordinate $b_s$ in slot $j_s$, then under
+the canonical map $\iota \colon B \otimes_{\mathrm{taut}} B \to A_0^{\times 4}$ (and since
+tautification $B \wedge B \twoheadrightarrow B \otimes_{\mathrm{taut}} B$ is levelwise surjective),
+the image of $[x, y, \alpha]$ has four components $c_{rs} = 1_S(i_r, j_s)\, a_r \otimes b_s$
+($r, s \in \{1, 2\}$). Whenever all four $c_{rs}$ are nonzero, $1_S(i_r, j_s) = 1$ for all
+$r, s$, forcing $c_{rs} = a_r \otimes b_s$ to have rank-$1$ dependence. In~(b), picking $w \in W$
+and $\lambda \in X^*$ with $w(\lambda) \ne \lambda$, restricting to the cosets $\{1, w\}^2$ and
+evaluating at $* \in \ExDisc$ requires $c_{11} = x^\lambda \otimes x^\lambda$ and
+$c_{21} = x^\lambda \otimes x^{w^{-1}(\lambda)}$, forcing $x^\lambda = b_1 = x^{w^{-1}(\lambda)}$,
+contradiction.
+
+For~(iii), in $hR$ ($R \in \CRing$) every tuple is summable and fold is addition, so
+$\Hom_{\fs[\mu_2]\text{-}\CAlg}(H_{\SL_n}^{\mathrm{Tits}}, hR) = \SL_n(R)$. Over $\fs[\mu_2]$,
+row and column summability forces at most one nonzero entry in $\{0, \pm 1\}$ per row and column,
+while $\det = 1$ selects precisely the signed permutation matrices of determinant $1$, i.e.,
+$\widetilde{W}(\SL_n)$. For $n = 2$ and $\left(\begin{smallmatrix} \alpha & \beta \\ -\bar\beta & \bar\alpha \end{smallmatrix}\right) \in SU(2)$,
+$|ad| + |-bc| = |\alpha|^2 + |\beta|^2 = 1$, giving an exact $hB_1^{\C}$-point of
+$H_{\SL_2}^{\mathrm{det}}$. Finally, if $\Delta \colon H_{\SL_2}^{\mathrm{Tits}} \to H_{\SL_2}^{\mathrm{Tits}} \otimes_{\mathrm{taut}} H_{\SL_2}^{\mathrm{Tits}}$
+lifted multiplication on $\widetilde{W}(\SL_2) = \{\pm I_2, \pm J\}$, then projecting along
+$\pi \colon H_{\SL_2}^{\mathrm{Tits}} \to (\fs[\mu_2])^{\times 2}$, $f \mapsto (f(I_2), f(J))$,
+would send $u := a + b \in H_{\SL_2}^{\mathrm{Tits}}\bra 1$ (defined since $(a, b) \in H_{\SL_2}^{\mathrm{Tits}}\bra 2$)
+to an element of $(\fs[\mu_2])^{\times 2} \otimes_{\mathrm{taut}} (\fs[\mu_2])^{\times 2}$
+whose image under $\iota$ on $\{I_2, J\}^2$ is
+$(u(I_2), u(J), u(J), u(-I_2)) = (1, 1, 1, -1)$. By the rank-$1$ factorization above, this
+requires $\epsilon_1 \delta_1 = \epsilon_1 \delta_2 = \epsilon_2 \delta_1 = 1$ and
+$\epsilon_2 \delta_2 = -1$ in $\{\pm 1\}$, contradicting
+$(\epsilon_1 \delta_1)(\epsilon_2 \delta_2) = (\epsilon_1 \delta_2)(\epsilon_2 \delta_1)$.
+\end{proof}
 
 \subsection{Profinite native Hopf algebras, orbit-summability, and tautness repair}
 \label{subsec:profinite-orbit}
@@ -1779,8 +1896,11 @@ $h \colon \CRing \hookrightarrow \CAlg(\Cpa)$ already captures inseparable isoge
 coordinate rings. (By contrast, Grothendieck crystals and Lie algebras are blind to \'etale
 isogenies, since $\mathfrak{sl}_2 \cong \mathfrak{pgl}_2$.)
 \item \emph{Below the monomial wall ($\fs$ and $\fs[\mu_2]$):} Here root subgroups
-$U_\alpha \cong \mathbb{G}_a$ vanish and $G$ projects to its torus normalizer $N_G$ and Tits group
-$\widetilde{W} = N_G(\fs[\mu_2])$. Remarkably, odd-degree isogenies such as
+$U_\alpha \cong \mathbb{G}_a$ cannot exist (Proposition~\ref{prop:tits-dream-obstructions}(i))
+and $G$ projects at the group level to its torus normalizer $N_G$ and Tits group
+$\widetilde{W} = N_G(\fs[\mu_2])$ (Proposition~\ref{prop:tits-dream-obstructions}(ii)), while
+at the archimedean middle rung $hB_1^{\C}$ the full compact real form $K$ is already restored
+without yet turning on $\mathbb{G}_a$ (Theorem~\ref{thm:monomial-symspace}(ii)). Remarkably, odd-degree isogenies such as
 $\SL_3 \to \mathrm{PGL}_3$ are already separated over $\fs$, because the weight lattice
 $P = \Z^3/\Z(1,1,1)$ and root lattice $Q = \{\sum a_i = 0\}$ are non-isomorphic as $S_3$-modules
 ($P_{S_3} = P/Q \cong \Z/3$ whereas $Q_{S_3} = 0$). Even-degree isogenies such as
@@ -1843,7 +1963,15 @@ rigidity (Theorem~\ref{thm:rigidity-collapse}, Remark~\ref{rem:recognition-gap})
 \end{table}
 
 For a number field $K$, let $W_K$ denote its global Weil group equipped with the absolute value
-homomorphism $\|-\| \colon W_K \twoheadrightarrow \R_{>0}$ \cite{Tate1979}. Given a strict
+homomorphism $\|-\| \colon W_K \twoheadrightarrow \R_{>0}$ \cite{Tate1979}. This example
+pinpoints the two distinct obstructions that prevent classical Tannaka formalisms from
+reconstructing locally compact arithmetic symmetry groups: algebraic Tannaka duality over
+$\C$ forgets compactness (complexifying $SU(2)$ to $\SL_2(\C)$) and replaces $\R_{>0}$ by
+the pro-algebraic torus $\Spec(\C[\R_{\mathrm{disc}}])$, whereas compact unitary
+Tannaka--Krein on finite-dimensional representations treats the characters
+$\{t \mapsto t^{is}\}_{s \in \R}$ discretely and outputs the Bohr compactification
+$b(\R_{>0}) = \widehat{\R_{\mathrm{disc}}}$. Inside $\Cpa$ over $hB_1^{\C}$, both
+obstructions disappear simultaneously. Given a strict
 topological group extension
 \[
   1 \longrightarrow \mathcal{K} \longrightarrow \mathcal{L} \longrightarrow W_K \longrightarrow 1
@@ -1890,6 +2018,100 @@ descends $h\C^n$ to $\Mod_{hB_1^{\C}}(\Cpa)$. Conversely, if $\rho(\mathcal{L})$
 the unit ball $hB_1^{\C^n}$ of a Hermitian inner product on $\C^n$, then
 Theorem~\ref{thm:arch-tk}(i) forces $\rho(\mathcal{L}) \subseteq \Aut_{hB_1^{\C}}(hB_1^{\C^n}) = U(n)$
 with respect to that Hermitian metric, so $\rho(\mathcal{L})$ is relatively compact in $\GL_n(\C)$.
+\end{proof}
+
+Proposition~\ref{prop:weil-arthur-descent} shows that $\Cpa$ houses any given Arthur-type
+extension; conversely, it yields a sharp conditional reconstruction of Arthur's conjectured
+global Langlands group $\mathcal{L}_K^{\mathrm{cond}}$ from a categorified automorphic tensor
+category, while exposing two subtleties that bare $\GL_a \times \GL_b$ fusion rules miss:
+coherence of the symmetric monoidal structure, and the Bohr-compactification obstruction on
+$\R_{>0}$. Fixing a continuous splitting $W_K \cong W_K^1 \times \R_{>0}$ (with $\R_{>0}$
+central), a unitary cuspidal automorphic representation $\pi$ of $\GL_n(\A_K)$ is called
+\emph{norm-$1$ normalized} if its central character is trivial on $\R_{>0}$. Suppose we are
+given a semisimple symmetric $C^*$-tensor category $\mathcal{A}_K^{1,\mathrm{temp}}$ with
+conjugates and $\End(\mathbf{1}) = \C$ (in the sense of Doplicher--Roberts
+\cite{DoplicherRoberts1989}) satisfying:
+\begin{enumerate}
+\item[(H1)] its simple objects are indexed by norm-$1$ normalized tempered cuspidal
+automorphic representations $\pi$ of $\GL_n(\A_K)$ ($n \ge 1$) with positive bosonic
+categorical dimension $\dim(\pi) = n$ ($\Lambda^{n+1}(\pi) = 0$), realizing Rankin--Selberg
+tensor products $\pi_1 \boxtimes \pi_2$ and containing the norm-$1$ Weil category
+$\Rep^{\mathrm{fd}}_{\mathrm{unit}}(W_K^1)$ as a full symmetric monoidal subcategory; and
+\item[(H2)] for each place $v \in M_K$, local Langlands for $\GL_n(K_v)$ lifts to a unitary
+symmetric monoidal functor
+$\mathrm{loc}_v \colon \mathcal{A}_K^{1,\mathrm{temp}} \to \Rep^{\mathrm{fd}}_{hB_1^{\C}}((W_{K_v}^1)^{\mathrm{cond}})$.
+\end{enumerate}
+
+\begin{theorem}[Conditional Tannakian reconstruction of $\mathcal{L}_K^{\mathrm{cond}}$]
+\label{thm:conditional-langlands-group}
+Under hypotheses \textup{(H1)--(H2)} above:
+\begin{enumerate}
+\item \emph{Compact norm-$1$ reconstruction (avoiding Bohr compactification):} The category
+$\mathcal{A}_K^{1,\mathrm{temp}}$ admits an essentially unique unitary symmetric monoidal
+fiber functor
+\[
+  \omega_{\mathrm{ball}} \colon \mathcal{A}_K^{1,\mathrm{temp}}
+  \longrightarrow \Mod_{hB_1^{\C}}(\Cpa)
+\]
+sending each simple $\pi$ on $\GL_n(\A_K)$ to $hB_1^{\C^n}$. Its enriched automorphism group
+$(\mathcal{L}_K^1)^{\mathrm{cond}} = \iAut^\otimes_{\Cpa}(\omega_{\mathrm{ball}})$ is a
+compact Hausdorff condensed group yielding an equivalence
+\[
+  \mathcal{A}_K^{1,\mathrm{temp}}
+  \;\simeq\;
+  \Rep^{\mathrm{fd}}_{hB_1^{\C}}\!\bigl((\mathcal{L}_K^1)^{\mathrm{cond}}\bigr).
+\]
+\item \emph{Locally compact $\mathcal{L}_K^{\mathrm{cond}}$ via $L^2(\R_{>0})$:} Adjoining
+the continuous $\R_{>0}$-twist family $|\det|_{\A_K}^{is}$ ($s \in \R$) together with its
+regular Hilbert ball $hB_1^{L^2(\R_{>0})}$ excludes discontinuous characters of $\R_{\mathrm{disc}}$
+(preventing collapse to the Bohr compactification $b(\R_{>0})$) and reconstructs the locally
+compact Hausdorff condensed group
+$\mathcal{L}_K^{\mathrm{cond}} \cong (\mathcal{L}_K^1)^{\mathrm{cond}} \times \R_{>0}^{\mathrm{cond}}$.
+\item \emph{Three-base shadows and local-to-global maps:} $\mathcal{L}_K^{\mathrm{cond}}$
+admits a canonical continuous surjection $\mathcal{L}_K^{\mathrm{cond}} \twoheadrightarrow W_K^{\mathrm{cond}}$
+with compact kernel $\mathcal{K}_K^{\mathrm{cond}}$, recovers $G_K^{\mathrm{cond}}$ natively
+over $\fs$ (on Artin objects) and the pro-algebraic complexification $\mathcal{L}_K^{\mathrm{alg}}$
+over $h\C$ (by base change $hB_1^{\C} \hookrightarrow h\C$), and for every place $v \in M_K$
+the functor $\mathrm{loc}_v$ induces a canonical conjugacy class of continuous homomorphisms
+$\iota_v \colon W_{K_v}^{\mathrm{cond}} \to \mathcal{L}_K^{\mathrm{cond}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), because $\mathcal{A}_K^{1,\mathrm{temp}}$ is a semisimple symmetric $C^*$-tensor
+category with conjugates, $\End(\mathbf{1}) = \C$, and bosonic positive integer dimensions
+$\Lambda^{n+1}(\pi) = 0$ by~(H1), the Doplicher--Roberts reconstruction theorem
+\cite{DoplicherRoberts1989} yields a compact Hausdorff group $\mathcal{L}_K^1$ (unique up to
+isomorphism) and a unitary symmetric monoidal equivalence
+$\mathcal{A}_K^{1,\mathrm{temp}} \simeq \Rep^{\mathrm{fd}}_{\mathrm{unit}}(\mathcal{L}_K^1)$,
+hence an essentially unique fiber functor $\omega_{\mathrm{ball}}$ into finite-dimensional
+Hermitian balls $hB_1^{\C^n} \in \Mod_{hB_1^{\C}}(\Cpa)$. By Theorem~\ref{thm:arch-tk}(i),
+$\iAut^\otimes_{\Cpa}(\omega_{\mathrm{ball}}) \cong (\mathcal{L}_K^1)^{\mathrm{cond}}$ without
+imposing $\dagger$-axioms on automorphisms.
+
+For~(ii), if one instead ran finite-dimensional unitary Tannaka duality on all central twists
+$|\det|_{\A_K}^{is}$ ($s \in \R$) treated as a discrete set of $1$-dimensional objects, every
+discontinuous homomorphism $\chi \colon \R_{\mathrm{disc}} \to S^1$ (for instance, on the dense
+subgroup $\Z + \sqrt{2}\Z \subset \R$, the character $a + b\sqrt{2} \mapsto (-1)^b$ evaluates
+to $-1$ along the Pell sequence $(\sqrt{2}-1)^{2k+1} \to 0$) would act as a monoidal
+automorphism, reconstructing the Bohr compactification
+$(\mathcal{L}_K^1)^{\mathrm{cond}} \times b(\R_{>0})^{\mathrm{cond}}$. Including the regular
+Hilbert ball $hB_1^{L^2(\R_{>0})}$ applies Theorem~\ref{thm:arch-tk}(ii) (Tatsuuma in $\Cpa$)
+to the $\R_{>0}$-factor, forcing continuity in $s$ and yielding the locally compact group
+$\mathcal{L}_K^{\mathrm{cond}} \cong (\mathcal{L}_K^1)^{\mathrm{cond}} \times \R_{>0}^{\mathrm{cond}}$.
+
+For~(iii), the full subcategory $\Rep^{\mathrm{fd}}_{\mathrm{unit}}(W_K^1) \subset \mathcal{A}_K^{1,\mathrm{temp}}$
+in~(H1) restricts automorphisms of $\omega_{\mathrm{ball}}$ to a continuous surjection
+$\mathcal{L}_K^1 \twoheadrightarrow W_K^1$ with compact kernel $\mathcal{K}_K$ (whence
+$\mathcal{L}_K \twoheadrightarrow W_K$); restricting further to finite-image representations
+recovers $G_K^{\mathrm{cond}}$ natively over $\fs$ by Theorem~\ref{thm:profinite-orbit}(i),
+while base change along $hB_1^{\C} \hookrightarrow h\C$ yields $\mathcal{L}_K^{\mathrm{alg}}$.
+Finally, for each place $v \in M_K$, precomposing the canonical ball fiber functor on
+$\Rep^{\mathrm{fd}}_{hB_1^{\C}}((W_{K_v}^1)^{\mathrm{cond}})$ with $\mathrm{loc}_v$ in~(H2)
+produces a unitary ball fiber functor on $\mathcal{A}_K^{1,\mathrm{temp}}$, isomorphic to
+$\omega_{\mathrm{ball}}$ by essential uniqueness in~(i); transporting automorphisms yields a
+continuous homomorphism $W_{K_v}^1 \to \mathcal{L}_K^1$ (unique up to $\mathcal{L}_K^1$-conjugacy),
+extending via the local norm map to $\iota_v \colon W_{K_v}^{\mathrm{cond}} \to \mathcal{L}_K^{\mathrm{cond}}$.
 \end{proof}
 
 \begin{remark}[Native arithmetic motives, Arthur's $\mathcal{L}_K$, and the Ramanujan horizon]
@@ -1941,7 +2163,7 @@ categorical, topos-theoretic, and Stone--Weierstrass arguments are proved classi
 
 \smallskip
 \noindent\textbf{Module {\footnotesize\ttfamily AdelicPCM.\allowbreak NonadditiveTannaka}
-(27 verified theorems and equivalences):}
+(31 verified theorems and equivalences):}
 \begin{itemize}
 \item Level-blindness of $\fs$ versus $h\B$ and the unenriched $F_2$ generator
 (Proposition~\ref{prop:level-blind}):
@@ -1966,6 +2188,12 @@ $|\lambda| \ge \frac{1}{n}$ in raw $\Gamma$-tensor for $n \ge 2$
 {\footnotesize\ttfamily projective\_\allowbreak coev\_\allowbreak one\_\allowbreak over\_\allowbreak n\_\allowbreak sharp},
 {\footnotesize\ttfamily raw\_\allowbreak gamma\_\allowbreak tensor\_\allowbreak one\_\allowbreak over\_\allowbreak n\_\allowbreak sq}, and
 {\footnotesize\ttfamily raw\_\allowbreak gamma\_\allowbreak tensor\_\allowbreak no\_\allowbreak one\_\allowbreak over\_\allowbreak n}.
+\item The $\mathbb{G}_a$-obstruction on signed monomials, the $4$-element Tits--Weyl
+set $\widetilde{W}(\SL_2) \cong \Z/4$ of $H_{\SL_2}^{\mathrm{Tits}}$, and the Hadamard
+obstruction on $\{I_2, J\}$ (Proposition~\ref{prop:tits-dream-obstructions}(i), (iii)):
+{\footnotesize\ttfamily no\_\allowbreak additive\_\allowbreak comul\_\allowbreak on\_\allowbreak signed\_\allowbreak monomials},
+{\footnotesize\ttfamily tits\_\allowbreak sl2\_\allowbreak mu2\_\allowbreak points\_\allowbreak card\_\allowbreak four}, and
+{\footnotesize\ttfamily hadamard\_\allowbreak sign\_\allowbreak matrix\_\allowbreak not\_\allowbreak rank\_\allowbreak one}.
 \item Orbit-summability obstruction on $\fs \vee \fs$, reindexing invariance of the
 $(h\Z \wedge \Gamma^2)\bra 1 \xrightarrow{\sim} \Z^3$ bucket map, non-existence of a
 coassociative $\Gamma^2$-coaction for the sign $\Z/2$-action in raw $\Gamma\text{-}\Set_*$,
@@ -1989,10 +2217,13 @@ $\fs$; Remark~\ref{rem:isogenous-crystals}):
 {\footnotesize\ttfamily tits\_\allowbreak sl2\_\allowbreak vs\_\allowbreak pgl2\_\allowbreak not\_\allowbreak equiv},
 {\footnotesize\ttfamily sl3\_\allowbreak root\_\allowbreak lattice\_\allowbreak coinvariants\_\allowbreak trivial}, and
 {\footnotesize\ttfamily sl3\_\allowbreak weight\_\allowbreak lattice\_\allowbreak coinvariants\_\allowbreak nontrivial}.
-\item Boundedness and unitarity from $hB_1^{\C}$-ball descent and finite-group Weyl averaging
-producing an invariant Hermitian ball (Proposition~\ref{prop:weil-arthur-descent}(ii)):
-{\footnotesize\ttfamily ball\_\allowbreak descent\_\allowbreak implies\_\allowbreak unitary\_\allowbreak and\_\allowbreak bounded} and
-{\footnotesize\ttfamily finite\_\allowbreak group\_\allowbreak averaged\_\allowbreak hermitian\_\allowbreak ball}.
+\item Boundedness and unitarity from $hB_1^{\C}$-ball descent, finite-group Weyl averaging
+producing an invariant Hermitian ball, and the Pell-sequence Bohr-compactification obstruction
+on $\Z + \sqrt{2}\Z \subset \R$ (Proposition~\ref{prop:weil-arthur-descent}(ii),
+Theorem~\ref{thm:conditional-langlands-group}(ii)):
+{\footnotesize\ttfamily ball\_\allowbreak descent\_\allowbreak implies\_\allowbreak unitary\_\allowbreak and\_\allowbreak bounded},
+{\footnotesize\ttfamily finite\_\allowbreak group\_\allowbreak averaged\_\allowbreak hermitian\_\allowbreak ball}, and
+{\footnotesize\ttfamily bohr\_\allowbreak pell\_\allowbreak sequence\_\allowbreak obstruction}.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -2022,6 +2253,10 @@ University of Bonn, 2019.
 A.~H.~Clifford, \emph{Semigroups admitting relative inverses}, Ann.\ of Math.\ (2) \textbf{42}
 (1941), no.~4, 1037--1049.
 
+\bibitem{ConnesConsani2010}
+A.~Connes and C.~Consani, \emph{Schemes over $\F_1$ and zeta functions}, Compos.\ Math.\
+\textbf{146} (2010), no.~6, 1383--1415.
+
 \bibitem{ConnesConsani2014}
 A.~Connes and C.~Consani, \emph{The arithmetic site}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris
 \textbf{352} (2014), no.~12, 971--975.
@@ -2043,6 +2278,10 @@ Progr.\ Math.\ \textbf{87}, Birkh\"auser Boston, 1990, pp.~111--195.
 P.~Deligne and J.~S.~Milne, \emph{Tannakian categories}, in \emph{Hodge Cycles, Motives,
 and Shimura Varieties}, Lecture Notes in Math.\ \textbf{900}, Springer-Verlag, Berlin, 1982,
 pp.~101--228.
+
+\bibitem{DoplicherRoberts1989}
+S.~Doplicher and J.~E.~Roberts, \emph{A new duality theory for compact groups}, Invent.\
+Math.\ \textbf{98} (1989), no.~1, 157--218.
 
 \bibitem{Gleason1958}
 A.~M.~Gleason, \emph{Projective topological spaces}, Illinois J.\ Math.\ \textbf{2} (1958),
@@ -2072,6 +2311,10 @@ Note Ser.\ \textbf{64}, Cambridge Univ.\ Press, Cambridge, 1982.
 \bibitem{Krein1949}
 M.~G.~Krein, \emph{A principle of duality for bicompact groups and quadratic block algebras},
 Dokl.\ Akad.\ Nauk SSSR \textbf{69} (1949), 725--728 (in Russian).
+
+\bibitem{Lorscheid2018}
+O.~Lorscheid, \emph{The geometry of blueprints. Part~II: Tits--Weyl models of algebraic
+groups}, Forum Math.\ Sigma \textbf{6} (2018), e20.
 
 \bibitem{Lurie2004Tannaka}
 J.~Lurie, \emph{Tannaka duality for geometric stacks}, preprint, arXiv:math/0412266, 2004.
@@ -2104,6 +2347,11 @@ Amer.\ Math.\ Soc., Providence, RI, 1979, pp.~3--26.
 \bibitem{Tatsuuma1967}
 N.~Tatsuuma, \emph{A duality theorem for locally compact groups}, J.\ Math.\ Kyoto Univ.\
 \textbf{6} (1967), no.~2, 187--293.
+
+\bibitem{Tits1957}
+J.~Tits, \emph{Sur les analogues alg\'ebriques des groupes semi-simples complexes}, in
+\emph{Colloque d'alg\`ebre sup\'erieure (Bruxelles, 1956)}, Centre Belge de Recherches
+Math\'ematiques, \'Etablissements Ceuterick, Louvain, 1957, pp.~261--289.
 
 \bibitem{Tits1966}
 J.~Tits, \emph{Normalisateurs de tores.~I. Groupes de Coxeter \'etendus}, J.\ Algebra

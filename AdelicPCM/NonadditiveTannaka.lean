@@ -695,4 +695,108 @@ theorem finite_group_averaged_hermitian_ball {G H : Type*} [Group G] [Fintype G]
     · rintro rfl
       simp [Q]
 
+/-- **Theorem 6.3.2(ii) (Bohr-compactification obstruction on `ℝ`: discontinuous additive
+characters).**
+Define the Pell sequence `(a_k, b_k) ∈ ℤ × ℤ` by `(a₀, b₀) = (-1, 1)` and
+`(a_{k+1}, b_{k+1}) = (3 a_k + 4 b_k, 2 a_k + 3 b_k)` (actually multiplying `a + b√2` by
+`3 - 2√2 = (√2 - 1)²` gives `(3 a - 4 b, -2 a + 3 b)`). Then for every `k : ℕ`:
+1. `a_k + b_k √2 = (√2 - 1)^(2k + 1)` (exponentially converging to `0` since `0 < √2 - 1 < 1/2`),
+2. `b_k` is always **odd** (`b_k % 2 = 1`),
+so the discrete character `χ(a + b√2) = (-1)^b ∈ {±1} ⊂ S¹` on the dense subgroup
+`ℤ + √2 ℤ ⊂ ℝ` takes value `-1 ≠ 1 = χ(0)` along a sequence converging to `0`. This witnesses
+why finite-dimensional characters alone reconstruct the Bohr compactification `b(ℝ_{>0})`
+rather than `ℝ_{>0}`, requiring `L²(ℝ_{>0})` (Tatsuuma) in `Theorem 6.3.2(ii)`. -/
+def pellPair : ℕ → ℤ × ℤ
+  | 0 => (-1, 1)
+  | k + 1 =>
+    let p := pellPair k
+    (3 * p.1 - 4 * p.2, 3 * p.2 - 2 * p.1)
+
+theorem bohr_pell_sequence_obstruction (k : ℕ) :
+    ((pellPair k).1 : ℝ) + ((pellPair k).2 : ℝ) * Real.sqrt 2 =
+      (Real.sqrt 2 - 1) ^ (2 * k + 1) ∧
+    (pellPair k).2 % 2 = 1 ∧
+    0 < (Real.sqrt 2 - 1) ^ (2 * k + 1) ∧
+    (Real.sqrt 2 - 1) ^ (2 * k + 1) < (1 / 2 : ℝ) ^ (2 * k + 1) := by
+  have hsq2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hlt : Real.sqrt 2 - 1 < 1 / 2 := by
+    have : Real.sqrt 2 < 3 / 2 := by
+      rw [Real.sqrt_lt' (by norm_num)]
+      norm_num
+    linarith
+  have hpos : 0 < Real.sqrt 2 - 1 := by
+    have : (1 : ℝ) < Real.sqrt 2 := by
+      rw [Real.lt_sqrt (by norm_num)]
+      norm_num
+    linarith
+  refine ⟨?_, ?_, pow_pos hpos _, pow_lt_pow_left₀ hlt hpos.le (by omega)⟩
+  · induction k with
+    | zero =>
+      simp only [pellPair, Int.cast_neg, Int.cast_one, one_mul, mul_zero, zero_add, pow_one]
+      ring
+    | succ k ih =>
+      simp only [pellPair, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
+      have hpow : (Real.sqrt 2 - 1) ^ (2 * (k + 1) + 1) =
+          (Real.sqrt 2 - 1) ^ (2 * k + 1) * (3 - 2 * Real.sqrt 2) := by
+        have h2 : (Real.sqrt 2 - 1) ^ 2 = 3 - 2 * Real.sqrt 2 := by nlinarith
+        rw [show 2 * (k + 1) + 1 = (2 * k + 1) + 2 by omega, pow_add, h2]
+      rw [hpow, ← ih]
+      linear_combination 2 * ((pellPair k).2 : ℝ) * hsq2
+  · induction k with
+    | zero => decide
+    | succ k ih =>
+      simp only [pellPair]
+      omega
+
+/-- **Proposition 4.1.3(i) (`𝔾_a`-obstruction over `𝔰` and `𝔰[μ₂]`).**
+On the level-1 signed monomial set `Option (Bool × ℕ)` of `𝔰[μ₂][t]` (where `none` is `0` and
+`some (s, a)` is `(-1)^s · t^a`), evaluation at `0` sends `some (s, 0)` to `±1` and `some (s, a+1)`
+to `0`. No two-variable signed monomial `some (s, a, b)` (representing `(-1)^s · t₁^a t₂^b` in
+`𝔰[μ₂][t₁, t₂]⟨1⟩`) can satisfy both left counitality (`a = 0 ∧ b = 1`) and right counitality
+(`a = 1 ∧ b = 0`) for the additive counit `ε(t) = 0`. -/
+theorem no_additive_comul_on_signed_monomials :
+    ¬ ∃ (m : Option (Bool × ℕ × ℕ)),
+      (match m with
+       | none => false
+       | some (s, a, b) => !s && a == 0 && b == 1) = true ∧
+      (match m with
+       | none => false
+       | some (s, a, b) => !s && a == 1 && b == 0) = true := by
+  rintro ⟨m, hL, hR⟩
+  cases m with
+  | none => simp at hL
+  | some p =>
+    rcases p with ⟨s, a, b⟩
+    simp only [Bool.and_eq_true, beq_iff_eq] at hL hR
+    omega
+
+/-- **Proposition 4.1.3(iii) (Tits–Weyl `𝔰[μ₂]`-points of `H_{SL₂}^{Tits}`).**
+Representing `𝔰[μ₂]⟨1⟩ = {0, 1, -1}` as `S := ({-1, 0, 1} : Finset ℤ)`, the set of `2 × 2`
+matrices `(a, b, c, d) ∈ S⁴` satisfying row/column disjointness (at most one nonzero entry per
+row and per column) and the `Δ¹_Γ`-determinant condition (at most one of `a*d` and `b*c` nonzero,
+with `a*d - b*c = 1`) has cardinality **exactly `4`**, consisting precisely of
+`±I₂` and `±J` (`≅ ℤ/4 = W̃(SL₂)`). -/
+theorem tits_sl2_mu2_points_card_four :
+    let S : Finset ℤ := {-1, 0, 1}
+    let M := S ×ˢ S ×ˢ S ×ˢ S
+    let isValid : ℤ × ℤ × ℤ × ℤ → Bool := fun (a, b, c, d) =>
+      (a == 0 || b == 0) && (c == 0 || d == 0) &&
+      (a == 0 || c == 0) && (b == 0 || d == 0) &&
+      (a * d == 0 || b * c == 0) && (a * d - b * c == 1)
+    (M.filter (fun x => isValid x = true)).card = 4 := by
+  decide
+
+/-- **Proposition 4.1.3(iii) (Hadamard sign-cocycle obstruction on `{I₂, J}`).**
+There exist no signs `ε₁, ε₂, δ₁, δ₂ ∈ {1, -1}` (in `ℤ`) whose rank-1 outer product `ε_r · δ_s`
+equals the Hadamard sign table `((1, 1), (1, -1))` of `(a + b)(g₁ g₂)` on `{I₂, J} × {I₂, J}`.
+Hence `H_{SL₂}^{Tits}` carries no native Hopf comultiplication in `(CAlg(ℰ₊), ⊗_taut)` lifting
+matrix multiplication on `W̃(SL₂) ≅ ℤ/4`. -/
+theorem hadamard_sign_matrix_not_rank_one :
+    ¬ ∃ (ε₁ ε₂ δ₁ δ₂ : ℤ),
+      ε₁ * δ₁ = 1 ∧ ε₁ * δ₂ = 1 ∧ ε₂ * δ₁ = 1 ∧ ε₂ * δ₂ = -1 := by
+  rintro ⟨ε₁, ε₂, δ₁, δ₂, h11, h12, h21, h22⟩
+  have hL : (ε₁ * δ₁) * (ε₂ * δ₂) = -1 := by rw [h11, h22]; norm_num
+  have hR : (ε₁ * δ₂) * (ε₂ * δ₁) = 1 := by rw [h12, h21]; norm_num
+  linarith [show (ε₁ * δ₁) * (ε₂ * δ₂) = (ε₁ * δ₂) * (ε₂ * δ₁) by ring]
+
 end AdelicPCM.NonadditiveTannaka
